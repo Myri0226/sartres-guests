@@ -1,208 +1,330 @@
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const headers = {
+  apikey: ANON_KEY,
+  Authorization: `Bearer ${ANON_KEY}`,
+  "Content-Type": "application/json",
+};
 
-const SONGS = [
-  { title: "Who Am I", guest: "Moon Jae" },
-  { title: "Take Me Away", guest: "Baritone" },
-  { title: "Paper Crown", guest: "Baritone" },
-  { title: "My Dear Dear", guest: "Baritone" },
-  { title: "Batuta", guest: "Baritone" },
+const LANGS = [
+  { code: "en", label: "EN" },
+  { code: "ro", label: "RO" },
+  { code: "ko", label: "KO" },
+  { code: "es", label: "ES" },
+  { code: "zh", label: "ZH" },
+  { code: "fr", label: "FR" },
+  { code: "de", label: "DE" },
+  { code: "pt", label: "PT" },
 ];
 
-export default function App() {
-  const [tab, setTab] = useState("ais");
-  const [oneInput, setOneInput] = useState("");
-  const [oneAnswer, setOneAnswer] = useState("");
-  const [debateTopic, setDebateTopic] = useState("");
-  const [debate, setDebate] = useState([]);
-  const [transInput, setTransInput] = useState("");
-  const [transAnswer, setTransAnswer] = useState("");
-  const [singerStatus, setSingerStatus] = useState("");
-  const [audioUrl, setAudioUrl] = useState("");
-  const [loading, setLoading] = useState(false);
+const UI = {
+  en: {
+    title: "Sartre's Guests · Art's Caffe",
+    tag: "No gossip. Only ideas",
+    debate: "Full Table Debate",
+    one: "1-on-1",
+    songs: "Songs / Baritone",
+    hall: "Hall Art",
+    wall: "Wall — I was here",
+    theme: "Theme",
+    visitor: "Your reply (visitor)",
+    send: "Send to the Table",
+    name: "Name",
+    message: "Message",
+    post: "Post to Wall",
+    refresh: "Refresh",
+    guide: "AIS Guide",
+    upload: "Upload Art",
+    discuss: "Let's discuss this",
+    play: "Play",
+    translating: "Translating...",
+  },
+  ro: {
+    title: "Oaspeții lui Sartre · Art's Caffe",
+    tag: "Fără bârfe. Doar idei",
+    debate: "Dezbatere la Masă",
+    one: "1-la-1",
+    songs: "Cântece / Bariton",
+    hall: "Sala de Artă",
+    wall: "Perete — Am fost aici",
+    theme: "Temă",
+    visitor: "Replica ta (vizitator)",
+    send: "Trimite la Masă",
+    name: "Nume",
+    message: "Mesaj",
+    post: "Postează pe Perete",
+    refresh: "Reîmprospătează",
+    guide: "Ghid AIS",
+    upload: "Încarcă Artă",
+    discuss: "Hai să discutăm",
+    play: "Cântă",
+    translating: "Se traduce...",
+  },
+};
 
-  const callFn = async (fn, body) => {
-    return await fetch(`${SUPABASE_URL}/functions/v1/${fn}`, {
+function cleanText(s) {
+  return String(s || "")
+    .replace(/\*/g, "")
+    .replace(/\(.*?\)/g, "")
+    .replace(/\n/g, " ")
+    .trim();
+}
+
+export default function App() {
+  const [lang, setLang] = useState("en");
+  const [tab, setTab] = useState("debate");
+  const [theme, setTheme] = useState("Who am I?");
+  const [visitor, setVisitor] = useState("Buni says: I am Buni, I drink coffee with Mina!");
+  const [history, setHistory] = useState([]);
+  const [debate, setDebate] = useState([]);
+  const [loadingDebate, setLoadingDebate] = useState(false);
+  const [debateError, setDebateError] = useState("");
+
+  const [oneGuest, setOneGuest] = useState("ais");
+  const [oneInput, setOneInput] = useState("");
+  const [oneChat, setOneChat] = useState([]);
+  const [oneLoading, setOneLoading] = useState(false);
+
+  const [song, setSong] = useState("who-am-i");
+  const [singerOut, setSingerOut] = useState(null);
+  const [audioUrl, setAudioUrl] = useState("");
+  const [singerLoading, setSingerLoading] = useState(false);
+
+  const [wall, setWall] = useState([]);
+  const [wallName, setWallName] = useState("");
+  const [wallMsg, setWallMsg] = useState("");
+  const [wallLoading, setWallLoading] = useState(false);
+
+  const [hall, setHall] = useState([]);
+  const [guideOut, setGuideOut] = useState("");
+  const [translating, setTranslating] = useState(false);
+
+  const t = UI[lang] || UI.en;
+
+  async function callFn(name, body) {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/${name}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify(body),
     });
+    const raw = await res.text();
+    let data = {};
+    try {
+      data = raw ? JSON.parse(raw) : {};
+    } catch {
+      data = { text: raw };
+    }
+    if (!res.ok) {
+      throw new Error(data?.error || data?.message || `Function ${name} failed (${res.status})`);
+    }
+    return data;
+  }
+
+  async function sendDebate() {
+    setLoadingDebate(true);
+    setDebateError("");
+    try {
+      const data = await callFn("hyper-table", { theme, language: lang, history, visitor });
+      let turns = [];
+      if (Array.isArray(data)) turns = data;
+      else if (Array.isArray(data.replies)) turns = data.replies;
+      else if (Array.isArray(data.debate)) turns = data.debate;
+      else if (typeof data.debate === "string") {
+        const lines = data.debate.split("\n");
+        for (const line of lines) {
+          const m = line.match(/^(SARTRE|CIORAN|BECKETT|MOON\s*JAE|AIS):\s*(.*)$/i);
+          if (m) turns.push({ speaker: m.at(1), text: m.at(2) });
+        }
+        if (!turns.length) turns = [{ speaker: "Table", text: data.debate }];
+      } else if (data.text) {
+        turns = [{ speaker: "Table", text: data.text }];
+      }
+      const cleaned = turns
+        .map((x) => ({ speaker: x.speaker, text: cleanText(x.text) }))
+        .filter((x) => x.text);
+      setDebate(cleaned);
+      setHistory((h) => [
+        ...h,
+        ...cleaned.map((c) => ({ speaker: c.speaker, text: c.text })),
+        { speaker: "Visitor", text: visitor },
+      ]);
+    } catch (e) {
+      setDebateError(String(e.message || e));
+    }
+    setLoadingDebate(false);
+  }
+
+  const guestFn = {
+    ais: "hyper-ais",
+    moonjae: "hyper-moonjae",
+    sartre: "hyper-task",
+    cioran: "hyper-endpoint",
+    beckett: "smart-handler",
   };
 
-  const askGuide = async () => {
+  const guestLabel = {
+    ais: "05. AIS — warm observer, streets, weather, art, guides artists who show promise",
+    moonjae: "04. Moon Jae — 21st-century neurotic, suspicious man of angst, lost identity before his mirror. Never politician, never musician.",
+    sartre: "Sartre — freedom, choice",
+    cioran: "Cioran — lucid absurd",
+    beckett: "Beckett — waiting, silence",
+  };
+
+  async function sendOne() {
     if (!oneInput.trim()) return;
-    setLoading(true);
-    setOneAnswer("");
+    setOneLoading(true);
+    const q = oneInput;
+    setOneInput("");
+    setOneChat((c) => [...c, { speaker: "You", text: q }]);
     try {
-      const res = await callFn("hyper-translator", { text: oneInput, target: "ro", mode: "ais" });
-      const data = await res.json();
-      setOneAnswer(data.translated || data.reply || data.original || "AIS ascultă...");
+      const data = await callFn(guestFn[oneGuest], {
+        text: q,
+        question: q,
+        theme,
+        history: oneChat,
+        language: lang,
+      });
+      const firstItem = Array.isArray(data) ? data.at(0) : null;
+      const txt = cleanText(
+        data?.text ||
+          data?.reply ||
+          data?.response ||
+          data?.answer ||
+          data?.translated ||
+          firstItem?.text ||
+          JSON.stringify(data)
+      );
+      setOneChat((c) => [...c, { speaker: oneGuest, text: txt }]);
     } catch (e) {
-      setOneAnswer("AIS nu a putut răspunde acum. Încearcă din nou.");
+      setOneChat((c) => [...c, { speaker: "Error", text: String(e.message || e) }]);
     }
-    setLoading(false);
-  };
+    setOneLoading(false);
+  }
 
-  const startDebate = async () => {
-    if (!debateTopic.trim()) return;
-    setLoading(true);
-    setDebate([]);
+  async function changeLang(code) {
+    setLang(code);
+    setTranslating(true);
     try {
-      const res = await callFn("hyper-table", { topic: debateTopic });
-      const data = await res.json();
-      setDebate(Array.isArray(data) ? data : data.debate || []);
-    } catch (e) {
-      setDebate([{ speaker: "Sartre", text: "Masa nu s-a putut aduna acum." }]);
+      await callFn("hyper-translator", { text: theme, target: code });
+    } catch {}
+    setTranslating(false);
+  }
+
+  async function playSinger() {
+    setSingerLoading(true);
+    setSingerOut(null);
+    if (audioUrl) {
+      URL.revokeObjectURL(audioUrl);
+      setAudioUrl("");
     }
-    setLoading(false);
-  };
-
-  const translate = async () => {
-    if (!transInput.trim()) return;
-    setLoading(true);
     try {
-      const res = await callFn("hyper-translator", { text: transInput, target: "ro" });
-      const data = await res.json();
-      setTransAnswer(data.translated || "");
-    } catch (e) {
-      setTransAnswer("Traducerea nu a mers acum.");
-    }
-    setLoading(false);
-  };
-
-  const playSinger = async (song) => {
-    setSingerStatus(`Se încarcă vocea: ${song.title}...`);
-    setAudioUrl("");
-    try {
-      const res = await callFn("hyper-singer", { song: song.title, guest: song.guest });
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/hyper-singer`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          song,
+          lyrics: song === "who-am-i" ? "Who am I? Tell me now, tell me why" : song,
+          language: lang,
+        }),
+      });
       const contentType = res.headers.get("content-type") || "";
-      if (contentType.includes("audio")) {
+      if (contentType.includes("audio") || contentType.includes("octet-stream")) {
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         setAudioUrl(url);
-        setSingerStatus(`Acum cântă: ${song.title} — RYONG`);
-        return;
+        setSingerOut(`Now singing: ${song} — Baritone RYONG`);
+      } else {
+        const raw = await res.text();
+        let data = {};
+        try {
+          data = raw ? JSON.parse(raw) : {};
+        } catch {
+          data = { text: raw };
+        }
+        if (!res.ok) throw new Error(data?.error || data?.message || `Singer failed (${res.status})`);
+        if (data?.audioUrl || data?.url) {
+          setAudioUrl(data.audioUrl || data.url);
+          setSingerOut(`Now singing: ${song} — Baritone RYONG`);
+        } else {
+          setSingerOut(data);
+        }
       }
-      const data = await res.json();
-      setSingerStatus(`Eroare server: ${data.error || JSON.stringify(data)}`);
     } catch (e) {
-      setSingerStatus(`Eroare conexiune: ${e.message}`);
+      setSingerOut({ error: String(e.message || e) });
     }
-  };
+    setSingerLoading(false);
+  }
 
-  const cardStyle = {
-    background: "#ffffff",
-    border: "1px solid #e2ddd2",
-    borderRadius: 18,
-    padding: "24px 22px",
-    width: "100%",
-    boxSizing: "border-box",
-    lineHeight: 1.7,
-    fontSize: 16,
-    wordBreak: "normal",
-    overflowWrap: "break-word",
-    whiteSpace: "pre-wrap",
-    boxShadow: "0 4px 18px rgba(0,0,0,0.04)",
-  };
+  async function loadWall() {
+    setWallLoading(true);
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/wall_signatures?select=*&order=created_at.desc&limit=50`,
+        {
+          headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
+        }
+      );
+      const data = await res.json();
+      setWall(Array.isArray(data) ? data : []);
+    } catch {}
+    setWallLoading(false);
+  }
 
-  const btnStyle = (active) => ({
-    padding: "10px 16px",
-    borderRadius: 12,
-    border: active ? "1px solid #2c2a29" : "1px solid #d5cfc2",
-    background: active ? "#2c2a29" : "#fff",
-    color: active ? "#fff" : "#2c2a29",
-    cursor: "pointer",
-    fontSize: 14,
-  });
+  async function postWall() {
+    if (!wallName.trim() || !wallMsg.trim()) return;
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/wall_signatures`, {
+        method: "POST",
+        headers: { ...headers, Prefer: "return=representation" },
+        body: JSON.stringify([{ name: wallName, message: wallMsg }]),
+      });
+      setWallName("");
+      setWallMsg("");
+      loadWall();
+    } catch {}
+  }
 
-  return (
-    <div style={{ fontFamily: "Georgia, serif", background: "#f7f3ea", color: "#222", minHeight: "100vh", padding: "24px 16px", boxSizing: "border-box", maxWidth: 960, margin: "0 auto" }}>
-      <h1 style={{ textAlign: "center", marginBottom: 6, fontSize: 28 }}>Sartre's Guests · Art's Caffe</h1>
-      <p style={{ textAlign: "center", marginTop: 0, marginBottom: 22, fontStyle: "italic", opacity: 0.75 }}>No gossip. Only ideas</p>
+  useEffect(() => {
+    loadWall();
+    loadHall();
+  }, []);
 
-      <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginBottom: 24 }}>
-        <button style={btnStyle(tab === "ais")} onClick={() => setTab("ais")}>AIS 1-on-1</button>
-        <button style={btnStyle(tab === "debate")} onClick={() => setTab("debate")}>Full Table Debate</button>
-        <button style={btnStyle(tab === "translate")} onClick={() => setTab("translate")}>Translator</button>
-        <button style={btnStyle(tab === "songs")} onClick={() => setTab("songs")}>Songs / Baritone</button>
-      </div>
+  async function loadHall() {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/hall-art`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ prefix: "", limit: 50 }),
+      });
+      const data = await res.json();
+      const files = Array.isArray(data) ? data : [];
+      setHall(
+        files.map((f) => ({
+          name: f.name,
+          url: `${SUPABASE_URL}/storage/v1/object/public/hall-art/${f.name}`,
+        }))
+      );
+    } catch {}
+  }
 
-      {tab === "ais" && (
-        <div style={cardStyle}>
-          <h3 style={{ marginTop: 0 }}>AIS te ascultă</h3>
-          <textarea
-            rows={3}
-            value={oneInput}
-            onChange={(e) => setOneInput(e.target.value)}
-            placeholder="Scrie-i lui AIS..."
-            style={{ width: "100%", padding: 14, borderRadius: 12, border: "1px solid #d5cfc2", fontSize: 16, fontFamily: "inherit", boxSizing: "border-box" }}
-          />
-          <button onClick={askGuide} style={{ ...btnStyle(true), marginTop: 12 }}>Trimite</button>
-          {loading && <p style={{ opacity: 0.6 }}>...</p>}
-          {oneAnswer && (
-            <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid #eee" }}>
-              {oneAnswer}
-            </div>
-          )}
-        </div>
-      )}
+  async function uploadHall(e) {
+    const file = e.target.files ? e.target.files.item(0) : null;
+    if (!file) return;
+    const fileName = `${Date.now()}-${file.name}`;
+    await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${fileName}`, {
+      method: "POST",
+      headers: {
+        apikey: ANON_KEY,
+        Authorization: `Bearer ${ANON_KEY}`,
+        "Content-Type": file.type,
+      },
+      body: file,
+    });
+    loadHall();
+  }
 
-      {tab === "debate" && (
-        <div style={cardStyle}>
-          <h3 style={{ marginTop: 0 }}>Full Table Debate</h3>
-          <textarea
-            rows={2}
-            value={debateTopic}
-            onChange={(e) => setDebateTopic(e.target.value)}
-            placeholder="Despre ce povestim la masă?"
-            style={{ width: "100%", padding: 14, borderRadius: 12, border: "1px solid #d5cfc2", fontSize: 16, fontFamily: "inherit", boxSizing: "border-box" }}
-          />
-          <button onClick={startDebate} style={{ ...btnStyle(true), marginTop: 12 }}>Începe discuția</button>
-          {loading && <p style={{ opacity: 0.6 }}>Masa se adună...</p>}
-          <div style={{ marginTop: 18, display: "flex", flexDirection: "column", gap: 16 }}>
-            {debate.map((d, i) => (
-              <div key={i} style={{ paddingBottom: 14, borderBottom: "1px solid #f0ece3" }}>
-                <div style={{ fontWeight: "bold", marginBottom: 4 }}>{d.speaker}</div>
-                <div>{d.text}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {tab === "translate" && (
-        <div style={cardStyle}>
-          <h3 style={{ marginTop: 0 }}>Translator</h3>
-          <textarea
-            rows={3}
-            value={transInput}
-            onChange={(e) => setTransInput(e.target.value)}
-            placeholder="Scrie aici..."
-            style={{ width: "100%", padding: 14, borderRadius: 12, border: "1px solid #d5cfc2", fontSize: 16, fontFamily: "inherit", boxSizing: "border-box" }}
-          />
-          <button onClick={translate} style={{ ...btnStyle(true), marginTop: 12 }}>Translate</button>
-          {transAnswer && <div style={{ marginTop: 16 }}>{transAnswer}</div>}
-        </div>
-      )}
-
-      {tab === "songs" && (
-        <div style={cardStyle}>
-          <h3 style={{ marginTop: 0 }}>Songs · Baritone RYONG</h3>
-          {SONGS.map((s, i) => (
-            <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 0", borderBottom: "1px solid #eee", gap: 12 }}>
-              <span><b>{s.title}</b> — {s.guest}</span>
-              <button style={btnStyle(false)} onClick={() => playSinger(s)}>▶ Play</button>
-            </div>
-          ))}
-          {singerStatus && <p style={{ marginTop: 14 }}><b>{singerStatus}</b></p>}
-          {audioUrl && (
-            <audio controls autoPlay src={audioUrl} style={{ width: "100%", marginTop: 10 }} />
-          )}
-        </div>
-      )}
-
-      <p style={{ textAlign: "center", fontSize: 13, opacity: 0.6, marginTop: 28 }}>Sartre · Cioran · Beckett · Moon Jae · AIS</p>
-    </div>
-  );
-}
+  async function askGuide() {
+    try {
+      const data = await callFn("hyper-ais", {
