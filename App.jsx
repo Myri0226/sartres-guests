@@ -757,37 +757,17 @@ export default function App() {
               ))}
               {!uploadedSongs.length && (
                 <p style={{ opacity: 0.75, fontSize: 14 }}>
-                  No original recordings uploaded yet — upload MP3/WAV tracks to share in the cafe!
+            No original recordings uploaded yet — upload MP3/WAV tracks to share in the cafe!
                 </p>
               )}
             </div>
+          </section>
+        )}
 
-     {tab === "songs" && (
-          <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
-            <h2 style={{ marginTop: 0 }}>{t.songs} — Baritone RYONG, 138 BPM</h2>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-              <select
-                value={song}
-                onChange={(e) => setSong(e.target.value)}
-                style={{
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  background: "#f5ead9",
-                  color: "#1a1512",
-                  fontSize: 15,
-                }}
-              >
-                <option value="who-am-i">Who Am I (Moon Jae)</option>
-                <option value="take-me-away">Take Me Away</option>
-                <option value="paper-crown">Paper Crown (every AI)</option>
-                <option value="my-dear-dear">My Dear Dear</option>
-                <option value="batuta">Batuta</option>
-              </select>
-              <button
-                onClick={playSinger}
-                disabled={singerLoading}
-                style={{
-                  background: "#e8d5b7",
+        {tab === "hall" && (
+
+                  
+  
                 
         {tab === "hall" && (
           <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
