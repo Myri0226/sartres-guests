@@ -343,7 +343,7 @@ export default function App() {
     >
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
        
-          <div>        
+          <div        
           style={{
             display: "flex",
             justifyContent: "space-between",
