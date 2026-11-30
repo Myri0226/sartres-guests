@@ -1,7 +1,14 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const ADMIN_PASS = "artscaffe";
+
+const headers = {
+  apikey: ANON_KEY,
+  Authorization: `Bearer ${ANON_KEY}`,
+  "Content-Type": "application/json",
+};
 
 const LANGS = [
   { code: "en", label: "EN" },
@@ -14,36 +21,80 @@ const LANGS = [
   { code: "pt", label: "PT" },
 ];
 
-const UI_BASE = {
-  title: "Sartre's Guests — Art's Caffe",
-  tag: "No gossip. Only ideas.",
-  debate: "Full Table Debate",
-  one: "1-on-1",
-  songs: "Songs / Baritone",
-  hall: "Hall Art",
-  wall: "Wall — I was here",
-  theme: "Theme or question for the table...",
-  visitor: "Your name (optional)...",
-  send: "Send",
-  play: "Play Song",
-  upload: "Upload Artwork",
-  guide: "Ask AIS Guide",
-  discuss: "Discuss at Table",
-  name: "Your name...",
-  message: "Leave your note on the wall...",
-  post: "Post Note",
-  refresh: "Refresh",
-  translating: "Translating...",
+const UI = {
+  en: {
+    title: "Sartre's Guests · Art's Caffe",
+    tag: "No gossip. Only ideas",
+    debate: "Full Table Debate",
+    one: "1-on-1",
+    songs: "Songs / Baritone",
+    hall: "Hall Art",
+    wall: "Wall — I was here",
+    theme: "Theme",
+    visitor: "Your reply (visitor)",
+    send: "Send",
+    name: "Your name",
+    message: "Leave a note on the cafe wall...",
+    post: "Stick Note to Wall",
+    refresh: "Refresh Wall",
+    guide: "AIS Guide",
+    upload: "Upload Art",
+    discuss: "Discuss",
+    play: "Play",
+    translating: "Translating...",
+  },
+  ro: {
+    title: "Oaspeții lui Sartre · Art's Caffe",
+    tag: "Fără bârfe. Doar idei",
+    debate: "Dezbatere la Masă",
+    one: "1-la-1",
+    songs: "Cântece / Bariton",
+    hall: "Sala de Artă",
+    wall: "Perete — Am fost aici",
+    theme: "Temă",
+    visitor: "Replica ta (vizitator)",
+    send: "Trimite",
+    name: "Numele tău",
+    message: "Lasă un bilețel pe peretele cafenelei...",
+    post: "Lipește pe Perete",
+    refresh: "Reîncarcă Peretele",
+    guide: "Ghid AIS",
+    upload: "Încarcă Artă",
+    discuss: "Discută",
+    play: "Cântă",
+    translating: "Se traduce...",
+  },
 };
 
+function cleanText(val) {
+  if (!val) return "";
+  let text = val;
+  if (typeof text === "string") {
+    const trimmed = text.trim();
+    if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
+      try {
+        text = JSON.parse(trimmed);
+      } catch {}
+    }
+  }
+  if (typeof text === "object" && text !== null) {
+    text = text.answer || text.reply || text.response || text.text || text.translated || JSON.stringify(text);
+  }
+  return String(text || "")
+    .replace(/\\n/g, " ")
+    .replace(/\n+/g, " ")
+    .replace(/\*/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+const NOTE_COLORS = ["#f6e58d", "#ffbe76", "#badc58", "#dff9fb", "#f8a5c2"];
 export default function App() {
   const [lang, setLang] = useState("en");
-  const [t, setT] = useState(UI_BASE);
-  const [translating, setTranslating] = useState(false);
   const [tab, setTab] = useState("debate");
-
-  const [theme, setTheme] = useState("");
+  const [theme, setTheme] = useState("A quiet morning coffee");
   const [visitor, setVisitor] = useState("");
+  const [history, setHistory] = useState([]);
   const [debate, setDebate] = useState([]);
   const [loadingDebate, setLoadingDebate] = useState(false);
   const [debateError, setDebateError] = useState("");
@@ -54,149 +105,92 @@ export default function App() {
   const [oneLoading, setOneLoading] = useState(false);
 
   const [song, setSong] = useState("who-am-i");
+  const [singerOut, setSingerOut] = useState(null);
   const [audioUrl, setAudioUrl] = useState("");
-  const [singerOut, setSingerOut] = useState("");
   const [singerLoading, setSingerLoading] = useState(false);
-
-  const [hall, setHall] = useState([]);
-  const [guideOut, setGuideOut] = useState("");
 
   const [wall, setWall] = useState([]);
   const [wallName, setWallName] = useState("");
   const [wallMsg, setWallMsg] = useState("");
   const [wallLoading, setWallLoading] = useState(false);
 
-  const authHeaders = {
-    "Content-Type": "application/json",
-    apikey: SUPABASE_ANON_KEY,
-    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-  };
+  const [hall, setHall] = useState([]);
+  const [guideOut, setGuideOut] = useState("");
+  const [translating, setTranslating] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
-  function cleanText(raw) {
-    if (!raw) return "";
-    return String(raw)
-      .replace(/```json|```/gi, "")
-      .replace(/\s+/g, " ")
-      .trim();
+  const t = UI[lang] || UI.en;
+
+  function toggleAdmin() {
+    if (isAdmin) {
+      setIsAdmin(false);
+      return;
+    }
+    const pass = window.prompt("Admin password:");
+    if (pass === ADMIN_PASS) setIsAdmin(true);
+    else if (pass !== null) alert("Wrong password");
   }
 
-  async function callFn(fnName, body) {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/${fnName}`, {
+  async function callFn(name, body) {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/${name}`, {
       method: "POST",
-      headers: authHeaders,
+      headers,
       body: JSON.stringify(body),
     });
-    const text = await res.text();
+    const raw = await res.text();
     let data = {};
     try {
-      data = JSON.parse(text);
+      data = raw ? JSON.parse(raw) : {};
     } catch {
-      data = { text };
+      data = { text: raw };
     }
     if (!res.ok) {
-      throw new Error(data?.error || data?.message || `HTTP ${res.status}`);
+      throw new Error(data?.error || data?.message || `Function ${name} failed (${res.status})`);
     }
     return data;
   }
 
-  async function translateStr(str, targetLang) {
-    if (!str || targetLang === "en") return str;
-    try {
-      const data = await callFn("hyper-translator", {
-        text: str,
-        target: targetLang,
-        language: targetLang,
-      });
-      return cleanText(data?.translated || data?.text || data?.reply || str);
-    } catch {
-      return str;
-    }
-  }
-
-  async function changeLang(code) {
-    setLang(code);
-    if (code === "en") {
-      setT(UI_BASE);
-      return;
-    }
-    setTranslating(true);
-    try {
-      const keys = Object.keys(UI_BASE);
-      const joined = keys.map((k) => UI_BASE[k]).join(" ||| ");
-      const resText = await translateStr(joined, code);
-      const parts = resText.split("|||").map((s) => s.trim());
-      if (parts.length === keys.length) {
-        const nextT = {};
-        keys.forEach((k, idx) => {
-          nextT[k] = parts[idx] || UI_BASE[k];
-        });
-        setT(nextT);
-      }
-    } catch {
-      setT(UI_BASE);
-    }
-    setTranslating(false);
-  }
-
-  async function loadHall() {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/hall-art`, {
-        method: "POST",
-        headers: authHeaders,
-        body: JSON.stringify({ prefix: "", limit: 100 }),
-      });
-      const files = await res.json();
-      if (Array.isArray(files)) {
-        const items = files
-          .filter((f) => f.name && !f.name.startsWith("."))
-          .map((f) => ({
-            name: f.name,
-            url: `${SUPABASE_URL}/storage/v1/object/public/hall-art/${encodeURIComponent(f.name)}`,
-          }));
-        setHall(items);
-      }
-    } catch {}
-  }
-
-  async function loadWall() {
-    setWallLoading(true);
-    try {
-      const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/wall_notes?select=*&order=created_at.desc&limit=50`,
-        { headers: authHeaders }
-      );
-      const rows = await res.json();
-      if (Array.isArray(rows)) setWall(rows);
-    } catch {}
-    setWallLoading(false);
-  }
-
-  useEffect(() => {
-    loadHall();
-    loadWall();
-  }, []);
-
-  async function sendDebate() {
-    if (!theme.trim()) return;
+  async function sendDebate(continueOnly = false) {
     setLoadingDebate(true);
     setDebateError("");
+    const currentVisitor = continueOnly ? "" : visitor.trim();
+    if (!continueOnly) setVisitor("");
+
+    const styleHint =
+      "Natural cafe conversation: respond simply in character with a light, human thought—no heavy philosophy or self-introductions on greetings. React directly to what the other guests just said at the table and build a real dialogue together.";
+
     try {
       const data = await callFn("hyper-table", {
-        theme: theme.trim(),
-        visitor: visitor.trim() || "Guest",
+        theme,
         language: lang,
+        history,
+        visitor: currentVisitor,
+        instruction: styleHint,
       });
-      const list = Array.isArray(data?.debate)
-        ? data.debate
-        : Array.isArray(data)
-        ? data
-        : [];
-      setDebate(
-        list.map((d) => ({
-          speaker: d.speaker || d.guest || "Guest",
-          text: cleanText(d.text || d.reply || d.message || ""),
-        }))
-      );
+      let turns = [];
+      if (Array.isArray(data)) turns = data;
+      else if (Array.isArray(data.replies)) turns = data.replies;
+      else if (Array.isArray(data.debate)) turns = data.debate;
+      else if (typeof data.debate === "string") {
+        const lines = data.debate.split("\n");
+        for (const line of lines) {
+          const m = line.match(/^(SARTRE|CIORAN|BECKETT|MOON\s*JAE|AIS):\s*(.*)$/i);
+          if (m) turns.push({ speaker: m.at(1), text: m.at(2) });
+        }
+        if (!turns.length) turns = [{ speaker: "Table", text: data.debate }];
+      } else if (data.text || data.answer || data.reply) {
+        turns = [{ speaker: "Table", text: data.text || data.answer || data.reply }];
+      }
+      const cleaned = turns
+        .map((x) => ({ speaker: x.speaker, text: cleanText(x.text) }))
+        .filter((x) => x.text);
+
+      setDebate((prev) => [...prev, ...cleaned]);
+      setHistory((h) => [
+        ...h,
+        ...(currentVisitor ? [{ speaker: "Visitor", text: currentVisitor }] : []),
+        ...cleaned.map((c) => ({ speaker: c.speaker, text: c.text })),
+      ]);
     } catch (e) {
       setDebateError(String(e.message || e));
     }
@@ -212,11 +206,11 @@ export default function App() {
   };
 
   const guestLabel = {
-    ais: "05. AIS — warm observer, streets, weather, art, guides artists who show promise",
-    moonjae: "04. Moon Jae — 21st-century neurotic, suspicious man of angst, lost identity before his mirror. Never politician, never musician.",
-    sartre: "01. Sartre — freedom, choice, bad faith",
-    cioran: "02. Cioran — lucid absurd, sleeplessness",
-    beckett: "03. Beckett — waiting, silence, persistence",
+    ais: "AIS — warm observer of streets, weather, and quiet moments",
+    moonjae: "Moon Jae — 21st-century neurotic, searching for himself in the cafe mirror",
+    sartre: "Sartre — present, sharp, attentive to choice",
+    cioran: "Cioran — lucid, ironic, awake",
+    beckett: "Beckett — spare words, quiet patience",
   };
 
   async function sendOne() {
@@ -227,42 +221,64 @@ export default function App() {
     setOneChat((c) => [...c, { speaker: "You", text: q }]);
     try {
       const data = await callFn(guestFn[oneGuest], {
-        message: q,
         text: q,
-        prompt: q,
-        guest: oneGuest,
+        question: q,
+        theme,
+        history: oneChat,
         language: lang,
+        instruction:
+          "Reply naturally in character like sitting at a cafe table—keep greetings light and human (a simple hello and a light thought, never reciting a bio or heavy lecture).",
       });
-      const reply = cleanText(
-        data?.reply || data?.text || data?.message || data?.response || JSON.stringify(data)
-      );
-      setOneChat((c) => [...c, { speaker: oneGuest.toUpperCase(), text: reply }]);
+      const firstItem = Array.isArray(data) ? data.at(0) : null;
+      const txt = cleanText(firstItem || data);
+      setOneChat((c) => [...c, { speaker: oneGuest, text: txt }]);
     } catch (e) {
       setOneChat((c) => [...c, { speaker: "Error", text: String(e.message || e) }]);
     }
     setOneLoading(false);
   }
 
+  async function changeLang(code) {
+    setLang(code);
+    setTranslating(true);
+    try {
+      const data = await callFn("hyper-translator", { text: theme, target: code });
+      const tr = cleanText(data);
+      if (tr) setTheme(tr);
+    } catch {}
+    setTranslating(false);
+  }
+
   async function playSinger() {
     setSingerLoading(true);
-    setSingerOut("");
-    setAudioUrl("");
+    setSingerOut(null);
+    if (audioUrl) {
+      URL.revokeObjectURL(audioUrl);
+      setAudioUrl("");
+    }
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/hyper-singer`, {
         method: "POST",
-        headers: authHeaders,
-        body: JSON.stringify({ song, voice: "baritone", tempo: 138, language: lang }),
+        headers,
+        body: JSON.stringify({ song, guest: "Baritone", voice: "RYONG", bpm: 138 }),
       });
       const ct = res.headers.get("content-type") || "";
       if (ct.includes("audio")) {
         const blob = await res.blob();
         setAudioUrl(URL.createObjectURL(blob));
+        setSingerOut(`▶ Playing: ${song} — Baritone RYONG (138 BPM)`);
       } else {
-        const data = await res.json();
-        if (data?.audioUrl || data?.url) {
-          setAudioUrl(data.audioUrl || data.url);
+        const raw = await res.text();
+        const cleaned = cleanText(raw);
+        let parsed = {};
+        try {
+          parsed = JSON.parse(raw);
+        } catch {}
+        if (parsed?.audioUrl || parsed?.url) {
+          setAudioUrl(parsed.audioUrl || parsed.url);
+          setSingerOut(`▶ Playing: ${song} — Baritone RYONG`);
         } else {
-          setSingerOut(cleanText(data?.text || data?.lyrics || JSON.stringify(data)));
+          setSingerOut(cleaned);
         }
       }
     } catch (e) {
@@ -271,45 +287,28 @@ export default function App() {
     setSingerLoading(false);
   }
 
-  async function uploadHall(e) {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  async function loadWall() {
+    setWallLoading(true);
     try {
-      await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${encodeURIComponent(file.name)}`, {
-        method: "POST",
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          "Content-Type": file.type || "image/jpeg",
-        },
-        body: file,
-      });
-      loadHall();
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/wall_signatures?select=*&order=created_at.desc&limit=100`,
+        {
+          headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
+        }
+      );
+      const data = await res.json();
+      setWall(Array.isArray(data) ? data : []);
     } catch {}
-  }
-
-  async function askGuide() {
-    try {
-      const data = await callFn("hyper-translator", {
-        text: "Guide a promising young artist visiting the Art's Caffe gallery in one warm, observant paragraph.",
-        language: lang,
-      });
-      setGuideOut(cleanText(data?.text || data?.translated || ""));
-    } catch (e) {
-      setGuideOut(String(e.message || e));
-    }
+    setWallLoading(false);
   }
 
   async function postWall() {
-    if (!wallMsg.trim()) return;
+    if (!wallName.trim() || !wallMsg.trim()) return;
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/wall_notes`, {
+      await fetch(`${SUPABASE_URL}/rest/v1/wall_signatures`, {
         method: "POST",
-        headers: authHeaders,
-        body: JSON.stringify({
-          name: wallName.trim() || "Anonymous Guest",
-          message: wallMsg.trim(),
-        }),
+        headers: { ...headers, Prefer: "return=representation" },
+        body: JSON.stringify([{ name: wallName.trim(), message: wallMsg.trim() }]),
       });
       setWallName("");
       setWallMsg("");
@@ -317,6 +316,79 @@ export default function App() {
     } catch {}
   }
 
+  async function deleteWall(id) {
+    if (!id) return;
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/wall_signatures?id=eq.${id}`, {
+        method: "DELETE",
+        headers,
+      });
+      loadWall();
+    } catch {}
+  }
+
+  useEffect(() => {
+    loadWall();
+    loadHall();
+  }, []);
+
+  async function loadHall() {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/hall-art`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ prefix: "", limit: 50 }),
+      });
+      const data = await res.json();
+      const files = Array.isArray(data) ? data : [];
+      setHall(
+        files
+          .filter((f) => f.name && !f.name.startsWith("."))
+          .map((f) => ({
+            name: f.name,
+            url: `${SUPABASE_URL}/storage/v1/object/public/hall-art/${f.name}`,
+          }))
+      );
+    } catch {}
+  }
+
+  async function uploadHall(e) {
+    const file = e.target.files ? e.target.files.item(0) : null;
+    if (!file) return;
+    const fileName = `${Date.now()}-${file.name}`;
+    await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${fileName}`, {
+      method: "POST",
+      headers: {
+        apikey: ANON_KEY,
+        Authorization: `Bearer ${ANON_KEY}`,
+        "Content-Type": file.type,
+      },
+      body: file,
+    });
+    loadHall();
+  }
+
+  async function deleteHall(name) {
+    try {
+      await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${name}`, {
+        method: "DELETE",
+        headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
+      });
+      loadHall();
+    } catch {}
+  }
+
+  async function askGuide() {
+    try {
+      const data = await callFn("hyper-ais", {
+        text: "Guide a promising young artist: which art schools, institutions, galleries, residencies should they try? Be warm, grounded, real-world observer.",
+        language: lang,
+      });
+      setGuideOut(cleanText(data));
+    } catch (e) {
+      setGuideOut(String(e.message || e));
+    }
+  }
   const inputStyle = {
     width: "100%",
     padding: "12px 14px",
@@ -342,8 +414,7 @@ export default function App() {
       }}
     >
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
-       
-          <div        
+        <header
           style={{
             display: "flex",
             justifyContent: "space-between",
@@ -374,9 +445,24 @@ export default function App() {
                 {l.label}
               </button>
             ))}
+            <button
+              onClick={toggleAdmin}
+              title="Admin Mode"
+              style={{
+                background: isAdmin ? "#badc58" : "transparent",
+                color: isAdmin ? "#1a1512" : "#f5ead9",
+                border: "1px solid #5c4f44",
+                padding: "6px 10px",
+                borderRadius: 20,
+                cursor: "pointer",
+                marginLeft: 4,
+              }}
+            >
+              {isAdmin ? "🔓 Admin" : "🔒"}
+            </button>
             {translating && <span style={{ fontSize: 14, opacity: 0.8 }}>{t.translating}</span>}
           </div>
-        </div>
+        </header>
 
         <nav style={{ display: "flex", gap: 10, margin: "24px 0", flexWrap: "wrap" }}>
           {[
@@ -417,25 +503,64 @@ export default function App() {
             <input
               value={visitor}
               onChange={(e) => setVisitor(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && sendDebate(false)}
               placeholder={t.visitor}
               style={inputStyle}
             />
-            <button
-              onClick={sendDebate}
-              disabled={loadingDebate}
-              style={{
-                background: "#e8d5b7",
-                color: "#1a1512",
-                padding: "11px 22px",
-                borderRadius: 22,
-                border: "none",
-                cursor: "pointer",
-                fontSize: 15,
-                fontWeight: "bold",
-              }}
-            >
-              {loadingDebate ? "…" : t.send}
-            </button>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <button
+                onClick={() => sendDebate(false)}
+                disabled={loadingDebate}
+                style={{
+                  background: "#e8d5b7",
+                  color: "#1a1512",
+                  padding: "11px 22px",
+                  borderRadius: 22,
+                  border: "none",
+                  cursor: "pointer",
+                  fontSize: 15,
+                  fontWeight: "bold",
+                }}
+              >
+                {loadingDebate ? "…" : t.send}
+              </button>
+              {debate.length > 0 && (
+                <button
+                  onClick={() => sendDebate(true)}
+                  disabled={loadingDebate}
+                  style={{
+                    background: "#3a322b",
+                    color: "#f5ead9",
+                    padding: "11px 18px",
+                    borderRadius: 22,
+                    border: "1px solid #e8d5b7",
+                    cursor: "pointer",
+                    fontSize: 14,
+                  }}
+                >
+                  {loadingDebate ? "…" : "Continue Table Dialogue →"}
+                </button>
+              )}
+              {debate.length > 0 && (
+                <button
+                  onClick={() => {
+                    setDebate([]);
+                    setHistory([]);
+                  }}
+                  style={{
+                    background: "transparent",
+                    color: "#b8a898",
+                    padding: "11px 14px",
+                    borderRadius: 22,
+                    border: "1px solid #5c4f44",
+                    cursor: "pointer",
+                    fontSize: 13,
+                  }}
+                >
+                  Clear Table
+                </button>
+              )}
+            </div>
             {debateError && <p style={{ color: "#ff9a9a", marginTop: 12 }}>{debateError}</p>}
             <div style={{ marginTop: 20, display: "grid", gap: 14 }}>
               {debate.map((d, i) => (
@@ -502,7 +627,7 @@ export default function App() {
               value={oneInput}
               onChange={(e) => setOneInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && sendOne()}
-              placeholder="Ask..."
+              placeholder="Say hello or share a thought..."
               style={inputStyle}
             />
             <button
@@ -577,16 +702,7 @@ export default function App() {
                   marginTop: 14,
                 }}
               >
-                <pre
-                  style={{
-                    whiteSpace: "pre-wrap",
-                    fontFamily: "inherit",
-                    margin: 0,
-                    wordBreak: "break-word",
-                  }}
-                >
-                  {typeof singerOut === "string" ? singerOut : JSON.stringify(singerOut, null, 2)}
-                </pre>
+                {String(singerOut)}
               </div>
             )}
           </section>
@@ -657,23 +773,39 @@ export default function App() {
                     style={{ width: "100%", height: 150, objectFit: "cover" }}
                   />
                   <p style={{ color: "#1a1512", padding: "10px 12px 4px", margin: 0 }}>{h.name}</p>
-                  <button
-                    onClick={() => {
-                      setTheme(`Discuss artwork: ${h.name}`);
-                      setTab("debate");
-                    }}
-                    style={{
-                      margin: 10,
-                      background: "#1a1512",
-                      color: "#f5ead9",
-                      padding: "7px 14px",
-                      borderRadius: 20,
-                      border: "none",
-                      cursor: "pointer",
-                    }}
-                  >
-                    {t.discuss}
-                  </button>
+                  <div style={{ display: "flex", gap: 6, padding: 10 }}>
+                    <button
+                      onClick={() => {
+                        setTheme(`Discuss artwork: ${h.name}`);
+                        setTab("debate");
+                      }}
+                      style={{
+                        background: "#1a1512",
+                        color: "#f5ead9",
+                        padding: "7px 14px",
+                        borderRadius: 20,
+                        border: "none",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {t.discuss}
+                    </button>
+                    {isAdmin && (
+                      <button
+                        onClick={() => deleteHall(h.name)}
+                        style={{
+                          background: "#c0392b",
+                          color: "#fff",
+                          padding: "7px 12px",
+                          borderRadius: 20,
+                          border: "none",
+                          cursor: "pointer",
+                        }}
+                      >
+                        × Delete
+                      </button>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -684,6 +816,9 @@ export default function App() {
         {tab === "wall" && (
           <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
             <h2 style={{ marginTop: 0 }}>{t.wall}</h2>
+            <p style={{ opacity: 0.8, fontStyle: "italic", marginTop: -6 }}>
+              Leave a memory note on the cafe wall — visitors can read it years later.
+            </p>
             <input
               value={wallName}
               onChange={(e) => setWallName(e.target.value)}
@@ -693,6 +828,7 @@ export default function App() {
             <input
               value={wallMsg}
               onChange={(e) => setWallMsg(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && postWall()}
               placeholder={t.message}
               style={inputStyle}
             />
@@ -725,27 +861,63 @@ export default function App() {
                 {t.refresh}
               </button>
             </div>
-            <div style={{ display: "grid", gap: 12, marginTop: 18 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+                gap: 16,
+                marginTop: 22,
+              }}
+            >
               {wall.map((w, i) => (
                 <div
-                  key={i}
+                  key={w.id || i}
                   style={{
-                    background: "#f5ead9",
+                    background: NOTE_COLORS[i % NOTE_COLORS.length],
                     color: "#1a1512",
-                    padding: 14,
-                    borderRadius: 14,
+                    padding: 16,
+                    borderRadius: 6,
+                    boxShadow: "0 4px 10px rgba(0,0,0,0.35)",
+                    transform: i % 2 === 0 ? "rotate(-1deg)" : "rotate(1deg)",
                   }}
                 >
-                  <strong>{w.name}</strong>
-                  <p style={{ margin: "6px 0 0" }}>{w.message}</p>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <strong>{w.name}</strong>
+                    {isAdmin && w.id && (
+                      <button
+                        onClick={() => deleteWall(w.id)}
+                        style={{
+                          background: "#c0392b",
+                          color: "#fff",
+                          border: "none",
+                          borderRadius: 12,
+                          padding: "2px 8px",
+                          cursor: "pointer",
+                          fontSize: 12,
+                        }}
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                  <p style={{ margin: "8px 0" }}>{w.message}</p>
+                  {w.created_at && (
+                    <small style={{ opacity: 0.65, fontSize: 12 }}>
+                      {new Date(w.created_at).toLocaleDateString()}
+                    </small>
+                  )}
                 </div>
               ))}
             </div>
             {wallLoading && <p>Loading wall…</p>}
+            {!wallLoading && !wall.length && (
+              <p style={{ opacity: 0.75, marginTop: 16 }}>
+                No notes visible yet — be the first to leave a note on the wall!
+              </p>
+            )}
           </section>
         )}
       </div>
     </div>
   );
 }
-
