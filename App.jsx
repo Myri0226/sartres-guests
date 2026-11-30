@@ -453,7 +453,9 @@ export default function App() {
   async function uploadSong(e) {
     const file = e.target.files ? e.target.files.item(0) : null;
     if (!file) return;
-    const fileName = `${Date.now()}-${file.name}`;
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const fileName = `${Date.now()}-${safeName}`;
+
     await fetch(`${SUPABASE_URL}/storage/v1/object/cafe-songs/${fileName}`, {
       method: "POST",
       headers: {
