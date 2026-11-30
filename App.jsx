@@ -383,31 +383,46 @@ export default function App() {
     loadHall();
     loadSongs();
   }, []);
+  const isAudioFile = (name = "") => /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(name);
 
   async function loadHall() {
     try {
       const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/hall-art`, {
         method: "POST",
         headers,
-        body: JSON.stringify({ prefix: "", limit: 50 }),
+        body: JSON.stringify({ prefix: "", limit: 100 }),
       });
       const data = await res.json();
       const files = Array.isArray(data) ? data : [];
       setHall(
         files
-          .filter((f) => f.name && !f.name.startsWith("."))
+          .filter((f) => f.name && !f.name.startsWith(".") && !isAudioFile(f.name))
           .map((f) => ({
             name: f.name,
-            url: `${SUPABASE_URL}/storage/v1/object/public/hall-art/${f.name}`,
+            url: `${SUPABASE_URL}/storage/v1/object/public/hall-art/${encodeURIComponent(f.name)}`,
+          }))
+      );
+      setUploadedSongs(
+        files
+          .filter((f) => f.name && !f.name.startsWith(".") && isAudioFile(f.name))
+          .map((f) => ({
+            name: f.name,
+            title: f.name.replace(/^\d+-/, "").replace(/\.[^/.]+$/, "").replace(/_/g, " "),
+            url: `${SUPABASE_URL}/storage/v1/object/public/hall-art/${encodeURIComponent(f.name)}`,
           }))
       );
     } catch {}
   }
 
+  async function loadSongs() {
+    return loadHall();
+  }
+
   async function uploadHall(e) {
     const file = e.target.files ? e.target.files.item(0) : null;
     if (!file) return;
-    const fileName = `${Date.now()}-${file.name}`;
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const fileName = `${Date.now()}-${safeName}`;
     await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${fileName}`, {
       method: "POST",
       headers: {
@@ -422,41 +437,20 @@ export default function App() {
 
   async function deleteHall(name) {
     try {
-      await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${name}`, {
+      await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${encodeURIComponent(name)}`, {
         method: "DELETE",
         headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
       });
       loadHall();
     } catch {}
   }
-  async function loadSongs() {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/cafe-songs`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ prefix: "", limit: 50 }),
-      });
-      const data = await res.json();
-      const files = Array.isArray(data) ? data : [];
-      setUploadedSongs(
-        files
-          .filter((f) => f.name && !f.name.startsWith("."))
-          .map((f) => ({
-            name: f.name,
-            title: f.name.replace(/^\d+-/, "").replace(/\.[^/.]+$/, ""),
-            url: `${SUPABASE_URL}/storage/v1/object/public/cafe-songs/${f.name}`,
-          }))
-      );
-    } catch {}
-  }
 
   async function uploadSong(e) {
     const file = e.target.files ? e.target.files.item(0) : null;
     if (!file) return;
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const fileName = `${Date.now()}-${safeName}`;
-
-    await fetch(`${SUPABASE_URL}/storage/v1/object/cafe-songs/${fileName}`, {
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${fileName}`, {
       method: "POST",
       headers: {
         apikey: ANON_KEY,
@@ -465,19 +459,25 @@ export default function App() {
       },
       body: file,
     });
-    loadSongs();
+    if (!res.ok) {
+      const err = await res.text();
+      alert("Upload error: " + err);
+    }
+    loadHall();
   }
 
   async function deleteSong(name) {
     try {
-      await fetch(`${SUPABASE_URL}/storage/v1/object/cafe-songs/${name}`, {
+      await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${encodeURIComponent(name)}`, {
         method: "DELETE",
         headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
       });
-      loadSongs();
+      loadHall();
     } catch {}
   }
 
+  
+   
   async function askGuide() {
     try {
       const data = await callFn("hyper-ais", {
