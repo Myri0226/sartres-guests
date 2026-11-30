@@ -157,6 +157,8 @@ export default function App() {
   const [wallLoading, setWallLoading] = useState(false);
 
   const [hall, setHall] = useState([]);
+  const [uploadedSongs, setUploadedSongs] = useState([]);
+
   const [guideOut, setGuideOut] = useState("");
   const [translating, setTranslating] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
