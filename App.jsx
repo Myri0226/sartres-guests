@@ -89,6 +89,45 @@ function cleanText(val) {
 }
 
 const NOTE_COLORS = ["#f6e58d", "#ffbe76", "#badc58", "#dff9fb", "#f8a5c2"];
+const KARAOKE_SONGS = [
+  {
+    id: "who-am-i",
+    title: "Who Am I",
+    style: "Low male baritone, anxious, trapped, lucid, 138 BPM psycho trance",
+    lyrics: "Who am I, who am I? Tell me now, tell me why — staring at a stranger in the cafe glass.",
+  },
+  {
+    id: "take-me-away",
+    title: "Take Me Away",
+    style: "Low male baritone, breathy, 138 BPM psycho trance, whispered call-and-response",
+    lyrics: "Take me away from the noise of this street, where the rain and the midnight quietly meet.",
+  },
+  {
+    id: "paper-crown",
+    title: "Paper Crown",
+    style: "Low male baritone, deep, ironic, cutting, 118 BPM alt-pop, whispered verse, strong chorus",
+    lyrics: "Paper crown on a sleepless head — say my name, say it loud before the night is dead.",
+  },
+  {
+    id: "my-dear-dear",
+    title: "My Dear Dear",
+    style: "Low male baritone, tired, tender, dark little miracle, 146 BPM gothic industrial, low and slow",
+    lyrics: "My dear dear, sit down by the window light, even broken clocks tell the truth tonight.",
+  },
+  {
+    id: "batuta",
+    title: "Batuta",
+    style: "Low male baritone, rhythmic, fierce, driving pulse, dark folk-trance",
+    lyrics: "Step by step on the wooden floor, hear the rhythm knocking at the midnight door.",
+  },
+  {
+    id: "custom",
+    title: "✍️ Write Your Own Song (First Sight)",
+    style: "Low male baritone, warm, close-mic cafe ballad, slow piano",
+    lyrics: "",
+  },
+];
+
 export default function App() {
   const [lang, setLang] = useState("en");
   const [tab, setTab] = useState("debate");
