@@ -678,8 +678,75 @@ export default function App() {
             </div>
           </section>
         )}
-
         {tab === "one" && (
+          <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
+            <h2 style={{ marginTop: 0 }}>{t.one}</h2>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+              {Object.keys(guestLabel).map((g) => (
+                <button
+                  key={g}
+                  onClick={() => {
+                    setOneGuest(g);
+                    setOneChat([]);
+                  }}
+                  style={{
+                    background: oneGuest === g ? "#e8d5b7" : "#3a322b",
+                    color: oneGuest === g ? "#1a1512" : "#f5ead9",
+                    padding: "9px 15px",
+                    borderRadius: 20,
+                    border: "none",
+                    cursor: "pointer",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  {g}
+                </button>
+              ))}
+            </div>
+            <p style={{ opacity: 0.85, fontStyle: "italic" }}>{guestLabel[oneGuest]}</p>
+            <div style={{ display: "grid", gap: 12, margin: "16px 0" }}>
+              {oneChat.map((c, i) => (
+                <div
+                  key={i}
+                  style={{
+                    background: c.speaker === "You" ? "#3a322b" : "#f5ead9",
+                    color: c.speaker === "You" ? "#f5ead9" : "#1a1512",
+                    padding: 14,
+                    borderRadius: 14,
+                  }}
+                >
+                  <strong style={{ textTransform: "uppercase" }}>{c.speaker}</strong>
+                  <p style={{ margin: "6px 0 0" }}>{c.text}</p>
+                </div>
+              ))}
+            </div>
+            <input
+              value={oneInput}
+              onChange={(e) => setOneInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && sendOne()}
+              placeholder="Say hello or share a thought..."
+              style={inputStyle}
+            />
+            <button
+              onClick={sendOne}
+              disabled={oneLoading}
+              style={{
+                background: "#e8d5b7",
+                color: "#1a1512",
+                padding: "11px 22px",
+                borderRadius: 22,
+                border: "none",
+                cursor: "pointer",
+                fontSize: 15,
+                fontWeight: "bold",
+              }}
+            >
+              {oneLoading ? "…" : t.send}
+            </button>
+          </section>
+        )}
+
+        {tab === "songs" && (
           <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
 
             <h2 style={{ marginTop: 0 }}>{t.songs} — Baritone Voice (Karaoke & First Sight)</h2>
