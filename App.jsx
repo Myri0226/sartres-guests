@@ -104,7 +104,10 @@ export default function App() {
   const [oneChat, setOneChat] = useState([]);
   const [oneLoading, setOneLoading] = useState(false);
 
-  const [song, setSong] = useState("who-am-i");
+  const [song, setSong] = useState("who-am-i"); 
+  const [songStyle, setSongStyle] = useState(KARAOKE_SONGS.at(0).style);
+  const [songLyrics, setSongLyrics] = useState(KARAOKE_SONGS.at(0).lyrics);
+
   const [singerOut, setSingerOut] = useState(null);
   const [audioUrl, setAudioUrl] = useState("");
   const [singerLoading, setSingerLoading] = useState(false);
@@ -259,8 +262,15 @@ export default function App() {
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/hyper-singer`, {
         method: "POST",
-        headers,
-        body: JSON.stringify({ song, guest: "Baritone", voice: "RYONG", bpm: 138 }),
+        headers,        
+        body: JSON.stringify({
+        song,
+        lyrics: songLyrics,
+        text: songLyrics,
+        style: songStyle,
+        guest: "Baritone", 
+        }),
+ 
       });
       const ct = res.headers.get("content-type") || "";
       if (ct.includes("audio")) {
@@ -648,8 +658,7 @@ export default function App() {
             </button>
           </section>
         )}
-
-        {tab === "songs" && (
+     {tab === "songs" && (
           <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
             <h2 style={{ marginTop: 0 }}>{t.songs} — Baritone RYONG, 138 BPM</h2>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
@@ -675,39 +684,7 @@ export default function App() {
                 disabled={singerLoading}
                 style={{
                   background: "#e8d5b7",
-                  color: "#1a1512",
-                  padding: "11px 22px",
-                  borderRadius: 22,
-                  border: "none",
-                  cursor: "pointer",
-                  fontSize: 15,
-                  fontWeight: "bold",
-                }}
-              >
-                {singerLoading ? "…" : `▶ ${t.play}`}
-              </button>
-            </div>
-            {audioUrl && (
-              <div style={{ marginTop: 16 }}>
-                <audio controls autoPlay src={audioUrl} style={{ width: "100%" }} />
-              </div>
-            )}
-            {singerOut && (
-              <div
-                style={{
-                  background: "#f5ead9",
-                  color: "#1a1512",
-                  padding: 16,
-                  borderRadius: 14,
-                  marginTop: 14,
-                }}
-              >
-                {String(singerOut)}
-              </div>
-            )}
-          </section>
-        )}
-
+                
         {tab === "hall" && (
           <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
             <h2 style={{ marginTop: 0 }}>{t.hall} — AIS Guide</h2>
