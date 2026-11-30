@@ -340,6 +340,7 @@ export default function App() {
   useEffect(() => {
     loadWall();
     loadHall();
+    loadSongs();
   }, []);
 
   async function loadHall() {
@@ -385,6 +386,52 @@ export default function App() {
         headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
       });
       loadHall();
+    } catch {}
+  }
+  async function loadSongs() {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/cafe-songs`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ prefix: "", limit: 50 }),
+      });
+      const data = await res.json();
+      const files = Array.isArray(data) ? data : [];
+      setUploadedSongs(
+        files
+          .filter((f) => f.name && !f.name.startsWith("."))
+          .map((f) => ({
+            name: f.name,
+            title: f.name.replace(/^\d+-/, "").replace(/\.[^/.]+$/, ""),
+            url: `${SUPABASE_URL}/storage/v1/object/public/cafe-songs/${f.name}`,
+          }))
+      );
+    } catch {}
+  }
+
+  async function uploadSong(e) {
+    const file = e.target.files ? e.target.files.item(0) : null;
+    if (!file) return;
+    const fileName = `${Date.now()}-${file.name}`;
+    await fetch(`${SUPABASE_URL}/storage/v1/object/cafe-songs/${fileName}`, {
+      method: "POST",
+      headers: {
+        apikey: ANON_KEY,
+        Authorization: `Bearer ${ANON_KEY}`,
+        "Content-Type": file.type || "audio/mpeg",
+      },
+      body: file,
+    });
+    loadSongs();
+  }
+
+  async function deleteSong(name) {
+    try {
+      await fetch(`${SUPABASE_URL}/storage/v1/object/cafe-songs/${name}`, {
+        method: "DELETE",
+        headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
+      });
+      loadSongs();
     } catch {}
   }
 
@@ -658,6 +705,63 @@ export default function App() {
             </button>
           </section>
         )}
+                    <hr style={{ borderColor: "#5c4f44", margin: "24px 0" }} />
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+              <h3 style={{ margin: 0 }}>Cafe Jukebox — Original Recordings</h3>
+              <label
+                style={{
+                  background: "#f5ead9",
+                  color: "#1a1512",
+                  padding: "10px 18px",
+                  borderRadius: 22,
+                  cursor: "pointer",
+                  fontWeight: "bold",
+                  fontSize: 14,
+                }}
+              >
+                🎵 Upload Your Song
+                <input type="file" accept="audio/*" onChange={uploadSong} style={{ display: "none" }} />
+              </label>
+            </div>
+            <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
+              {uploadedSongs.map((s, i) => (
+                <div
+                  key={i}
+                  style={{
+                    background: "#3a322b",
+                    padding: 14,
+                    borderRadius: 14,
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                    <strong>{s.title}</strong>
+                    {isAdmin && (
+                      <button
+                        onClick={() => deleteSong(s.name)}
+                        style={{
+                          background: "#c0392b",
+                          color: "#fff",
+                          border: "none",
+                          borderRadius: 12,
+                          padding: "4px 10px",
+                          cursor: "pointer",
+                          fontSize: 12,
+                        }}
+                      >
+                        × Delete
+                      </button>
+                    )}
+                  </div>
+                  <audio controls src={s.url} style={{ width: "100%" }} />
+                </div>
+              ))}
+              {!uploadedSongs.length && (
+                <p style={{ opacity: 0.75, fontSize: 14 }}>
+                  No original recordings uploaded yet — upload MP3/WAV tracks to share in the cafe!
+                </p>
+              )}
+            </div>
+
      {tab === "songs" && (
           <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
             <h2 style={{ marginTop: 0 }}>{t.songs} — Baritone RYONG, 138 BPM</h2>
