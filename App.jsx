@@ -376,7 +376,7 @@ export default function App() {
             ))}
             {translating && <span style={{ fontSize: 14, opacity: 0.8 }}>{t.translating}</span>}
           </div>
-        </header>
+        </div>
 
         <nav style={{ display: "flex", gap: 10, margin: "24px 0", flexWrap: "wrap" }}>
           {[
@@ -604,21 +604,6 @@ export default function App() {
                   borderRadius: 22,
                   cursor: "pointer",
                   display: "inline-block",
-                  fontWeight: "bold",
-                }}
-              >
-                {t.upload}
-                <input type="file" accept="image/*" onChange={uploadHall} style={{ display: "none" }} />
-              </label>
-              <button
-                onClick={askGuide}
-                style={{
-                  background: "#f5ead9",
-                  color: "#1a1512",
-                  padding: "11px 18px",
-                  borderRadius: 22,
-                  border: "none",
-                  cursor: "pointer",
                   fontWeight: "bold",
                 }}
               >
