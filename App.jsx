@@ -640,60 +640,68 @@ export default function App() {
 
         {tab === "one" && (
           <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
-            <h2 style={{ marginTop: 0 }}>{t.one}</h2>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-              {Object.keys(guestLabel).map((g) => (
-                <button
-                  key={g}
-                  onClick={() => {
-                    setOneGuest(g);
-                    setOneChat([]);
-                  }}
-                  style={{
-                    background: oneGuest === g ? "#e8d5b7" : "#3a322b",
-                    color: oneGuest === g ? "#1a1512" : "#f5ead9",
-                    padding: "9px 15px",
-                    borderRadius: 20,
-                    border: "none",
-                    cursor: "pointer",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {g}
-                </button>
+
+            <h2 style={{ marginTop: 0 }}>{t.songs} — Baritone Voice (Karaoke & First Sight)</h2>
+            <p style={{ opacity: 0.8, fontStyle: "italic", marginTop: -6 }}>
+              Pick a title from the cafe repertoire or write your own lyrics & style for first-sight singing.
+            </p>
+            <label style={{ display: "block", marginBottom: 6, fontSize: 14, opacity: 0.85 }}>
+              1. Choose Title (Karaoke Repertoire):
+            </label>
+            <select
+              value={song}
+              onChange={(e) => {
+                const chosen = KARAOKE_SONGS.find((s) => s.id === e.target.value) || KARAOKE_SONGS.at(0);
+                setSong(chosen.id);
+                setSongStyle(chosen.style);
+                setSongLyrics(chosen.lyrics);
+              }}
+              style={{
+                width: "100%",
+                padding: "12px 14px",
+                marginBottom: 12,
+                borderRadius: 12,
+                background: "#f5ead9",
+                color: "#1a1512",
+                fontSize: 15,
+                fontWeight: "bold",
+              }}
+            >
+              {KARAOKE_SONGS.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.title}
+                </option>
               ))}
-            </div>
-            <p style={{ opacity: 0.85, fontStyle: "italic" }}>{guestLabel[oneGuest]}</p>
-            <div style={{ display: "grid", gap: 12, margin: "16px 0" }}>
-              {oneChat.map((c, i) => (
-                <div
-                  key={i}
-                  style={{
-                    background: c.speaker === "You" ? "#3a322b" : "#f5ead9",
-                    color: c.speaker === "You" ? "#f5ead9" : "#1a1512",
-                    padding: 14,
-                    borderRadius: 14,
-                  }}
-                >
-                  <strong style={{ textTransform: "uppercase" }}>{c.speaker}</strong>
-                  <p style={{ margin: "6px 0 0" }}>{c.text}</p>
-                </div>
-              ))}
-            </div>
+            </select>
+
+            <label style={{ display: "block", marginBottom: 6, fontSize: 14, opacity: 0.85 }}>
+              2. Musical Style / Tempo (editable):
+            </label>
             <input
-              value={oneInput}
-              onChange={(e) => setOneInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && sendOne()}
-              placeholder="Say hello or share a thought..."
+              value={songStyle}
+              onChange={(e) => setSongStyle(e.target.value)}
+              placeholder="e.g. Slow jazz baritone, 80 BPM, rain outside..."
               style={inputStyle}
             />
+
+            <label style={{ display: "block", marginBottom: 6, fontSize: 14, opacity: 0.85 }}>
+              3. Lyrics to Sing (edit or write your own at first sight):
+            </label>
+            <textarea
+              rows={4}
+              value={songLyrics}
+              onChange={(e) => setSongLyrics(e.target.value)}
+              placeholder="Write any verses here and Baritone Voice will sing them at first sight..."
+              style={{ ...inputStyle, resize: "vertical" }}
+            />
+
             <button
-              onClick={sendOne}
-              disabled={oneLoading}
+              onClick={playSinger}
+              disabled={singerLoading || !songLyrics.trim()}
               style={{
                 background: "#e8d5b7",
                 color: "#1a1512",
-                padding: "11px 22px",
+                padding: "12px 24px",
                 borderRadius: 22,
                 border: "none",
                 cursor: "pointer",
@@ -701,11 +709,29 @@ export default function App() {
                 fontWeight: "bold",
               }}
             >
-              {oneLoading ? "…" : t.send}
+              {singerLoading ? "Singing…" : `▶ ${t.play}`}
             </button>
-          </section>
-        )}
-                    <hr style={{ borderColor: "#5c4f44", margin: "24px 0" }} />
+
+            {audioUrl && (
+              <div style={{ marginTop: 16 }}>
+                <audio controls autoPlay src={audioUrl} style={{ width: "100%" }} />
+              </div>
+            )}
+            {singerOut && (
+              <div
+                style={{
+                  background: "#f5ead9",
+                  color: "#1a1512",
+                  padding: 16,
+                  borderRadius: 14,
+                  marginTop: 14,
+                }}
+              >
+                {String(singerOut)}
+              </div>
+            )}
+
+            <hr style={{ borderColor: "#5c4f44", margin: "24px 0" }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
               <h3 style={{ margin: 0 }}>Cafe Jukebox — Original Recordings</h3>
               <label
@@ -723,6 +749,7 @@ export default function App() {
                 <input type="file" accept="audio/*" onChange={uploadSong} style={{ display: "none" }} />
               </label>
             </div>
+
             <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
               {uploadedSongs.map((s, i) => (
                 <div
@@ -757,14 +784,16 @@ export default function App() {
               ))}
               {!uploadedSongs.length && (
                 <p style={{ opacity: 0.75, fontSize: 14 }}>
-            No original recordings uploaded yet — upload MP3/WAV tracks to share in the cafe!
+                  No original recordings uploaded yet — upload MP3/WAV tracks to share in the cafe!
                 </p>
               )}
             </div>
           </section>
         )}
 
-        {tab === "hall" && (
+
+              
+                      
 
                   
   
