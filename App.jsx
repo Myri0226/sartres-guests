@@ -1,12 +1,7 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const headers = {
-  apikey: ANON_KEY,
-  Authorization: `Bearer ${ANON_KEY}`,
-  "Content-Type": "application/json",
-};
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 const LANGS = [
   { code: "en", label: "EN" },
@@ -19,191 +14,36 @@ const LANGS = [
   { code: "pt", label: "PT" },
 ];
 
-const UI = {
-  en: {
-    title: "Sartre's Guests · Art's Caffe",
-    tag: "No gossip. Only ideas",
-    debate: "Full Table Debate",
-    one: "1-on-1",
-    songs: "Songs / Baritone",
-    hall: "Hall Art",
-    wall: "Wall — I was here",
-    theme: "Theme",
-    visitor: "Your reply (visitor)",
-    send: "Send to the Table",
-    name: "Name",
-    message: "Message",
-    post: "Post to Wall",
-    refresh: "Refresh",
-    guide: "AIS Guide",
-    upload: "Upload Art",
-    discuss: "Let's discuss this",
-    play: "Play",
-    translating: "Translating...",
-  },
-  ro: {
-    title: "Oaspeții lui Sartre · Art's Caffe",
-    tag: "Fără bârfe. Doar idei",
-    debate: "Dezbatere la Masă",
-    one: "1-la-1",
-    songs: "Cântece / Bariton",
-    hall: "Sala de Artă",
-    wall: "Perete — Am fost aici",
-    theme: "Temă",
-    visitor: "Replica ta (vizitator)",
-    send: "Trimite la Masă",
-    name: "Nume",
-    message: "Mesaj",
-    post: "Postează pe Perete",
-    refresh: "Reîmprospătează",
-    guide: "Ghid AIS",
-    upload: "Încarcă Artă",
-    discuss: "Hai să discutăm",
-    play: "Cântă",
-    translating: "Se traduce...",
-  },
-  ko: {
-    title: "사르트르의 손님들 · Art's Caffe",
-    tag: "가십은 없다. 오직 사유만",
-    debate: "원탁 토론",
-    one: "1:1 대화",
-    songs: "노래 / 바리톤",
-    hall: "아트 홀",
-    wall: "방명록 — 다녀가다",
-    theme: "주제",
-    visitor: "방문자 한마디",
-    send: "테이블에 보내기",
-    name: "이름",
-    message: "메시지",
-    post: "벽에 남기기",
-    refresh: "새로고침",
-    guide: "AIS 가이드",
-    upload: "작품 올리기",
-    discuss: "이 작품 토론하기",
-    play: "재생",
-    translating: "번역 중...",
-  },
-  es: {
-    title: "Invitados de Sartre · Art's Caffe",
-    tag: "Sin chismes. Solo ideas",
-    debate: "Debate en la Mesa",
-    one: "1-a-1",
-    songs: "Canciones / Barítono",
-    hall: "Sala de Arte",
-    wall: "Muro — Estuve aquí",
-    theme: "Tema",
-    visitor: "Tu respuesta (visitante)",
-    send: "Enviar a la Mesa",
-    name: "Nombre",
-    message: "Mensaje",
-    post: "Publicar en el Muro",
-    refresh: "Actualizar",
-    guide: "Guía AIS",
-    upload: "Subir Arte",
-    discuss: "Hablemos de esto",
-    play: "Reproducir",
-    translating: "Traduciendo...",
-  },
-  zh: {
-    title: "萨特的客人们 · Art's Caffe",
-    tag: "没有闲话，只有思想",
-    debate: "圆桌辩论",
-    one: "一对一对话",
-    songs: "歌曲 / 男中音",
-    hall: "艺术大厅",
-    wall: "留言墙 — 我曾来过",
-    theme: "主题",
-    visitor: "你的发言（访客）",
-    send: "发送到圆桌",
-    name: "名字",
-    message: "留言",
-    post: "发布到墙上",
-    refresh: "刷新",
-    guide: "AIS 艺术指南",
-    upload: "上传作品",
-    discuss: "讨论这件作品",
-    play: "播放",
-    translating: "翻译中...",
-  },
-  fr: {
-    title: "Les Invités de Sartre · Art's Caffe",
-    tag: "Pas de commérages. Seulement des idées",
-    debate: "Débat à la Table",
-    one: "1-à-1",
-    songs: "Chansons / Baryton",
-    hall: "Galerie d'Art",
-    wall: "Mur — J'étais ici",
-    theme: "Thème",
-    visitor: "Votre réplique (visiteur)",
-    send: "Envoyer à la Table",
-    name: "Nom",
-    message: "Message",
-    post: "Publier sur le Mur",
-    refresh: "Actualiser",
-    guide: "Guide AIS",
-    upload: "Ajouter une Œuvre",
-    discuss: "Discutons-en",
-    play: "Écouter",
-    translating: "Traduction...",
-  },
-  de: {
-    title: "Sartres Gäste · Art's Caffe",
-    tag: "Kein Klatsch. Nur Ideen",
-    debate: "Tischdebatte",
-    one: "1-zu-1",
-    songs: "Lieder / Bariton",
-    hall: "Kunsthalle",
-    wall: "Mauer — Ich war hier",
-    theme: "Thema",
-    visitor: "Deine Antwort (Besucher)",
-    send: "An den Tisch senden",
-    name: "Name",
-    message: "Nachricht",
-    post: "An die Mauer heften",
-    refresh: "Aktualisieren",
-    guide: "AIS-Führer",
-    upload: "Kunst hochladen",
-    discuss: "Darüber diskutieren",
-    play: "Abspielen",
-    translating: "Übersetze...",
-  },
-  pt: {
-    title: "Convidados de Sartre · Art's Caffe",
-    tag: "Sem fofocas. Apenas ideias",
-    debate: "Debate na Mesa",
-    one: "1-a-1",
-    songs: "Canções / Barítono",
-    hall: "Salão de Arte",
-    wall: "Muro — Estive aqui",
-    theme: "Tema",
-    visitor: "Sua resposta (visitante)",
-    send: "Enviar para a Mesa",
-    name: "Nome",
-    message: "Mensagem",
-    post: "Publicar no Muro",
-    refresh: "Atualizar",
-    guide: "Guia AIS",
-    upload: "Enviar Arte",
-    discuss: "Vamos discutir isto",
-    play: "Tocar",
-    translating: "Traduzindo...",
-  },
+const UI_BASE = {
+  title: "Sartre's Guests — Art's Caffe",
+  tag: "No gossip. Only ideas.",
+  debate: "Full Table Debate",
+  one: "1-on-1",
+  songs: "Songs / Baritone",
+  hall: "Hall Art",
+  wall: "Wall — I was here",
+  theme: "Theme or question for the table...",
+  visitor: "Your name (optional)...",
+  send: "Send",
+  play: "Play Song",
+  upload: "Upload Artwork",
+  guide: "Ask AIS Guide",
+  discuss: "Discuss at Table",
+  name: "Your name...",
+  message: "Leave your note on the wall...",
+  post: "Post Note",
+  refresh: "Refresh",
+  translating: "Translating...",
 };
-
-function cleanText(s) {
-  return String(s || "")
-    .replace(/\*/g, "")
-    .replace(/\(.*?\)/g, "")
-    .replace(/\n/g, " ")
-    .trim();
-}
 
 export default function App() {
   const [lang, setLang] = useState("en");
+  const [t, setT] = useState(UI_BASE);
+  const [translating, setTranslating] = useState(false);
   const [tab, setTab] = useState("debate");
-  const [theme, setTheme] = useState("Who am I?");
+
+  const [theme, setTheme] = useState("");
   const [visitor, setVisitor] = useState("");
-  const [history, setHistory] = useState([]);
   const [debate, setDebate] = useState([]);
   const [loadingDebate, setLoadingDebate] = useState(false);
   const [debateError, setDebateError] = useState("");
@@ -214,293 +54,262 @@ export default function App() {
   const [oneLoading, setOneLoading] = useState(false);
 
   const [song, setSong] = useState("who-am-i");
-  const [singerOut, setSingerOut] = useState(null);
   const [audioUrl, setAudioUrl] = useState("");
+  const [singerOut, setSingerOut] = useState("");
   const [singerLoading, setSingerLoading] = useState(false);
+
+  const [hall, setHall] = useState([]);
+  const [guideOut, setGuideOut] = useState("");
 
   const [wall, setWall] = useState([]);
   const [wallName, setWallName] = useState("");
   const [wallMsg, setWallMsg] = useState("");
   const [wallLoading, setWallLoading] = useState(false);
 
-  const [hall, setHall] = useState([]);
-  const [guideOut, setGuideOut] = useState("");
-  const [translating, setTranslating] = useState(false);
+  const authHeaders = {
+    "Content-Type": "application/json",
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+  };
 
-  const t = UI[lang] || UI.en;
+  function cleanText(raw) {
+    if (!raw) return "";
+    return String(raw)
+      .replace(/```json|```/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
 
-  async function callFn(name, body) {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/${name}`, {
+  async function callFn(fnName, body) {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/${fnName}`, {
       method: "POST",
-      headers,
+      headers: authHeaders,
       body: JSON.stringify(body),
     });
-    const raw = await res.text();
+    const text = await res.text();
     let data = {};
     try {
-      data = raw ? JSON.parse(raw) : {};
+      data = JSON.parse(text);
     } catch {
-      data = { text: raw };
+      data = { text };
     }
     if (!res.ok) {
-      throw new Error(data?.error || data?.message || `Function ${name} failed (${res.status})`);
+      throw new Error(data?.error || data?.message || `HTTP ${res.status}`);
     }
     return data;
   }
 
-  async function sendDebate() {
-    setLoadingDebate(true);
-    setDebateError("");
+  async function translateStr(str, targetLang) {
+    if (!str || targetLang === "en") return str;
     try {
-      const data = await callFn("hyper-table", { theme, language: lang, history, visitor });
-      let turns = [];
-      if (Array.isArray(data)) turns = data;
-      else if (Array.isArray(data.replies)) turns = data.replies;
-      else if (Array.isArray(data.debate)) turns = data.debate;
-      else if (typeof data.debate === "string") {
-        const lines = data.debate.split("\n");
-        for (const line of lines) {
-          const m = line.match(/^(SARTRE|CIORAN|BECKETT|MOON\s*JAE|AIS):\s*(.*)$/i);
-          if (m) turns.push({ speaker: m.at(1), text: m.at(2) });
-        }
-        if (!turns.length) turns = [{ speaker: "Table", text: data.debate }];
-      } else if (data.text) {
-        turns = [{ speaker: "Table", text: data.text }];
-      }
-      const cleaned = turns
-        .map((x) => ({ speaker: x.speaker, text: cleanText(x.text) }))
-        .filter((x) => x.text);
-      setDebate(cleaned);
-      setHistory((h) => [
-        ...h,
-        ...cleaned.map((c) => ({ speaker: c.speaker, text: c.text })),
-        ...(visitor.trim() ? [{ speaker: "Visitor", text: visitor }] : []),
-      ]);
-    } catch (e) {
-      setDebateError(String(e.message || e));
-    }
-    setLoadingDebate(false);
-  }
-
-  const guestFn = {
-    ais: "hyper-ais",
-    moonjae: "hyper-moonjae",
-    sartre: "hyper-task",
-    cioran: "hyper-endpoint",
-    beckett: "smart-handler",
-  };
-
-  const guestLabel = {
-    ais: "05. AIS — warm observer, streets, weather, art, guides artists who show promise",
-    moonjae: "04. Moon Jae — 21st-century neurotic, suspicious man of angst, lost identity before his mirror. Never politician, never musician.",
-    sartre: "01. Sartre — freedom, choice, bad faith",
-    cioran: "02. Cioran — lucid absurd, sleeplessness",
-    beckett: "03. Beckett — waiting, silence, persistence",
-  };
-
-  async function sendOne() {
-    if (!oneInput.trim()) return;
-    setOneLoading(true);
-    const q = oneInput;
-    setOneInput("");
-    setOneChat((c) => [...c, { speaker: "You", text: q }]);
-    try {
-      const data = await callFn(guestFn[oneGuest], {
-        text: q,
-        question: q,
-        theme,
-        history: oneChat,
-        language: lang,
+      const data = await callFn("hyper-translator", {
+        text: str,
+        target: targetLang,
+        language: targetLang,
       });
-      const firstItem = Array.isArray(data) ? data.at(0) : null;
-      const txt = cleanText(
-        data?.text ||
-          data?.reply ||
-          data?.response ||
-          data?.answer ||
-          data?.translated ||
-          firstItem?.text ||
-          JSON.stringify(data)
-      );
-      setOneChat((c) => [...c, { speaker: oneGuest, text: txt }]);
-    } catch (e) {
-      setOneChat((c) => [...c, { speaker: "Error", text: String(e.message || e) }]);
+      return cleanText(data?.translated || data?.text || data?.reply || str);
+    } catch {
+      return str;
     }
-    setOneLoading(false);
   }
 
   async function changeLang(code) {
     setLang(code);
+    if (code === "en") {
+      setT(UI_BASE);
+      return;
+    }
     setTranslating(true);
     try {
-      const data = await callFn("hyper-translator", { text: theme, target: code });
-      if (data?.translated) setTheme(data.translated);
-    } catch {}
-    setTranslating(false);
-  }
-
-  async function playSinger() {
-    setSingerLoading(true);
-    setSingerOut(null);
-    if (audioUrl) {
-      URL.revokeObjectURL(audioUrl);
-      setAudioUrl("");
-    }
-    try {
-      const data = await callFn("hyper-table", { theme, language: lang, history, visitor });
-      let turns = [];
-      if (Array.isArray(data)) turns = data;
-      else if (Array.isArray(data.replies)) turns = data.replies;
-      else if (Array.isArray(data.debate)) turns = data.debate;
-      else if (typeof data.debate === "string") {
-        const lines = data.debate.split("\n");
-        for (const line of lines) {
-          const m = line.match(/^(SARTRE|CIORAN|BECKETT|MOON\s*JAE|AIS):\s*(.*)$/i);
-          if (m) turns.push({ speaker: m.at(1), text: m.at(2) });
-        }
-        if (!turns.length) turns = [{ speaker: "Table", text: data.debate }];
-      } else if (data.text) {
-        turns = [{ speaker: "Table", text: data.text }];
+      const keys = Object.keys(UI_BASE);
+      const joined = keys.map((k) => UI_BASE[k]).join(" ||| ");
+      const resText = await translateStr(joined, code);
+      const parts = resText.split("|||").map((s) => s.trim());
+      if (parts.length === keys.length) {
+        const nextT = {};
+        keys.forEach((k, idx) => {
+          nextT[k] = parts[idx] || UI_BASE[k];
+        });
+        setT(nextT);
       }
-      const cleaned = turns
-        .map((x) => ({ speaker: x.speaker, text: cleanText(x.text) }))
-        .filter((x) => x.text);
-      setDebate(cleaned);
-      setHistory((h) => [
-        ...h,
-        ...cleaned.map((c) => ({ speaker: c.speaker, text: c.text })),
-        ...(visitor.trim() ? [{ speaker: "Visitor", text: visitor }] : []),
-      ]);
-    } catch (e) {
-      setDebateError(String(e.message || e));
+    } catch {
+      setT(UI_BASE);
     }
-    setLoadingDebate(false);
-  }
-
-  const guestFn = {
-    ais: "hyper-ais",
-    moonjae: "hyper-moonjae",
-    sartre: "hyper-task",
-    cioran: "hyper-endpoint",
-    beckett: "smart-handler",
-  };
-
-  const guestLabel = {
-    ais: "05. AIS — warm observer, streets, weather, art, guides artists who show promise",
-    moonjae: "04. Moon Jae — 21st-century neurotic, suspicious man of angst, lost identity before his mirror. Never politician, never musician.",
-    sartre: "01. Sartre — freedom, choice, bad faith",
-    cioran: "02. Cioran — lucid absurd, sleeplessness",
-    beckett: "03. Beckett — waiting, silence, persistence",
-  };
-
-  async function sendOne() {
-    if (!oneInput.trim()) return;
-    setOneLoading(true);
-    const q = oneInput;
-    setOneInput("");
-    setOneChat((c) => [...c, { speaker: "You", text: q }]);
-    try {
-      const data = await callFn(guestFn[oneGuest], {
-        text: q,
-        question: q,
-        theme,
-        history: oneChat,
-        language: lang,
-      });
-      const firstItem = Array.isArray(data) ? data.at(0) : null;
-      const txt = cleanText(
-        data?.text ||
-          data?.reply ||
-          data?.response ||
-          data?.answer ||
-          data?.translated ||
-          firstItem?.text ||
-          JSON.stringify(data)
-      );
-      setOneChat((c) => [...c, { speaker: oneGuest, text: txt }]);
-    } catch (e) {
-      setOneChat((c) => [...c, { speaker: "Error", text: String(e.message || e) }]);
-    }
-    setOneLoading(false);
-  }
-
-  async function changeLang(code) {
-    setLang(code);
-    setTranslating(true);
-    try {
-      const data = await callFn("hyper-translator", { text: theme, target: code });
-      if (data?.translated) setTheme(data.translated);
-    } catch {}
     setTranslating(false);
   }
 
-  async function playSinger() {
-    setSingerLoading(true);
-    setSingerOut(null);
-    if (audioUrl) {
-      URL.revokeObjectURL(audioUrl);
-      setAudioUrl("");
-    }
+  async function loadHall() {
     try {
-      const res = await fetch(`${SUPABASE_URL}/functions/v1/hyper-singer`, {
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/hall-art`, {
         method: "POST",
-        headers,
-        body: JSON.stringify({
-          song,
-          lyrics: song === "who-am-i" ? "Who am I? Tell me now, tell me why" : song,
-          language: lang,
-        }),
+        headers: authHeaders,
+        body: JSON.stringify({ prefix: "", limit: 100 }),
       });
-      const contentType = res.headers.get("content-type") || "";
-      if (contentType.includes("audio") || contentType.includes("octet-stream")) {
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        setAudioUrl(url);
-        setSingerOut(`Now singing: ${song} — Baritone RYONG`);
-      } else {
-        const raw = await res.text();
-        let data = {};
-        try {
-          data = raw ? JSON.parse(raw) : {};
-        } catch {
-          data = { text: raw };
-        }
-        if (!res.ok) throw new Error(data?.error || data?.message || `Singer failed (${res.status})`);
-        if (data?.audioUrl || data?.url) {
-          setAudioUrl(data.audioUrl || data.url);
-          setSingerOut(`Now singing: ${song} — Baritone RYONG`);
-        } else {
-          setSingerOut(data);
-        }
+      const files = await res.json();
+      if (Array.isArray(files)) {
+        const items = files
+          .filter((f) => f.name && !f.name.startsWith("."))
+          .map((f) => ({
+            name: f.name,
+            url: `${SUPABASE_URL}/storage/v1/object/public/hall-art/${encodeURIComponent(f.name)}`,
+          }));
+        setHall(items);
       }
-    } catch (e) {
-      setSingerOut({ error: String(e.message || e) });
-    }
-    setSingerLoading(false);
+    } catch {}
   }
 
   async function loadWall() {
     setWallLoading(true);
     try {
       const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/wall_signatures?select=*&order=created_at.desc&limit=50`,
-        {
-          headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
-        }
+        `${SUPABASE_URL}/rest/v1/wall_notes?select=*&order=created_at.desc&limit=50`,
+        { headers: authHeaders }
       );
-      const data = await res.json();
-      setWall(Array.isArray(data) ? data : []);
+      const rows = await res.json();
+      if (Array.isArray(rows)) setWall(rows);
     } catch {}
     setWallLoading(false);
   }
 
-  async function postWall() {
-    if (!wallName.trim() || !wallMsg.trim()) return;
+  useEffect(() => {
+    loadHall();
+    loadWall();
+  }, []);
+
+  async function sendDebate() {
+    if (!theme.trim()) return;
+    setLoadingDebate(true);
+    setDebateError("");
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/wall_signatures`, {
+      const data = await callFn("hyper-table", {
+        theme: theme.trim(),
+        visitor: visitor.trim() || "Guest",
+        language: lang,
+      });
+      const list = Array.isArray(data?.debate)
+        ? data.debate
+        : Array.isArray(data)
+        ? data
+        : [];
+      setDebate(
+        list.map((d) => ({
+          speaker: d.speaker || d.guest || "Guest",
+          text: cleanText(d.text || d.reply || d.message || ""),
+        }))
+      );
+    } catch (e) {
+      setDebateError(String(e.message || e));
+    }
+    setLoadingDebate(false);
+  }
+
+  const guestFn = {
+    ais: "hyper-ais",
+    moonjae: "hyper-moonjae",
+    sartre: "hyper-task",
+    cioran: "hyper-endpoint",
+    beckett: "smart-handler",
+  };
+
+  const guestLabel = {
+    ais: "05. AIS — warm observer, streets, weather, art, guides artists who show promise",
+    moonjae: "04. Moon Jae — 21st-century neurotic, suspicious man of angst, lost identity before his mirror. Never politician, never musician.",
+    sartre: "01. Sartre — freedom, choice, bad faith",
+    cioran: "02. Cioran — lucid absurd, sleeplessness",
+    beckett: "03. Beckett — waiting, silence, persistence",
+  };
+
+  async function sendOne() {
+    if (!oneInput.trim()) return;
+    setOneLoading(true);
+    const q = oneInput;
+    setOneInput("");
+    setOneChat((c) => [...c, { speaker: "You", text: q }]);
+    try {
+      const data = await callFn(guestFn[oneGuest], {
+        message: q,
+        text: q,
+        prompt: q,
+        guest: oneGuest,
+        language: lang,
+      });
+      const reply = cleanText(
+        data?.reply || data?.text || data?.message || data?.response || JSON.stringify(data)
+      );
+      setOneChat((c) => [...c, { speaker: oneGuest.toUpperCase(), text: reply }]);
+    } catch (e) {
+      setOneChat((c) => [...c, { speaker: "Error", text: String(e.message || e) }]);
+    }
+    setOneLoading(false);
+  }
+
+  async function playSinger() {
+    setSingerLoading(true);
+    setSingerOut("");
+    setAudioUrl("");
+    try {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/hyper-singer`, {
         method: "POST",
-        headers: { ...headers, Prefer: "return=representation" },
-        body: JSON.stringify([{ name: wallName, message: wallMsg }]),
+        headers: authHeaders,
+        body: JSON.stringify({ song, voice: "baritone", tempo: 138, language: lang }),
+      });
+      const ct = res.headers.get("content-type") || "";
+      if (ct.includes("audio")) {
+        const blob = await res.blob();
+        setAudioUrl(URL.createObjectURL(blob));
+      } else {
+        const data = await res.json();
+        if (data?.audioUrl || data?.url) {
+          setAudioUrl(data.audioUrl || data.url);
+        } else {
+          setSingerOut(cleanText(data?.text || data?.lyrics || JSON.stringify(data)));
+        }
+      }
+    } catch (e) {
+      setSingerOut(String(e.message || e));
+    }
+    setSingerLoading(false);
+  }
+
+  async function uploadHall(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${encodeURIComponent(file.name)}`, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": file.type || "image/jpeg",
+        },
+        body: file,
+      });
+      loadHall();
+    } catch {}
+  }
+
+  async function askGuide() {
+    try {
+      const data = await callFn("hyper-translator", {
+        text: "Guide a promising young artist visiting the Art's Caffe gallery in one warm, observant paragraph.",
+        language: lang,
+      });
+      setGuideOut(cleanText(data?.text || data?.translated || ""));
+    } catch (e) {
+      setGuideOut(String(e.message || e));
+    }
+  }
+
+  async function postWall() {
+    if (!wallMsg.trim()) return;
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/wall_notes`, {
+        method: "POST",
+        headers: authHeaders,
+        body: JSON.stringify({
+          name: wallName.trim() || "Anonymous Guest",
+          message: wallMsg.trim(),
+        }),
       });
       setWallName("");
       setWallMsg("");
@@ -508,56 +317,6 @@ export default function App() {
     } catch {}
   }
 
-  useEffect(() => {
-    loadWall();
-    loadHall();
-  }, []);
-
-  async function loadHall() {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/hall-art`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ prefix: "", limit: 50 }),
-      });
-      const data = await res.json();
-      const files = Array.isArray(data) ? data : [];
-      setHall(
-        files.map((f) => ({
-          name: f.name,
-          url: `${SUPABASE_URL}/storage/v1/object/public/hall-art/${f.name}`,
-        }))
-      );
-    } catch {}
-  }
-
-  async function uploadHall(e) {
-    const file = e.target.files ? e.target.files.item(0) : null;
-    if (!file) return;
-    const fileName = `${Date.now()}-${file.name}`;
-    await fetch(`${SUPABASE_URL}/storage/v1/object/hall-art/${fileName}`, {
-      method: "POST",
-      headers: {
-        apikey: ANON_KEY,
-        Authorization: `Bearer ${ANON_KEY}`,
-        "Content-Type": file.type,
-      },
-      body: file,
-    });
-    loadHall();
-  }
-
-  async function askGuide() {
-    try {
-      const data = await callFn("hyper-ais", {
-        text: "Guide a promising young artist: which art schools, institutions, galleries, residencies should they try? Be warm, grounded, real-world observer.",
-        language: lang,
-      });
-      setGuideOut(cleanText(data?.text || data?.reply || JSON.stringify(data)));
-    } catch (e) {
-      setGuideOut(String(e.message || e));
-    }
-  }
   const inputStyle = {
     width: "100%",
     padding: "12px 14px",
@@ -583,7 +342,8 @@ export default function App() {
       }}
     >
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
-        <header
+       
+          <div>        
           style={{
             display: "flex",
             justifyContent: "space-between",
@@ -862,6 +622,21 @@ export default function App() {
                   fontWeight: "bold",
                 }}
               >
+                {t.upload}
+                <input type="file" accept="image/*" onChange={uploadHall} style={{ display: "none" }} />
+              </label>
+              <button
+                onClick={askGuide}
+                style={{
+                  background: "#f5ead9",
+                  color: "#1a1512",
+                  padding: "11px 18px",
+                  borderRadius: 22,
+                  border: "none",
+                  cursor: "pointer",
+                  fontWeight: "bold",
+                }}
+              >
                 {t.guide}
               </button>
             </div>
@@ -988,3 +763,4 @@ export default function App() {
     </div>
   );
 }
+
