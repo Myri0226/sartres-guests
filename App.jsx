@@ -11,6 +11,18 @@ const headers = {
 };
 
 const LANGS = [
+  const LANGS = [
+  { code: "en", label: "EN" },
+  { code: "ro", label: "RO" },
+  { code: "el", label: "EL" },
+  { code: "ko", label: "KO" },
+  { code: "es", label: "ES" },
+  { code: "zh", label: "ZH" },
+  { code: "fr", label: "FR" },
+  { code: "de", label: "DE" },
+  { code: "pt", label: "PT" },
+];
+
   { code: "en", label: "EN" },
   { code: "ro", label: "RO" },
   { code: "ko", label: "KO" },
