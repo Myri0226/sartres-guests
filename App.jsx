@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const ADMIN_PASS = "artscaffe";
