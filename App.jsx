@@ -9,7 +9,6 @@ const headers = {
   "Content-Type": "application/json",
 };
 
-
 const LANGS = [
   { code: "en", label: "EN" },
   { code: "ro", label: "RO" },
@@ -21,7 +20,6 @@ const LANGS = [
   { code: "de", label: "DE" },
   { code: "pt", label: "PT" },
 ];
-
 
 const UI = {
   en: {
