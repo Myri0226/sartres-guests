@@ -24,6 +24,7 @@ const LANGS = [
 
   { code: "en", label: "EN" },
   { code: "ro", label: "RO" },
+  { code: "el", label: "EL" },
   { code: "ko", label: "KO" },
   { code: "es", label: "ES" },
   { code: "zh", label: "ZH" },
@@ -74,6 +75,31 @@ const UI = {
     discuss: "Discută",
     play: "Cântă",
     translating: "Se traduce...",
+  
+  },
+  el: {
+    title: "Οι Καλεσμένοι του Σαρτρ · Art's Caffe",
+    tag: "Χωρίς κουτσομπολιά. Μόνο ιδέες",
+    debate: "Συζήτηση στο Τραπέζι",
+    one: "1-προς-1",
+    songs: "Τραγούδια / Βαρύτονος",
+    hall: "Αίθουσα Τέχνης",
+    wall: "Τοίχος — Ήμουν εδώ",
+    theme: "Θέμα",
+    visitor: "Η απάντησή σου (επισκέπτης)",
+    send: "Αποστολή",
+    name: "Το όνομά σου",
+    message: "Άφησε ένα σημείωμα στον τοίχο του καφέ...",
+    post: "Κόλλησε στον Τοίχο",
+    refresh: "Ανανέωση Τοίχου",
+    guide: "Οδηγός AIS",
+    upload: "Ανέβασμα Έργου",
+    discuss: "Συζήτηση",
+    play: "Αναπαραγωγή",
+    translating: "Μετάφραση...",
+
+
+
   },
 };
 
