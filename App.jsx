@@ -5,22 +5,9 @@ const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const ADMIN_PASS = "artscaffe";
 
 const headers = {
-  apikey: ANON_KEY,
-  Authorization: `Bearer ${ANON_KEY}`,
+  apikey: ANON_KEY, 
   "Content-Type": "application/json",
 };
-
-const LANGS = [
-  { code: "en", label: "EN" },
-  { code: "ro", label: "RO" },
-  { code: "el", label: "EL" },
-  { code: "ko", label: "KO" },
-  { code: "es", label: "ES" },
-  { code: "zh", label: "ZH" },
-  { code: "fr", label: "FR" },
-  { code: "de", label: "DE" },
-  { code: "pt", label: "PT" },
-];
 
   { code: "en", label: "EN" },
   { code: "ro", label: "RO" },
