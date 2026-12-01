@@ -11,7 +11,6 @@ const headers = {
 };
 
 const LANGS = [
-  const LANGS = [
   { code: "en", label: "EN" },
   { code: "ro", label: "RO" },
   { code: "el", label: "EL" },
