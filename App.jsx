@@ -1285,7 +1285,7 @@ boxSizing: "border-box",
 
 {/* TAB 1: AIS (INTELLECTUAL GUIDE & WARM OBSERVER) */}
 {tab === "ais" && (
-
+<div>
 <div
 style={{
 display: "flex",
