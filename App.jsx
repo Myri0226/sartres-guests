@@ -1381,8 +1381,6 @@ fontWeight: "bold",
 cursor: "pointer",
 }}
 >
-  }}
->
   {t.send}
 </button>
 </div>
@@ -1467,7 +1465,7 @@ cursor: "pointer",
 }}
 >
 ×
-
+</button>
 )}
 {work.content}
 <button
@@ -1911,7 +1909,6 @@ fontWeight: "bold",
     {!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}</p>}
   </div>
     )}
-  )}
   </div>
   )}
   );
