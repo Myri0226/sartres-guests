@@ -1387,7 +1387,7 @@ marginBottom: 12,
     {t.send}
   </button>
 </div>
-</div>div>
+</div>
 )}
       
 {/* TAB 2: ARTIST SALON (MULTI-USER DISCUSSIONS + AIS GUIDANCE) */}
