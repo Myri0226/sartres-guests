@@ -1182,112 +1182,107 @@ fontSize: 15,
 marginBottom: 10,
 boxSizing: "border-box",
 };
-return (
-<div
-dir={isRTL ? "rtl" : "ltr"}
-style={{
-minHeight: "100vh",
-background: "linear-gradient(160deg, #171310 0%, #241d18 55%, #191411 100%)",
-color: "#f5ead9",
-fontFamily: "'Georgia', serif",
-padding: "20px 16px 60px",
-}}
->
-<div style={{ maxWidth: 880, margin: "0 auto" }}>
-{/* Header */}
-<div
-style={{
-display: "flex",
-justifyContent: "space-between",
-alignItems: "center",
-flexWrap: "wrap",
-gap: 12,
-marginBottom: 18,
-}}
->
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "linear-gradient(160deg, #171310 0%, #241d18 55%, #191411 100%)",
+        color: "#f5ead9",
+        fontFamily: "'Georgia', serif",
+        padding: "20px 16px 60px",
+      }}
+    >
+      <div style={{ maxWidth: 880, margin: "0 auto" }}>
+        {/* Header */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 12,
+            marginBottom: 18,
+          }}
+        >
+          <div>
+            <h1 style={{ margin: 0, fontSize: 30, color: "#e8d5b7", letterSpacing: 0.5 }}>
+              ☕ Art's Café
+            </h1>
+            <p style={{ margin: "4px 0 0", opacity: 0.85, fontSize: 14 }}>{t.subtitle}</p>
+          </div>
 
-<h1 style={{ margin: 0, fontSize: 30, color: "#e8d5b7", letterSpacing: 0.5 }}>
-☕ Art's Café</h1>
-{t.subtitle}
-<div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-<select
-value={lang}
-onChange={(e) => {
-stopVoice();
-const nextLang = e.target.value;
-setLang(nextLang);
-setMessages([{ role: "assistant", text: (UI_TEXT[nextLang] || UI_TEXT.en).welcomeAis }]);
-}}
-style={{
-background: "#2a231e",
-color: "#f5ead9",
-border: "1px solid #4a3f35",
-borderRadius: 12,
-padding: "7px 10px",
-cursor: "pointer",
-fontSize: 14,
-}}
->
-{LANGS.map((l) => (
-  <button
-    key={l.code}
-    onClick={() => setLang(l.code)}
-    style={{
-      padding: "5px 10px",
-      borderRadius: "999px",
-      border: lang === l.code ? "1px solid #d4af37" : "1px solid rgba(255,255,255,0.2)",
-      background: lang === l.code ? "rgba(212, 175, 55, 0.25)" : "transparent",
-      color: "inherit",
-      cursor: "pointer",
-      fontSize: "0.85rem",
-    }}
-  >
-    {l.flag} {l.label}
-  </button>
-))}
-  
-  <button
-onClick={toggleAdmin}
-style={{
-background: isAdmin ? "#d4ac0d" : "#2e2620",
-color: isAdmin ? "#1a1512" : "#bfa98e",
-border: "1px solid #4a3f35",
-borderRadius: 12,
-padding: "8px 10px",
-cursor: "pointer",
-fontSize: 12,
-}}
->
-{isAdmin ? t.adminLogout : t.adminLogin}
+          <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+            <select
+              value={lang}
+              onChange={(e) => {
+                stopVoice();
+                const nextLang = e.target.value;
+                setLang(nextLang);
+                setMessages([{ role: "assistant", text: (UI_TEXT[nextLang] || UI_TEXT.en).welcomeAis }]);
+              }}
+              style={{
+                background: "#2a231e",
+                color: "#f5ead9",
+                border: "1px solid #4a3f35",
+                borderRadius: 12,
+                padding: "7px 10px",
+                cursor: "pointer",
+                fontSize: 14,
+              }}
+            >
+              {LANGS.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.flag} {l.label}
+                </option>
+              ))}
+            </select>
 
+            <button
+              onClick={toggleAdmin}
+              style={{
+                background: isAdmin ? "#d4ac0d" : "#2e2620",
+                color: isAdmin ? "#1a1512" : "#bfa98e",
+                border: "1px solid #4a3f35",
+                borderRadius: 12,
+                padding: "8px 10px",
+                cursor: "pointer",
+                fontSize: 12,
+              }}
+            >
+              {isAdmin ? t.adminLogout : t.adminLogin}
+            </button>
+          </div>
+        </div>
 
-{/* Navigation Tabs */}
-<nav style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
-{[
-{ id: "ais", icon: "🧭", label: t.ais },
-{ id: "salon", icon: "🎨", label: t.salon },
-{ id: "singer", icon: "🎵", label: t.singer },
-{ id: "books", icon: "📚", label: t.books },
-{ id: "games", icon: "🎲", label: t.games },
-{ id: "wall", icon: "🕯️", label: t.wall },
-].map((item) => (
-<button
-key={item.id}
-onClick={() => setTab(item.id)}
-style={{
-background: tab === item.id ? "#e8d5b7" : "#2a231e",
-color: tab === item.id ? "#1a1512" : "#f5ead9",
-border: "1px solid #4a3f35",
-borderRadius: 20,
-padding: "9px 18px",
-cursor: "pointer",
-fontWeight: tab === item.id ? "bold" : "normal",
-fontSize: 15,
-}}
->
-{item.icon} {item.label}
+        {/* Navigation Tabs */}
+        <nav style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
+          {[
+            { id: "ais", icon: "🧭", label: t.ais },
+            { id: "salon", icon: "🎨", label: t.salon },
+            { id: "singer", icon: "🎵", label: t.singer },
+            { id: "books", icon: "📚", label: t.books },
+            { id: "games", icon: "🎲", label: t.games },
+            { id: "wall", icon: "🕯️", label: t.wall },
+          ].map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setTab(item.id)}
+              style={{
+                background: tab === item.id ? "#e8d5b7" : "#2a231e",
+                color: tab === item.id ? "#1a1512" : "#f5ead9",
+                border: "1px solid #4a3f35",
+                borderRadius: 20,
+                padding: "9px 18px",
+                cursor: "pointer",
+                fontWeight: tab === item.id ? "bold" : "normal",
+                fontSize: 15,
+              }}
+            >
+              {item.icon} {item.label}
+            </button>
+          ))}
+        </nav>
 
-))}
 {/* TAB 1: AIS (INTELLECTUAL GUIDE & WARM OBSERVER) */}
 {tab === "ais" && (
 
@@ -1914,8 +1909,8 @@ fontWeight: "bold",
     {!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}</p>}
   </div>
     )}
-    )}
     </div>
+  </div>
   );
 }
 
