@@ -671,14 +671,14 @@ export default function App() {
       ro: "ro-RO",
       fr: "fr-FR",
       es: "es-ES",
-      de: "de-DE",
+      de: "de-DE",                 
       it: "it-IT",
       ru: "ru-RU",
       uk: "uk-UA",
-      el: "el-GR"
-      ko: "ko-KR"
-      zh: "zh-CN" 
-    };
+      el: "el-GR",
+      ko: "ko-KR",
+      zh: "zh-CN",                                                                                                
+     };
     utter.lang = langMap[lang] || "en-US";
     utter.rate = 0.98;
     utter.onstart = () => setIsSpeaking(true);
