@@ -677,7 +677,8 @@ export default function App() {
       uk: "uk-UA",
       el: "el-GR",
       ko: "ko-KR",
-      zh: "zh-CN",                                                                                                
+      zh: "zh-CN", 
+      
      };
     utter.lang = langMap[lang] || "en-US";
     utter.rate = 0.98;
