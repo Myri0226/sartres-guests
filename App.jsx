@@ -1155,7 +1155,7 @@ function checkRiddle() {
     g.includes("地圖") ||
     g.includes("карт")
   ) {
-    setRiddleFee dback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
+    setRiddleFeedback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
   } else {
     setRiddleFeedback("☕ Not quite — think of something you unfold on a table when traveling.");
   }
