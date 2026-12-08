@@ -1393,10 +1393,10 @@ cursor: "pointer",
 )}
 {/* TAB 2: ARTIST SALON (MULTI-USER DISCUSSIONS + AIS GUIDANCE) */}
 {tab === "salon" && (
-
-<h2 style={{ marginTop: 0 }}>🎨 {t.salon}</h2>
-{t.salonIntro}
-<div style={{ background: "#231c17", padding: 16, borderRadius: 14, marginBottom: 22 }}>
+  <div>
+    <h2 style={{ marginTop: 0 }}>🎨 {t.salon}</h2>
+    <p style={{ opacity: 0.85 }}>{t.salonIntro}</p>
+    <div style={{ background: "#231c17", padding: 16, borderRadius: 14, marginBottom: 22 }}>
 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
 <input
 value={artistName}
