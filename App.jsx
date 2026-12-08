@@ -933,9 +933,10 @@ if (!lyrics || translating) return;
 setTranslating(true);
 const targetLabel = LANGS.find((l) => l.code === lang)?.label || lang;
 try {
-const data = await callEdgeFunction("hyper-ais", {
-question: Translate the following song lyrics faithfully and poetically into ${targetLabel}. Keep line breaks intact and output only the translated lyrics:\n\n${lyrics},
-});
+      const data = await callEdgeFunction("hyper-ais", {
+        question: `Translate the following song lyrics faithfully and poetically into ${targetLabel}. Keep line breaks intact and output only the translated lyrics:\n\n${lyrics}`,
+      });
+
 setTranslatedLyrics(data.answer || "");
 } catch (_) {
 setTranslatedLyrics("Translation failed. Please try again.");
