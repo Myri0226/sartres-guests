@@ -1391,7 +1391,6 @@ cursor: "pointer",
   {t.send}
 </button>
 </div>
-</div>
 )}
 {/* TAB 2: ARTIST SALON (MULTI-USER DISCUSSIONS + AIS GUIDANCE) */}
 
