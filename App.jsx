@@ -1619,10 +1619,11 @@ fontWeight: "bold",
       borderRadius: 14,
       marginBottom: 18,
     }}
-  >
+  >   
     <iframe
-      src={`https://youtube.com{videoId}`}
+      src={"https://youtube.com/embed/"+ videoId}
       title="Art's Café Karaoke Player"
+        
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowFullScreen
       style={{
@@ -1703,7 +1704,8 @@ fontWeight: "bold",
     )}
   </div>
 )}
-
+  </div>
+  )}
 
 
 {/* TAB 4: BOOKS */}
