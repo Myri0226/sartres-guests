@@ -1584,220 +1584,336 @@ border: "none",
 borderRadius: 12,
 padding: "12px 18px",
 fontWeight: "bold",
-cursor: "pointer",
+ cursor: "pointer",
 }}
 >
-{singerLoading ? "…" : 🎤 ${t.playSong}}
-
+{singerLoading ? "…" : `🎤 ${t.playSong}`}
+</button>
 <button
-onClick={handleYouTubeKaraoke}
-disabled={karaokeLoading}
-style={{
-background: "#4e6e58",
-color: "#fff",
-border: "none",
-borderRadius: 12,
-padding: "12px 18px",
-fontWeight: "bold",
-cursor: "pointer",
-}}
+  onClick={handleYouTubeKaraoke}
+  disabled={karaokeLoading}
+  style={{
+    background: "#4e6e58",
+    color: "#fff",
+    border: "none",
+    borderRadius: 12,
+    padding: "12px 18px",
+    fontWeight: "bold",
+    cursor: "pointer",
+  }}
 >
-{karaokeLoading ? "…" : 🎬 ${t.karaokeBtn}}
+  {karaokeLoading ? "…" : `🎬 ${t.karaokeBtn}`}
+</button>
+</div>
 
 {audioUrl && (
-<div style={{ marginBottom: 16 }}>
+  <div style={{ marginBottom: 16 }}>
+    <audio controls src={audioUrl} style={{ width: "100%" }} />
+  </div>
 )}
+
 {videoId && (
-<div
-style={{
-position: "relative",
-paddingBottom: "56.25%",
-height: 0,
-overflow: "hidden",
-borderRadius: 14,
-marginBottom: 18,
-}}
->
-<iframe
-src={https://youtube.com{videoId}}
-title="Art's Café Karaoke Player"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-allowFullScreen
-style={{
-position: "absolute",
-top: 0,
-left: 0,
-width: "100%",
-height: "100%",
-border: "none",
-}}
-/>
-
+  <div
+    style={{
+      position: "relative",
+      paddingBottom: "56.25%",
+      height: 0,
+      overflow: "hidden",
+      borderRadius: 14,
+      marginBottom: 18,
+    }}
+  >
+    <iframe
+      src={`https://youtube.com{videoId}`}
+      title="Art's Café Karaoke Player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowFullScreen
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: "100%",
+        border: "none",
+      }}
+    />
+  </div>
 )}
+
 {lyrics && (
-<div style={{ background: "#1c1714", padding: 18, borderRadius: 14 }}>
-<div
-style={{
-display: "flex",
-justifyContent: "space-between",
-alignItems: "center",
-flexWrap: "wrap",
-gap: 10,
-marginBottom: 12,
-}}
->
-<h3 style={{ margin: 0 }}>{t.lyricsTitle}
-<button
-onClick={handleTranslateLyrics}
-disabled={translating}
-style={{
-background: "#4e6e58",
-color: "#fff",
-border: "none",
-borderRadius: 12,
-padding: "8px 14px",
-cursor: "pointer",
-fontSize: 13,
-}}
->
-🌍{" "}
-{translating
-? t.translating
-: ${t.translateLyrics} ${LANGS.find((l) => l.code === lang)?.label}}
+  <div style={{ background: "#1c1714", padding: 18, borderRadius: 14 }}>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: 10,
+        marginBottom: 12,
+      }}
+    >
+      <h3 style={{ margin: 0 }}>{t.lyricsTitle}</h3>
+      <button
+        onClick={handleTranslateLyrics}
+        disabled={translating}
+        style={{
+          background: "#4e6e58",
+          color: "#fff",
+          border: "none",
+          borderRadius: 12,
+          padding: "8px 14px",
+          cursor: "pointer",
+          fontSize: 13,
+        }}
+      >
+        🌍{" "}
+        {translating
+          ? t.translating
+          : `${t.translateLyrics} ${LANGS.find((l) => l.code === lang)?.label || ""}`}
+      </button>
+    </div>
+    <pre
+      style={{
+        whiteSpace: "pre-wrap",
+        fontFamily: "'Georgia', serif",
+        lineHeight: 1.6,
+        margin: 0,
+      }}
+    >
+      {lyrics}
+    </pre>
 
-<pre
-style={{
-whiteSpace: "pre-wrap",
-fontFamily: "'Georgia', serif",
-lineHeight: 1.6,
-margin: 0,
-}}
->
-{lyrics}
-{translatedLyrics && (
-<div
-style={{
-marginTop: 18,
-paddingTop: 16,
-borderTop: "1px solid #3a3028",
-}}
->
-<h3 style={{ marginTop: 0, color: "#e8d5b7" }}>{t.translatedLyricsTitle}
-<pre
-style={{
-whiteSpace: "pre-wrap",
-fontFamily: "'Georgia', serif",
-lineHeight: 1.6,
-margin: 0,
-}}
->
-{translatedLyrics}
-
-
+    {translatedLyrics && (
+      <div
+        style={{
+          marginTop: 18,
+          paddingTop: 16,
+          borderTop: "1px solid #3a3028",
+        }}
+      >
+        <h3 style={{ marginTop: 0, color: "#e8d5b7" }}>{t.translatedLyricsTitle}</h3>
+        <pre
+          style={{
+            whiteSpace: "pre-wrap",
+            fontFamily: "'Georgia', serif",
+            lineHeight: 1.6,
+            margin: 0,
+          }}
+        >
+          {translatedLyrics}
+        </pre>
+      </div>
+    )}
+  </div>
+)}
+</div>
 )}
 
-)}
-
-)}
 {/* TAB 4: BOOKS */}
 {tab === "books" && (
+  <div>
+    <h2 style={{ marginTop: 0 }}>📚 {t.books}</h2>
+    <input
+      value={bookTitle}
+      onChange={(e) => setBookTitle(e.target.value)}
+      placeholder={t.bookTitlePlaceholder}
+      style={inputStyle}
+    />
+    <textarea
+      rows={3}
+      value={bookNotes}
+      onChange={(e) => setBookNotes(e.target.value)}
+      placeholder={t.bookNotesPlaceholder}
+      style={inputStyle}
+    />
+    <button
+      onClick={saveBook}
+      style={{
+        background: "#e8d5b7",
+        color: "#1a1512",
+        padding: "11px 20px",
+        borderRadius: 22,
+        border: "none",
+        cursor: "pointer",
+        fontWeight: "bold",
+      }}
+    >
+      {t.saveBook}
+    </button>
 
-<h2 style={{ marginTop: 0 }}>📚 {t.books}
-<input
-value={bookTitle}
-onChange={(e) => setBookTitle(e.target.value)}
-placeholder={t.bookTitlePlaceholder}
-style={inputStyle}
-/>
-<textarea
-rows={3}
-value={bookNotes}
-onChange={(e) => setBookNotes(e.target.value)}
-placeholder={t.bookNotesPlaceholder}
-style={inputStyle}
-/>
-<button
-onClick={saveBook}
-style={{
-background: "#e8d5b7",
-color: "#1a1512",
-padding: "11px 20px",
-borderRadius: 22,
-border: "none",
-cursor: "pointer",
-fontWeight: "bold",
-}}
->
-{t.saveBook}
-<div style={{ marginTop: 22, display: "grid", gap: 14 }}>
-{booksLoading && Loading shelf…}
-{books.map((b) => (
-<div
-key={b.id}
-style={{
-background: "#1c1714",
-padding: 16,
-borderRadius: 12,
-borderLeft: "4px solid #e8d5b7",
-}}
->
-<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-<strong style={{ fontSize: 17 }}>{b.title}
-{isAdmin && (
-<button
-onClick={() => deleteBook(b.id)}
-style={{
-background: "#c0392b",
-color: "#fff",
-border: "none",
-borderRadius: 10,
-padding: "3px 9px",
-cursor: "pointer",
-}}
->
-×
-
+    <div style={{ marginTop: 22, display: "grid", gap: 14 }}>
+      {booksLoading && <p style={{ opacity: 0.7 }}>Loading shelf…</p>}
+      {books.map((b) => (
+        <div
+          key={b.id}
+          style={{
+            background: "#1c1714",
+            padding: 16,
+            borderRadius: 12,
+            borderLeft: "4px solid #e8d5b7",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <strong style={{ fontSize: 17 }}>{b.title}</strong>
+            {isAdmin && (
+              <button
+                onClick={() => deleteBook(b.id)}
+                style={{
+                  background: "#c0392b",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: 10,
+                  padding: "3px 9px",
+                  cursor: "pointer",
+                }}
+              >
+                ×
+              </button>
+            )}
+          </div>
+          {b.notes && <p style={{ margin: "8px 0 0", opacity: 0.85 }}>{b.notes}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
 )}
 
-{b.notes && <p style={{ margin: "8px 0 0", opacity: 0.85 }}>{b.notes}}
-
-))}
-
-
-)}
 {/* TAB 5: GAMES */}
 {tab === "games" && (
-
-<h2 style={{ marginTop: 0 }}>🎲 {t.games}
-<div style={{ background: "#1c1714", padding: 18, borderRadius: 14 }}>
-{t.riddleText}
-<div style={{ display: "flex", gap: 10 }}>
-<input
-value={riddleGuess}
-onChange={(e) => setRiddleGuess(e.target.value)}
-onKeyDown={(e) => e.key === "Enter" && checkRiddle()}
-placeholder={t.riddlePlaceholder}
-style={{ ...inputStyle, marginBottom: 0 }}
-/>
-<button
-onClick={checkRiddle}
-style={{
-background: "#e8d5b7",
-color: "#1a1512",
-border: "none",
-borderRadius: 12,
-padding: "0 18px",
-fontWeight: "bold",
-cursor: "pointer",
-}}
->
-{t.checkBtn}
-
-
-{riddleFeedback && <p style={{ marginTop: 12, color: "#e8d5b7" }}>{riddleFeedback}}
-
-
+  <div>
+    <h2 style={{ marginTop: 0 }}>🎲 {t.games}</h2>
+    <div style={{ background: "#1c1714", padding: 18, borderRadius: 14 }}>
+      <p style={{ marginTop: 0 }}>{t.riddleText}</p>
+      <div style={{ display: "flex", gap: 10 }}>
+        <input
+          value={riddleGuess}
+          onChange={(e) => setRiddleGuess(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && checkRiddle()}
+          placeholder={t.riddlePlaceholder}
+          style={{ ...inputStyle, marginBottom: 0 }}
+        />
+        <button
+          onClick={checkRiddle}
+          style={{
+            background: "#e8d5b7",
+            color: "#1a1512",
+            border: "none",
+            borderRadius: 12,
+            padding: "0 18px",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+        >
+          {t.checkBtn}
+        </button>
+      </div>
+      {riddleFeedback && <p style={{ marginTop: 12, color: "#e8d5b7" }}>{riddleFeedback}</p>}
+    </div>
+  </div>
 )}
+
+{/* TAB 6: MEMORY WALL */}
+{tab === "wall" && (
+  <div>
+    <h2 style={{ marginTop: 0 }}>🕯️ {t.wall}</h2>
+    <p style={{ opacity: 0.85 }}>{t.wallIntro}</p>
+    <input
+      value={wallName}
+      onChange={(e) => setWallName(e.target.value)}
+      placeholder={t.name}
+      style={inputStyle}
+    />
+    <input
+      value={wallMsg}
+      onChange={(e) => setWallMsg(e.target.value)}
+      onKeyDown={(e) => e.key === "Enter" && postWall()}
+      placeholder={t.message}
+      style={inputStyle}
+    />
+    <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+      <button
+        onClick={postWall}
+        style={{
+          background: "#e8d5b7",
+          color: "#1a1512",
+          padding: "11px 20px",
+          borderRadius: 22,
+          border: "none",
+          cursor: "pointer",
+          fontWeight: "bold",
+        }}
+      >
+        {t.post}
+      </button>
+      <button
+        onClick={loadWall}
+        style={{
+          background: "#3a322b",
+          color: "#f5ead9",
+          padding: "11px 20px",
+          borderRadius: 22,
+          border: "none",
+          cursor: "pointer",
+        }}
+      >
+        {t.refresh}
+      </button>
+    </div>
+
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+        gap: 16,
+        marginTop: 22,
+      }}
+    >
+      {wall.map((w, i) => (
+        <div
+          key={w.id || i}
+          style={{
+            background: NOTE_COLORS[i % NOTE_COLORS.length],
+            color: "#1a1512",
+            padding: 16,
+            borderRadius: 6,
+            boxShadow: "0 4px 10px rgba(0,0,0,0.35)",
+            transform: i % 2 === 0 ? "rotate(-1deg)" : "rotate(1deg)",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <strong>{w.name}</strong>
+            {isAdmin && w.id && (
+              <button
+                onClick={() => deleteWall(w.id)}
+                style={{
+                  background: "#c0392b",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: 12,
+                  padding: "2px 8px",
+                  cursor: "pointer",
+                  fontSize: 12,
+                }}
+              >
+                ×
+              </button>
+            )}
+          </div>
+          <p style={{ margin: "8px 0" }}>{w.message}</p>
+          {w.created_at && (
+            <small style={{ opacity: 0.65, fontSize: 12 }}>
+              {new Date(w.created_at).toLocaleDateString()}
+            </small>
+          )}
+        </div>
+      ))}
+    </div>
+    {wallLoading && <p style={{ opacity: 0.7 }}>Loading wall…</p>}
+    {!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}</p>}
+  </div>
+)}
+
+
 {/* TAB 6: MEMORY WALL */}
 {tab === "wall" && (
 
