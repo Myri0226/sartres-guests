@@ -1910,6 +1910,6 @@ fontWeight: "bold",
   </div>
     )}
     </div>
-  )}
+  );
 }
 
