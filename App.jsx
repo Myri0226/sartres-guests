@@ -21,141 +21,399 @@ const LANGS = [
 ];
 
 const UI = {
-  en: {
-    title: "Sartre's Guests · Art's Caffe",
-    tag: "No gossip. Only ideas",
-    debate: "Full Table Debate",
-    one: "1-on-1",
-    songs: "Songs / Baritone",
-    hall: "Hall Art",
-    wall: "Wall — I was here",
-    theme: "Theme",
-    visitor: "Your reply (visitor)",
-    send: "Send",
-    name: "Your name",
-    message: "Leave a note on the cafe wall...",
-    post: "Stick Note to Wall",
-    refresh: "Refresh Wall",
-    guide: "AIS Guide",
-    upload: "Upload Art",
-    discuss: "Discuss",
-    play: "Play",
-    translating: "Translating...",
-  },
-  ro: {
-    title: "Oaspeții lui Sartre · Art's Caffe",
-    tag: "Fără bârfe. Doar idei",
-    debate: "Dezbatere la Masă",
-    one: "1-la-1",
-    songs: "Cântece / Bariton",
-    hall: "Sala de Artă",
-    wall: "Perete — Am fost aici",
-    theme: "Temă",
-    visitor: "Replica ta (vizitator)",
-    send: "Trimite",
-    name: "Numele tău",
-    message: "Lasă un bilețel pe peretele cafenelei...",
-    post: "Lipește pe Perete",
-    refresh: "Reîncarcă Peretele",
-    guide: "Ghid AIS",
-    upload: "Încarcă Artă",
-    discuss: "Discută",
-    play: "Cântă",
-    translating: "Se traduce...",
-  
-  },
-  el: {
-    title: "Οι Καλεσμένοι του Σαρτρ · Art's Caffe",
-    tag: "Χωρίς κουτσομπολιά. Μόνο ιδέες",
-    debate: "Συζήτηση στο Τραπέζι",
-    one: "1-προς-1",
-    songs: "Τραγούδια / Βαρύτονος",
-    hall: "Αίθουσα Τέχνης",
-    wall: "Τοίχος — Ήμουν εδώ",
-    theme: "Θέμα",
-    visitor: "Η απάντησή σου (επισκέπτης)",
-    send: "Αποστολή",
-    name: "Το όνομά σου",
-    message: "Άφησε ένα σημείωμα στον τοίχο του καφέ...",
-    post: "Κόλλησε στον Τοίχο",
-    refresh: "Ανανέωση Τοίχου",
-    guide: "Οδηγός AIS",
-    upload: "Ανέβασμα Έργου",
-    discuss: "Συζήτηση",
-    play: "Αναπαραγωγή",
-    translating: "Μετάφραση...",
-
-
-
-  },
+en: {
+title: "Sartre's Guests · Art's Caffe",
+tag: "No gossip. Only ideas",
+debate: "Full Table Debate",
+one: "1-on-1",
+songs: "Songs / Baritone",
+hall: "Hall Art",
+wall: "Wall — I was here",
+theme: "Theme",
+visitor: "Your reply (visitor)",
+send: "Send",
+continueTable: "Continue Table Dialogue →",
+clearTable: "Clear Table",
+liveRoundtable: "Live Roundtable",
+name: "Your name",
+message: "Leave a note on the cafe wall...",
+post: "Stick Note to Wall",
+refresh: "Refresh Wall",
+wallSub: "Leave a memory note on the cafe wall — visitors can read it years later.",
+wallEmpty: "No notes visible yet — be the first to leave a note on the wall!",
+guide: "AIS Guide",
+upload: "Upload Art",
+discuss: "Discuss",
+hallEmpty: "No artworks yet in hall-art bucket.",
+play: "Sing with Baritone",
+singing: "Singing…",
+translating: "Translating...",
+songsSub: "Write your own verses for Baritone First Sight, bring a song from YouTube, or translate lyrics.",
+styleLabel: "1. Musical Style / Tempo (editable):",
+lyricsLabel: "2. Song Lyrics (write your own or paste lyrics to translate):",
+lyricsPlaceholder: "Write or paste song lyrics here...",
+translateLyrics: "🌐 Translate Lyrics",
+translatedLyricsTitle: "Translated Lyrics",
+ytTitle: "Bring a Song from YouTube",
+ytPlaceholder: "Paste a YouTube link (e.g. youtube.com...)",
+jukeboxTitle: "Cafe Jukebox — Original Recordings",
+uploadSongBtn: "🎵 Upload Your Song",
+jukeboxEmpty: "No original recordings uploaded yet — upload MP3/WAV tracks to share in the cafe!",
+translateBtn: "Translate",
+},
+ro: {
+title: "Oaspeții lui Sartre · Art's Caffe",
+tag: "Fără bârfe. Doar idei",
+debate: "Dezbatere la Masă",
+one: "1-la-1",
+songs: "Cântece / Bariton",
+hall: "Sala de Artă",
+wall: "Perete — Am fost aici",
+theme: "Temă",
+visitor: "Replica ta (vizitator)",
+send: "Trimite",
+continueTable: "Continuă Dialogul la Masă →",
+clearTable: "Curăță Masa",
+liveRoundtable: "Masă Rotundă Live",
+name: "Numele tău",
+message: "Lasă un bilețel pe peretele cafenelei...",
+post: "Lipește pe Perete",
+refresh: "Reîncarcă Peretele",
+wallSub: "Lasă o amintire pe peretele cafenelei — vizitatorii o pot reciti peste ani.",
+wallEmpty: "Niciun bilețel încă — fii primul care lasă un gând pe perete!",
+guide: "Ghid AIS",
+upload: "Încarcă Artă",
+discuss: "Discută",
+hallEmpty: "Nicio lucrare încă în Sala de Artă.",
+play: "Cântă cu Baritonul",
+singing: "Se cântă…",
+translating: "Se traduce...",
+songsSub: "Scrie propriile versuri la prima vedere, adu un cântec de pe YouTube sau tradu versurile.",
+styleLabel: "1. Stil Muzical / Tempo (editabil):",
+lyricsLabel: "2. Versurile Cântecului (scrie sau lipește versuri pentru traducere):",
+lyricsPlaceholder: "Scrie sau lipește versurile cântecului aici...",
+translateLyrics: "🌐 Tradu Versurile",
+translatedLyricsTitle: "Versuri Traduse",
+ytTitle: "Adu un Cântec de pe YouTube",
+ytPlaceholder: "Lipește un link YouTube (ex. youtube.com...)",
+jukeboxTitle: "Jukebox-ul Cafenelei — Înregistrări Originale",
+uploadSongBtn: "🎵 Încarcă Cântecul Tău",
+jukeboxEmpty: "Nicio înregistrare originală încă — încarcă piese MP3/WAV în cafenea!",
+translateBtn: "Tradu",
+},
+el: {
+title: "Οι Καλεσμένοι του Σαρτρ · Art's Caffe",
+tag: "Χωρίς κουτσομπολιά. Μόνο ιδέες",
+debate: "Συζήτηση στο Τραπέζι",
+one: "1-προς-1",
+songs: "Τραγούδια / Βαρύτονος",
+hall: "Αίθουσα Τέχνης",
+wall: "Τοίχος — Ήμουν εδώ",
+theme: "Θέμα",
+visitor: "Η απάντησή σου (επισκέπτης)",
+send: "Αποστολή",
+continueTable: "Συνέχεια Διαλόγου →",
+clearTable: "Καθαρισμός Τραπεζιού",
+liveRoundtable: "Ζωντανή Συζήτηση",
+name: "Το όνομά σου",
+message: "Άφησε ένα σημείωμα στον τοίχο του καφέ...",
+post: "Κόλλησε στον Τοίχο",
+refresh: "Ανανέωση Τοίχου",
+wallSub: "Άφησε μια ανάμνηση στον τοίχο — οι επισκέπτες μπορούν να τη διαβάσουν μετά από χρόνια.",
+wallEmpty: "Δεν υπάρχουν σημειώματα ακόμα!",
+guide: "Οδηγός AIS",
+upload: "Ανέβασμα Έργου",
+discuss: "Συζήτηση",
+hallEmpty: "Δεν υπάρχουν έργα τέχνης ακόμα.",
+play: "Τραγούδι με Βαρύτονο",
+singing: "Τραγουδά…",
+translating: "Μετάφραση...",
+songsSub: "Γράψε τους δικούς σου στίχους, φέρε ένα τραγούδι από το YouTube ή μετάφρασε στίχους.",
+styleLabel: "1. Μουσικό Στυλ / Τέμπο:",
+lyricsLabel: "2. Στίχοι Τραγουδιού (γράψε ή επικόλλησε στίχους για μετάφραση):",
+lyricsPlaceholder: "Γράψε ή επικόλλησε στίχους εδώ...",
+translateLyrics: "🌐 Μετάφραση Στίχων",
+translatedLyricsTitle: "Μεταφρασμένοι Στίχοι",
+ytTitle: "Φέρε Τραγούδι από YouTube",
+ytPlaceholder: "Επικόλλησε σύνδεσμο YouTube...",
+jukeboxTitle: "Jukebox Καφέ — Πρωτότυπες Ηχογραφήσεις",
+uploadSongBtn: "🎵 Ανέβασε το Τραγούδι σου",
+jukeboxEmpty: "Δεν υπάρχουν ηχογραφήσεις ακόμα!",
+translateBtn: "Μετάφραση",
+},
+ko: {
+title: "사르트르의 손님들 · 아트 카페",
+tag: "가십은 없다. 오직 사유만 있을 뿐",
+debate: "원탁 토론",
+one: "1:1 대화",
+songs: "노래 / 바리톤",
+hall: "아트 홀",
+wall: "방명록 벽 — 다녀가다",
+theme: "주제",
+visitor: "방문자 답변",
+send: "보내기",
+continueTable: "대화 계속하기 →",
+clearTable: "테이블 비우기",
+liveRoundtable: "라이브 원탁",
+name: "이름",
+message: "카페 벽에 메모를 남겨보세요...",
+post: "벽에 붙이기",
+refresh: "새로고침",
+wallSub: "카페 벽에 기억을 남기세요 — 몇 년 후에도 다시 볼 수 있습니다.",
+wallEmpty: "아직 메모가 없습니다 — 첫 번째 메모를 남겨보세요!",
+guide: "AIS 가이드",
+upload: "작품 업로드",
+discuss: "토론하기",
+hallEmpty: "아직 등록된 작품이 없습니다.",
+play: "바리톤으로 부르기",
+singing: "노래하는 중…",
+translating: "번역 중...",
+songsSub: "직접 가사를 쓰거나, 유튜브 노래를 가져와 가사를 번역해 보세요.",
+styleLabel: "1. 음악 스타일 / 템포:",
+lyricsLabel: "2. 노래 가사 (직접 작성하거나 번역할 가사 붙여넣기):",
+lyricsPlaceholder: "여기에 가사를 입력하거나 붙여넣으세요...",
+translateLyrics: "🌐 가사 번역하기",
+translatedLyricsTitle: "번역된 가사",
+ytTitle: "유튜브에서 노래 가져오기",
+ytPlaceholder: "유튜브 링크를 붙여넣으세요...",
+jukeboxTitle: "카페 주크박스 — 오리지널 녹음",
+uploadSongBtn: "🎵 내 노래 업로드",
+jukeboxEmpty: "아직 업로드된 곡이 없습니다!",
+translateBtn: "번역",
+},
+es: {
+title: "Los Invitados de Sartre · Art's Caffe",
+tag: "Sin chismes. Solo ideas",
+debate: "Debate en la Mesa",
+one: "1-a-1",
+songs: "Canciones / Barítono",
+hall: "Sala de Arte",
+wall: "Muro — Estuve aquí",
+theme: "Tema",
+visitor: "Tu respuesta (visitante)",
+send: "Enviar",
+continueTable: "Continuar Diálogo →",
+clearTable: "Limpiar Mesa",
+liveRoundtable: "Mesa Redonda en Vivo",
+name: "Tu nombre",
+message: "Deja una nota en el muro del café...",
+post: "Pegar en el Muro",
+refresh: "Actualizar Muro",
+wallSub: "Deja un recuerdo en el muro — los visitantes podrán leerlo años después.",
+wallEmpty: "Aún no hay notas — ¡sé el primero en escribir!",
+guide: "Guía AIS",
+upload: "Subir Arte",
+discuss: "Debatir",
+hallEmpty: "Aún no hay obras en la sala.",
+play: "Cantar con Barítono",
+singing: "Cantando…",
+translating: "Traduciendo...",
+songsSub: "Escribe tus propios versos, trae una canción de YouTube o traduce la letra.",
+styleLabel: "1. Estilo Musical / Tempo:",
+lyricsLabel: "2. Letra de la Canción (escribe o pega la letra para traducir):",
+lyricsPlaceholder: "Escribe o pega la letra aquí...",
+translateLyrics: "🌐 Traducir Letra",
+translatedLyricsTitle: "Letra Traducida",
+ytTitle: "Traer Canción de YouTube",
+ytPlaceholder: "Pega un enlace de YouTube...",
+jukeboxTitle: "Jukebox del Café — Grabaciones Originales",
+uploadSongBtn: "🎵 Subir Tu Canción",
+jukeboxEmpty: "¡Aún no hay grabaciones originales!",
+translateBtn: "Traducir",
+},
+zh: {
+title: "萨特的客人们 · 艺术咖啡馆",
+tag: "没有八卦，只有思想",
+debate: "圆桌辩论",
+one: "一对一",
+songs: "歌曲 / 男中音",
+hall: "艺术大厅",
+wall: "留言墙 — 我曾来过",
+theme: "主题",
+visitor: "你的回应（访客）",
+send: "发送",
+continueTable: "继续圆桌对话 →",
+clearTable: "清空桌面",
+liveRoundtable: "现场圆桌",
+name: "你的名字",
+message: "在咖啡馆墙上留下一张便条...",
+post: "贴在墙上",
+refresh: "刷新留言墙",
+wallSub: "在墙上留下回忆——多年后依然可以重温。",
+wallEmpty: "还没有留言——成为第一个留言的人吧！",
+guide: "AIS 指南",
+upload: "上传作品",
+discuss: "讨论",
+hallEmpty: "艺术大厅暂无作品。",
+play: "男中音演唱",
+singing: "演唱中…",
+translating: "翻译中...",
+songsSub: "写下你的歌词、从 YouTube 引入歌曲，或翻译歌词内容。",
+styleLabel: "1. 音乐风格 / 节奏：",
+lyricsLabel: "2. 歌词（写下原创歌词或粘贴歌词进行翻译）：",
+lyricsPlaceholder: "在此输入或粘贴歌词...",
+translateLyrics: "🌐 翻译歌词",
+translatedLyricsTitle: "翻译后的歌词",
+ytTitle: "从 YouTube 引入歌曲",
+ytPlaceholder: "粘贴 YouTube 链接...",
+jukeboxTitle: "咖啡馆点唱机 — 原创录音",
+uploadSongBtn: "🎵 上传你的歌曲",
+jukeboxEmpty: "暂无原创录音上传！",
+translateBtn: "翻译",
+},
+fr: {
+title: "Les Invités de Sartre · Art's Caffe",
+tag: "Pas de commérages. Rien que des idées",
+debate: "Débat à la Table",
+one: "1-à-1",
+songs: "Chansons / Baryton",
+hall: "Galerie d'Art",
+wall: "Mur — J'étais ici",
+theme: "Thème",
+visitor: "Votre réplique (visiteur)",
+send: "Envoyer",
+continueTable: "Continuer le Dialogue →",
+clearTable: "Effacer la Table",
+liveRoundtable: "Table Ronde en Direct",
+name: "Votre nom",
+message: "Laissez un mot sur le mur du café...",
+post: "Coller au Mur",
+refresh: "Actualiser le Mur",
+wallSub: "Laissez un souvenir sur le mur — les visiteurs pourront le relire dans des années.",
+wallEmpty: "Aucune note pour l'instant — soyez le premier à écrire !",
+guide: "Guide AIS",
+upload: "Publier une Œuvre",
+discuss: "Discuter",
+hallEmpty: "Aucune œuvre dans la galerie pour le moment.",
+play: "Chanter (Baryton)",
+singing: "Chant en cours…",
+translating: "Traduction...",
+songsSub: "Écrivez vos propres vers, apportez un morceau YouTube ou traduisez les paroles.",
+styleLabel: "1. Style Musical / Tempo :",
+lyricsLabel: "2. Paroles de la Chanson (écrivez ou collez des paroles à traduire) :",
+lyricsPlaceholder: "Écrivez ou collez les paroles ici...",
+translateLyrics: "🌐 Traduire les Paroles",
+translatedLyricsTitle: "Paroles Traduites",
+ytTitle: "Apporter une Chanson depuis YouTube",
+ytPlaceholder: "Collez un lien YouTube...",
+jukeboxTitle: "Jukebox du Café — Enregistrements Originaux",
+uploadSongBtn: "🎵 Publier Votre Chanson",
+jukeboxEmpty: "Aucun enregistrement original pour l'instant !",
+translateBtn: "Traduire",
+},
+de: {
+title: "Sartres Gäste · Art's Caffe",
+tag: "Kein Klatsch. Nur Ideen",
+debate: "Tischdebatte",
+one: "1-zu-1",
+songs: "Lieder / Bariton",
+hall: "Kunsthalle",
+wall: "Wand — Ich war hier",
+theme: "Thema",
+visitor: "Deine Antwort (Besucher)",
+send: "Senden",
+continueTable: "Gespräch fortsetzen →",
+clearTable: "Tisch leeren",
+liveRoundtable: "Live-Gesprächsrunde",
+name: "Dein Name",
+message: "Hinterlasse eine Notiz an der Café-Wand...",
+post: "An die Wand heften",
+refresh: "Wand aktualisieren",
+wallSub: "Hinterlasse eine Erinnerung — Besucher können sie noch Jahre später lesen.",
+wallEmpty: "Noch keine Notizen — sei der Erste!",
+guide: "AIS-Leitfaden",
+upload: "Kunst hochladen",
+discuss: "Diskutieren",
+hallEmpty: "Noch keine Kunstwerke vorhanden.",
+play: "Mit Bariton singen",
+singing: "Singt…",
+translating: "Übersetzen...",
+songsSub: "Schreibe eigene Verse, bring einen YouTube-Song mit oder übersetze Liedtexte.",
+styleLabel: "1. Musikstil / Tempo:",
+lyricsLabel: "2. Liedtext (eigene Verse schreiben oder Text zum Übersetzen einfügen):",
+lyricsPlaceholder: "Liedtext hier eingeben oder einfügen...",
+translateLyrics: "🌐 Liedtext übersetzen",
+translatedLyricsTitle: "Übersetzter Liedtext",
+ytTitle: "Song von YouTube mitbringen",
+ytPlaceholder: "YouTube-Link einfügen...",
+jukeboxTitle: "Café-Jukebox — Originalaufnahmen",
+uploadSongBtn: "🎵 Eigenen Song hochladen",
+jukeboxEmpty: "Noch keine Originalaufnahmen hochgeladen!",
+translateBtn: "Übersetzen",
+},
+pt: {
+title: "Os Convidados de Sartre · Art's Caffe",
+tag: "Sem fofocas. Apenas ideias",
+debate: "Debate na Mesa",
+one: "1-para-1",
+songs: "Canções / Barítono",
+hall: "Salão de Arte",
+wall: "Mural — Estive aqui",
+theme: "Tema",
+visitor: "Sua resposta (visitante)",
+send: "Enviar",
+continueTable: "Continuar Diálogo →",
+clearTable: "Limpar Mesa",
+liveRoundtable: "Mesa Redonda ao Vivo",
+name: "Seu nome",
+message: "Deixe um bilhete no mural do café...",
+post: "Colar no Mural",
+refresh: "Atualizar Mural",
+wallSub: "Deixe uma lembrança no mural — visitantes poderão reler anos depois.",
+wallEmpty: "Nenhuma nota ainda — seja o primeiro a escrever!",
+guide: "Guia AIS",
+upload: "Enviar Arte",
+discuss: "Discutir",
+hallEmpty: "Nenhuma obra no salão ainda.",
+play: "Cantar com Barítono",
+singing: "Cantando…",
+translating: "Traduzindo...",
+songsSub: "Escreva seus próprios versos, traga uma música do YouTube ou traduza a letra.",
+styleLabel: "1. Estilo Musical / Tempo:",
+lyricsLabel: "2. Letra da Música (escreva ou cole a letra para traduzir):",
+lyricsPlaceholder: "Escreva ou cole a letra aqui...",
+translateLyrics: "🌐 Traduzir Letra",
+translatedLyricsTitle: "Letra Traduzida",
+ytTitle: "Trazer Música do YouTube",
+ytPlaceholder: "Cole um link do YouTube...",
+jukeboxTitle: "Jukebox do Café — Gravações Originais",
+uploadSongBtn: "🎵 Enviar Sua Música",
+jukeboxEmpty: "Nenhuma gravação original enviada ainda!",
+translateBtn: "Traduzir",
+},
 };
-
 function cleanText(val) {
-  if (!val) return "";
-  let text = val;
-  if (typeof text === "string") {
-    const trimmed = text.trim();
-    if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
-      try {
-        text = JSON.parse(trimmed);
-      } catch {}
-    }
-  }
-  if (typeof text === "object" && text !== null) {
-    text = text.answer || text.reply || text.response || text.text || text.translated || JSON.stringify(text);
-  }
-  return String(text || "")
-    .replace(/\\n/g, " ")
-    .replace(/\n+/g, " ")
-    .replace(/\*/g, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
+if (!val) return "";
+let text = val;
+if (typeof text === "string") {
+const trimmed = text.trim();
+if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
+try {
+text = JSON.parse(trimmed);
+} catch {}
 }
-
+}
+if (typeof text === "object" && text !== null) {
+text = text.answer || text.reply || text.response || text.text || text.translated || JSON.stringify(text);
+}
+return String(text || "")
+.replace(/\n/g, "\n")
+.replace(/*/g, "")
+.trim();
+}
 const NOTE_COLORS = ["#f6e58d", "#ffbe76", "#badc58", "#dff9fb", "#f8a5c2"];
 const KARAOKE_SONGS = [
-  {
-    id: "who-am-i",
-    title: "Who Am I",
-    style: "Low male baritone, anxious, trapped, lucid, 138 BPM psycho trance",
-    lyrics: "Who am I, who am I? Tell me now, tell me why — staring at a stranger in the cafe glass.",
-  },
-  {
-    id: "take-me-away",
-    title: "Take Me Away",
-    style: "Low male baritone, breathy, 138 BPM psycho trance, whispered call-and-response",
-    lyrics: "Take me away from the noise of this street, where the rain and the midnight quietly meet.",
-  },
-  {
-    id: "paper-crown",
-    title: "Paper Crown",
-    style: "Low male baritone, deep, ironic, cutting, 118 BPM alt-pop, whispered verse, strong chorus",
-    lyrics: "Paper crown on a sleepless head — say my name, say it loud before the night is dead.",
-  },
-  {
-    id: "my-dear-dear",
-    title: "My Dear Dear",
-    style: "Low male baritone, tired, tender, dark little miracle, 146 BPM gothic industrial, low and slow",
-    lyrics: "My dear dear, sit down by the window light, even broken clocks tell the truth tonight.",
-  },
-  {
-    id: "batuta",
-    title: "Batuta",
-    style: "Low male baritone, rhythmic, fierce, driving pulse, dark folk-trance",
-    lyrics: "Step by step on the wooden floor, hear the rhythm knocking at the midnight door.",
-  },
-  {
-    id: "custom",
-    title: "✍️ Write Your Own Song (First Sight)",
-    style: "Low male baritone, warm, close-mic cafe ballad, slow piano",
-    lyrics: "",
-  },
+{
+id: "custom",
+title: "✍️ Write Your Own Song (First Sight)",
+style: "Low male baritone, warm, close-mic cafe ballad, slow piano",
+lyrics: "",
+},
 ];
-
 export default function App() {
   const [lang, setLang] = useState("en");
   const [tab, setTab] = useState("debate");
-  const [theme, setTheme] = useState("A quiet morning coffee");
+  const [theme, setTheme] = useState("");
   const [visitor, setVisitor] = useState("");
   const [history, setHistory] = useState([]);
   const [debate, setDebate] = useState([]);
@@ -167,9 +425,35 @@ export default function App() {
   const [oneChat, setOneChat] = useState([]);
   const [oneLoading, setOneLoading] = useState(false);
 
-  const [song, setSong] = useState("who-am-i"); 
-  const [songStyle, setSongStyle] = useState(KARAOKE_SONGS.at(0).style);
-  const [songLyrics, setSongLyrics] = useState(KARAOKE_SONGS.at(0).lyrics);
+  • const [song, setSong] = useState("custom");
+const [songStyle, setSongStyle] = useState(KARAOKE_SONGS.at(0).style);
+const [songLyrics, setSongLyrics] = useState("");
+const [ytUrl, setYtUrl] = useState("");
+const [translatedLyrics, setTranslatedLyrics] = useState("");
+const [lyricsTranslating, setLyricsTranslating] = useState(false);function getYoutubeEmbedUrl(url) {
+const clean = (url || "").trim();
+if (!clean) return "";
+const match = clean.match(/(?:youtube.com|youtu.be/|youtube.com|youtube.com)([a-zA-Z0-9_-]{11})/);
+const videoId = match ? match.at(1) : "";
+return videoId ? "youtube.com" + videoId : "";
+}async function translateLyrics() {
+if (!songLyrics.trim()) return;
+setLyricsTranslating(true);
+setTranslatedLyrics("");
+try {
+const data = await callFn("hyper-translator", {
+text: songLyrics,
+target: lang,
+mode: "lyrics",
+});
+const tr = data?.translated || cleanText(data);
+setTranslatedLyrics(tr);
+} catch (e) {
+setTranslatedLyrics(String(e.message || e));
+}
+setLyricsTranslating(false);
+}
+
 
   const [singerOut, setSingerOut] = useState(null);
   const [audioUrl, setAudioUrl] = useState("");
@@ -615,95 +899,94 @@ export default function App() {
           ))}
         </nav>
 
-        {tab === "debate" && (
-          <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
-            <h2 style={{ marginTop: 0 }}>{t.debate} — Live Roundtable</h2>
-            <input
-              value={theme}
-              onChange={(e) => setTheme(e.target.value)}
-              placeholder={t.theme}
-              style={inputStyle}
-            />
-            <input
-              value={visitor}
-              onChange={(e) => setVisitor(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && sendDebate(false)}
-              placeholder={t.visitor}
-              style={inputStyle}
-            />
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <button
-                onClick={() => sendDebate(false)}
-                disabled={loadingDebate}
-                style={{
-                  background: "#e8d5b7",
-                  color: "#1a1512",
-                  padding: "11px 22px",
-                  borderRadius: 22,
-                  border: "none",
-                  cursor: "pointer",
-                  fontSize: 15,
-                  fontWeight: "bold",
-                }}
-              >
-                {loadingDebate ? "…" : t.send}
-              </button>
-              {debate.length > 0 && (
-                <button
-                  onClick={() => sendDebate(true)}
-                  disabled={loadingDebate}
-                  style={{
-                    background: "#3a322b",
-                    color: "#f5ead9",
-                    padding: "11px 18px",
-                    borderRadius: 22,
-                    border: "1px solid #e8d5b7",
-                    cursor: "pointer",
-                    fontSize: 14,
-                  }}
-                >
-                  {loadingDebate ? "…" : "Continue Table Dialogue →"}
-                </button>
-              )}
-              {debate.length > 0 && (
-                <button
-                  onClick={() => {
-                    setDebate([]);
-                    setHistory([]);
-                  }}
-                  style={{
-                    background: "transparent",
-                    color: "#b8a898",
-                    padding: "11px 14px",
-                    borderRadius: 22,
-                    border: "1px solid #5c4f44",
-                    cursor: "pointer",
-                    fontSize: 13,
-                  }}
-                >
-                  Clear Table
-                </button>
-              )}
-            </div>
-            {debateError && <p style={{ color: "#ff9a9a", marginTop: 12 }}>{debateError}</p>}
-            <div style={{ marginTop: 20, display: "grid", gap: 14 }}>
-              {debate.map((d, i) => (
-                <div
-                  key={i}
-                  style={{
-                    background: "#f5ead9",
-                    color: "#1a1512",
-                    padding: 16,
-                    borderRadius: 14,
-                  }}
-                >
-                  <strong style={{ textTransform: "uppercase", letterSpacing: 0.5 }}>{d.speaker}</strong>
+        {tab === "debate" && (<h2 style={{ marginTop: 0 }}>{t.debate} — {t.liveRoundtable}
+<input
+value={theme}
+onChange={(e) => setTheme(e.target.value)}
+placeholder={t.theme}
+style={inputStyle}
+/>
+<input
+value={visitor}
+onChange={(e) => setVisitor(e.target.value)}
+onKeyDown={(e) => e.key === "Enter" && sendDebate(false)}
+placeholder={t.visitor}
+style={inputStyle}
+/>
+<div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+<button
+onClick={() => sendDebate(false)}
+disabled={loadingDebate}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+padding: "11px 22px",
+borderRadius: 22,
+border: "none",
+cursor: "pointer",
+fontSize: 15,
+fontWeight: "bold",
+}}
+>
+{loadingDebate ? "…" : t.send}
+
+{debate.length > 0 && (
+<button
+onClick={() => sendDebate(true)}
+disabled={loadingDebate}
+style={{
+background: "#3a322b",
+color: "#f5ead9",
+padding: "11px 18px",
+borderRadius: 22,
+border: "1px solid #e8d5b7",
+cursor: "pointer",
+fontSize: 14,
+}}
+>
+{loadingDebate ? "…" : t.continueTable}
+
+)}
+{debate.length > 0 && (
+<button
+onClick={() => {
+setDebate([]);
+setHistory([]);
+}}
+style={{
+background: "transparent",
+color: "#b8a898",
+padding: "11px 14px",
+borderRadius: 22,
+border: "1px solid #5c4f44",
+cursor: "pointer",
+fontSize: 13,
+}}
+>
+{t.clearTable}
+
+)}
+
+{debateError && <p style={{ color: "#ff9a9a", marginTop: 12 }}>{debateError}}
+<div style={{ marginTop: 20, display: "grid", gap: 14 }}>
+{debate.map((d, i) => (
+<div
+key={i}
+style={{
+background: "#f5ead9",
+color: "#1a1512",
+padding: 16,
+borderRadius: 14,
+}}
+>
+     <strong style={{ textTransform: "uppercase", letterSpacing: 0.5 }}>{d.speaker}</strong>
                   <p style={{ margin: "6px 0 0" }}>{d.text}</p>
                 </div>
               ))}
             </div>
           </section>
         )}
+ 
         {tab === "one" && (
           <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
             <h2 style={{ marginTop: 0 }}>{t.one}</h2>
@@ -770,81 +1053,114 @@ export default function App() {
               {oneLoading ? "…" : t.send}
             </button>
           </section>
-        )}
-
-        {tab === "songs" && (
-          <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
-
-            <h2 style={{ marginTop: 0 }}>{t.songs} — Baritone Voice (Karaoke & First Sight)</h2>
-            <p style={{ opacity: 0.8, fontStyle: "italic", marginTop: -6 }}>
-              Pick a title from the cafe repertoire or write your own lyrics & style for first-sight singing.
-            </p>
-            <label style={{ display: "block", marginBottom: 6, fontSize: 14, opacity: 0.85 }}>
-              1. Choose Title (Karaoke Repertoire):
-            </label>
-            <select
-              value={song}
-              onChange={(e) => {
-                const chosen = KARAOKE_SONGS.find((s) => s.id === e.target.value) || KARAOKE_SONGS.at(0);
-                setSong(chosen.id);
-                setSongStyle(chosen.style);
-                setSongLyrics(chosen.lyrics);
-              }}
-              style={{
-                width: "100%",
-                padding: "12px 14px",
-                marginBottom: 12,
-                borderRadius: 12,
-                background: "#f5ead9",
-                color: "#1a1512",
-                fontSize: 15,
-                fontWeight: "bold",
-              }}
-            >
-              {KARAOKE_SONGS.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.title}
-                </option>
+            <strong style={{ textTransform: "uppercase", letterSpacing: 0.5 }}>{d.speaker}</strong>
+                  <p style={{ margin: "6px 0 0" }}>{d.text}</p>
+                </div>
               ))}
-            </select>
+            </div>
+          </section>
+        )} )}
+
+          {tab === "songs" && (
+          <section style={{ background: "#2a231e", padding: 24, borderRadius: 18 }}>
+            <h2 style={{ marginTop: 0 }}>{t.songs} — Baritone Voice (First Sight & Lyrics)</h2>
+            <p style={{ opacity: 0.8, fontStyle: "italic", marginTop: -6 }}>
+              {t.songsSub}
+            </p>
+
+            <div style={{ background: "#3a322b", padding: 16, borderRadius: 14, marginBottom: 18 }}>
+              <h3 style={{ marginTop: 0, marginBottom: 10 }}>🎬 {t.ytTitle}</h3>
+              <input
+                value={ytUrl}
+                onChange={(e) => setYtUrl(e.target.value)}
+                placeholder={t.ytPlaceholder}
+                style={inputStyle}
+              />
+              {getYoutubeEmbedUrl(ytUrl) && (
+                <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: 12, marginTop: 8 }}>
+                  <iframe
+                    src={getYoutubeEmbedUrl(ytUrl)}
+                    title="Cafe YouTube Player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }}
+                  />
+                </div>
+              )}
+            </div>
 
             <label style={{ display: "block", marginBottom: 6, fontSize: 14, opacity: 0.85 }}>
-              2. Musical Style / Tempo (editable):
+              {t.styleLabel}
             </label>
             <input
               value={songStyle}
               onChange={(e) => setSongStyle(e.target.value)}
-              placeholder="e.g. Slow jazz baritone, 80 BPM, rain outside..."
+              placeholder="e.g. Low male baritone, warm, close-mic cafe ballad, slow piano"
               style={inputStyle}
             />
 
             <label style={{ display: "block", marginBottom: 6, fontSize: 14, opacity: 0.85 }}>
-              3. Lyrics to Sing (edit or write your own at first sight):
+              {t.lyricsLabel}
             </label>
             <textarea
-              rows={4}
+              rows={5}
               value={songLyrics}
               onChange={(e) => setSongLyrics(e.target.value)}
-              placeholder="Write any verses here and Baritone Voice will sing them at first sight..."
-              style={{ ...inputStyle, resize: "vertical" }}
+              placeholder={t.lyricsPlaceholder}
+              style={{ ...inputStyle, resize: "vertical", whiteSpace: "pre-wrap" }}
             />
 
-            <button
-              onClick={playSinger}
-              disabled={singerLoading || !songLyrics.trim()}
-              style={{
-                background: "#e8d5b7",
-                color: "#1a1512",
-                padding: "12px 24px",
-                borderRadius: 22,
-                border: "none",
-                cursor: "pointer",
-                fontSize: 15,
-                fontWeight: "bold",
-              }}
-            >
-              {singerLoading ? "Singing…" : `▶ ${t.play}`}
-            </button>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <button
+                onClick={playSinger}
+                disabled={singerLoading || !songLyrics.trim()}
+                style={{
+                  background: "#e8d5b7",
+                  color: "#1a1512",
+                  padding: "12px 24px",
+                  borderRadius: 22,
+                  border: "none",
+                  cursor: "pointer",
+                  fontSize: 15,
+                  fontWeight: "bold",
+                }}
+              >
+                {singerLoading ? t.singing : "▶ " + t.play}
+              </button>
+
+              <button
+                onClick={translateLyrics}
+                disabled={lyricsTranslating || !songLyrics.trim()}
+                style={{
+                  background: "#3a322b",
+                  color: "#f5ead9",
+                  padding: "12px 22px",
+                  borderRadius: 22,
+                  border: "1px solid #e8d5b7",
+                  cursor: "pointer",
+                  fontSize: 15,
+                  fontWeight: "bold",
+                }}
+              >
+                {lyricsTranslating ? t.translating : t.translateLyrics}
+              </button>
+            </div>
+
+            {translatedLyrics && (
+              <div
+                style={{
+                  background: "#f5ead9",
+                  color: "#1a1512",
+                  padding: 18,
+                  borderRadius: 14,
+                  marginTop: 16,
+                  whiteSpace: "pre-line",
+                }}
+              >
+                <strong style={{ display: "block", marginBottom: 6 }}>{t.translatedLyricsTitle} ({lang.toUpperCase()}):</strong>
+                {translatedLyrics}
+              </div>
+            )}
 
             {audioUrl && (
               <div style={{ marginTop: 16 }}>
@@ -867,7 +1183,7 @@ export default function App() {
 
             <hr style={{ borderColor: "#5c4f44", margin: "24px 0" }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-              <h3 style={{ margin: 0 }}>Cafe Jukebox — Original Recordings</h3>
+              <h3 style={{ margin: 0 }}>{t.jukeboxTitle}</h3>
               <label
                 style={{
                   background: "#f5ead9",
@@ -879,7 +1195,7 @@ export default function App() {
                   fontSize: 14,
                 }}
               >
-                🎵 Upload Your Song
+                {t.uploadSongBtn}
                 <input type="file" accept="audio/*" onChange={uploadSong} style={{ display: "none" }} />
               </label>
             </div>
@@ -918,14 +1234,12 @@ export default function App() {
               ))}
               {!uploadedSongs.length && (
                 <p style={{ opacity: 0.75, fontSize: 14 }}>
-                  No original recordings uploaded yet — upload MP3/WAV tracks to share in the cafe!
+                  {t.jukeboxEmpty}
                 </p>
               )}
             </div>
           </section>
-        )}
-
-
+  )}
               
                       
 
