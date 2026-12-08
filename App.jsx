@@ -1562,11 +1562,10 @@ cursor: "pointer",
             </button>
           </div>
         </div>
-      ))}
-</div>
-  </div>
+            ))}
+    </div>
+  ))}
 
-)}
 {/* TAB 3: SINGER & YOUTUBE KARAOKE / TRY YOURSELF */}
 
 {tab === "singer" && (
