@@ -916,9 +916,9 @@ query: q,
 karaoke: true,
 }),
 !lyrics
-? callEdgeFunction("hyper-ais", {
-question: Provide only the clean original lyrics for karaoke singing of: "${q}". No intro or outro commentary.,
-})
+        ? callEdgeFunction("hyper-ais", {
+            question: `Provide only the clean original lyrics for karaoke singing of: "${q}". No intro or outro commentary.`,
+          })
 : Promise.resolve({ answer: lyrics }),
 ]);
 if (ytData.videoId) setVideoId(ytData.videoId);
