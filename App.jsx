@@ -1456,7 +1456,7 @@ border: "1px solid #3a3028",
 
 <h3 style={{ margin: "0 0 4px", color: "#e8d5b7" }}>{work.title}</h3>
 <small style={{ opacity: 0.75 }}>
-{work.author_name} • {work.medium}
+{work.author_name} • {work.medium}</small>
 
 
 {isAdmin && (
@@ -1503,8 +1503,8 @@ whiteSpace: "pre-wrap",
 lineHeight: 1.55,
 }}
 >
-<strong style={{ display: "block", marginBottom: 6, color: "#a9dfbf" }}>
-{t.aisGuidanceTitle}
+<strong style={{ color: "#e8d5b7" }}>{c.author_name}:</strong> 
+{c.message}
 
 {work.ais_guidance}
 
@@ -1522,7 +1522,7 @@ marginBottom: 8,
 fontSize: 14,
 }}
 >
-<strong style={{ color: "#e8d5b7" }}>{c.author_name}: 
+<strong style={{ color: "#e8d5b7" }}>{c.author_name}:</strong> 
 {c.message}
 
 ))}
@@ -1561,7 +1561,6 @@ fontSize: 13,
         </div>
       ))}
     </div>
-  </div>
 )}
 {/* TAB 3: SINGER & YOUTUBE KARAOKE / TRY YOURSELF */}
 
