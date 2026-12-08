@@ -1564,9 +1564,10 @@ fontSize: 13,
 )}
 {/* TAB 3: SINGER & YOUTUBE KARAOKE / TRY YOURSELF */}
 {tab === "singer" && (
+  <div>
+    <h2 style={{ marginTop: 0 }}>🎵 {t.singer}</h2>
+    <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
 
-<h2 style={{ marginTop: 0 }}>🎵 {t.singer}</h2>
-<div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
 <input
 value={songQuery}
 onChange={(e) => setSongQuery(e.target.value)}
