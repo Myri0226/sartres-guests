@@ -1563,7 +1563,9 @@ cursor: "pointer",
           </div>
         </div>
       ))}
-    </div>
+</div>
+  </div>
+  
 )}
 {/* TAB 3: SINGER & YOUTUBE KARAOKE / TRY YOURSELF */}
 
