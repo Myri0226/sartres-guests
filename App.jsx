@@ -1207,7 +1207,7 @@ marginBottom: 18,
 >
 
 <h1 style={{ margin: 0, fontSize: 30, color: "#e8d5b7", letterSpacing: 0.5 }}>
-☕ Art's Café
+☕ Art's Café</h1>
 {t.subtitle}
 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
 <select
@@ -1386,12 +1386,15 @@ fontWeight: "bold",
 cursor: "pointer",
 }}
 >
-{t.send}
-
-
-
+  }}
+>
+  {t.send}
+</button>
+</div>
+</div>
 )}
 {/* TAB 2: ARTIST SALON (MULTI-USER DISCUSSIONS + AIS GUIDANCE) */}
+
 {tab === "salon" && (
   <div>
     <h2 style={{ marginTop: 0 }}>🎨 {t.salon}</h2>
@@ -1553,16 +1556,16 @@ cursor: "pointer",
 fontSize: 13,
 }}
 >
-{t.replyBtn}
-
-
-
-
-))}
-
-
+              {t.replyBtn}
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
 )}
 {/* TAB 3: SINGER & YOUTUBE KARAOKE / TRY YOURSELF */}
+
 {tab === "singer" && (
   <div>
     <h2 style={{ marginTop: 0 }}>🎵 {t.singer}</h2>
