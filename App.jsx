@@ -1296,95 +1296,99 @@ marginBottom: 12,
 >
 <h2 style={{ margin: 0 }}>🧭 {t.ais}</h2>
 <button
-onClick={() => {
-stopVoice();
-setMessages([{ role: "assistant", text: t.welcomeAis }]);
-}}
-style={{
-background: "#3a322b",
-color: "#e8d5b7",
-border: "none",
-borderRadius: 12,
-padding: "6px 12px",
-cursor: "pointer",
-fontSize: 13,
-}}
+  onClick={() => {
+    stopVoice();
+    setMessages([{ role: "assistant", text: t.welcomeAis }]);
+  }}
+  style={{
+    background: "#3a322b",
+    color: "#e8d5b7",
+    border: "none",
+    borderRadius: 12,
+    padding: "6px 12px",
+    cursor: "pointer",
+    fontSize: 13,
+  }}
 >
-{t.clearChat}
-
-<div
-style={{
-maxHeight: 420,
-overflowY: "auto",
-padding: 12,
-background: "#1c1714",
-borderRadius: 14,
-marginBottom: 14,
-display: "flex",
-flexDirection: "column",
-gap: 12,
-}}
->
-{messages.map((m, i) => (
-<div
-key={i}
-style={{
-alignSelf: m.role === "user" ? "flex-end" : "flex-start",
-background: m.role === "user" ? "#4a3b2c" : "#2f2721",
-padding: "12px 16px",
-borderRadius: 14,
-maxWidth: "82%",
-lineHeight: 1.55,
-whiteSpace: "pre-wrap",
-}}
->
-{m.text}
-{m.role === "assistant" && (
-<button
-onClick={() => speakText(m.text)}
-style={{
-marginTop: 6,
-background: "transparent",
-border: "1px solid #5c4d3e",
-color: "#e8d5b7",
-borderRadius: 10,
-padding: "2px 8px",
-fontSize: 12,
-cursor: "pointer",
-}}
->
-🔊 {t.listenReply}
-
-)}
-
-))}
-{loading && <div style={{ opacity: 0.7, fontStyle: "italic" }}>{t.aisThinking}}
-
-<div style={{ display: "flex", gap: 10 }}>
-<input
-value={input}
-onChange={(e) => setInput(e.target.value)}
-onKeyDown={(e) => e.key === "Enter" && sendAis()}
-placeholder={t.askPlaceholder}
-style={{ ...inputStyle, marginBottom: 0 }}
-/>
-<button
-onClick={sendAis}
-disabled={loading}
-style={{
-background: "#e8d5b7",
-color: "#1a1512",
-border: "none",
-borderRadius: 12,
-padding: "0 22px",
-fontWeight: "bold",
-cursor: "pointer",
-}}
->
-  {t.send}
+  {t.clearChat}
 </button>
 </div>
+
+<div
+  style={{
+    maxHeight: 420,
+    overflowY: "auto",
+    padding: 12,
+    background: "#1c1714",
+    borderRadius: 14,
+    marginBottom: 14,
+    display: "flex",
+    flexDirection: "column",
+    gap: 12,
+  }}
+>
+  {messages.map((m, i) => (
+    <div
+      key={i}
+      style={{
+        alignSelf: m.role === "user" ? "flex-end" : "flex-start",
+        background: m.role === "user" ? "#4a3b2c" : "#2f2721",
+        padding: "12px 16px",
+        borderRadius: 14,
+        maxWidth: "82%",
+        lineHeight: 1.55,
+        whiteSpace: "pre-wrap",
+      }}
+    >
+      {m.text}
+      {m.role === "assistant" && (
+        <button
+          onClick={() => speakText(m.text)}
+          style={{
+            marginTop: 6,
+            background: "transparent",
+            border: "1px solid #5c4d3e",
+            color: "#e8d5b7",
+            borderRadius: 10,
+            padding: "2px 8px",
+            fontSize: 12,
+            cursor: "pointer",
+          }}
+        >
+          🔊 {t.listenReply}
+        </button>
+      )}
+    </div>
+  ))}
+  {loading && <div style={{ opacity: 0.7, fontStyle: "italic" }}>{t.aisThinking}</div>}
+</div>
+
+<div style={{ display: "flex", gap: 10 }}>
+  <input
+    value={input}
+    onChange={(e) => setInput(e.target.value)}
+    onKeyDown={(e) => e.key === "Enter" && sendAis()}
+    placeholder={t.askPlaceholder}
+    style={{ ...inputStyle, marginBottom: 0 }}
+  />
+  <button
+    onClick={sendAis}
+    disabled={loading}
+    style={{
+      background: "#e8d5b7",
+      color: "#1a1512",
+      border: "none",
+      borderRadius: 12,
+      padding: "0 22px",
+      fontWeight: "bold",
+      cursor: "pointer",
+    }}
+  >
+    {t.send}
+  </button>
+</div>
 )}
+      
 {/* TAB 2: ARTIST SALON (MULTI-USER DISCUSSIONS + AIS GUIDANCE) */}
 
 {tab === "salon" && (
@@ -1432,6 +1436,8 @@ fontWeight: "bold",
 }}
 >
 {t.publishWork}
+</button>
+</div>
 
 {salonLoading && <p style={{ opacity: 0.7 }}>Loading salon works…</p>}
 <div style={{ display: "grid", gap: 18 }}>
@@ -1467,87 +1473,91 @@ cursor: "pointer",
 ×
 </button>
 )}
-{work.content}
+</div>
+
+<p style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, margin: "10px 0" }}>{work.content}</p>
+
 <button
-onClick={() => requestAisGuidance(work)}
-disabled={guidanceLoadingId === work.id}
-style={{
-background: "#4e6e58",
-color: "#fff",
-border: "none",
-borderRadius: 12,
-padding: "8px 14px",
-cursor: "pointer",
-fontSize: 13,
-fontWeight: "bold",
-marginTop: 6,
-}}
+  onClick={() => requestAisGuidance(work)}
+  disabled={guidanceLoadingId === work.id}
+  style={{
+    background: "#4e6e58",
+    color: "#fff",
+    border: "none",
+    borderRadius: 12,
+    padding: "8px 14px",
+    cursor: "pointer",
+    fontSize: 13,
+    fontWeight: "bold",
+    marginTop: 6,
+  }}
 >
-🧭 {guidanceLoadingId === work.id ? t.generatingGuidance : t.askGuidance}
+  🧭 {guidanceLoadingId === work.id ? t.generatingGuidance : t.askGuidance}
+</button>
+
 {work.ais_guidance && (
-<div
-style={{
-marginTop: 14,
-padding: 14,
-background: "#26201b",
-borderLeft: "4px solid #4e6e58",
-borderRadius: 10,
-whiteSpace: "pre-wrap",
-lineHeight: 1.55,
-}}
->
-<strong style={{ color: "#e8d5b7" }}>{c.author_name}:</strong> 
-{c.message}
-
-{work.ais_guidance}
-
+  <div
+    style={{
+      marginTop: 14,
+      padding: 14,
+      background: "#26201b",
+      borderLeft: "4px solid #4e6e58",
+      borderRadius: 10,
+      whiteSpace: "pre-wrap",
+      lineHeight: 1.55,
+    }}
+  >
+    {work.ais_guidance}
+  </div>
 )}
+
 {/* Multi-user Comments on this Artwork */}
 <div style={{ marginTop: 16, paddingTop: 12, borderTop: "1px solid #332a23" }}>
-{(commentsByWork[work.id] || []).map((c) => (
-<div
-key={c.id}
-style={{
-background: "#261f1a",
-padding: "8px 12px",
-borderRadius: 10,
-marginBottom: 8,
-fontSize: 14,
-}}
->
-<strong style={{ color: "#e8d5b7" }}>{c.author_name}:</strong> 
-{c.message}
+  {(commentsByWork[work.id] || []).map((c) => (
+    <div
+      key={c.id}
+      style={{
+        background: "#261f1a",
+        padding: "8px 12px",
+        borderRadius: 10,
+        marginBottom: 8,
+        fontSize: 14,
+      }}
+    >
+      <strong style={{ color: "#e8d5b7" }}>{c.author_name}:</strong> {c.message}
+    </div>
+  ))}
 
-))}
-<div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
-<input
-value={commentAuthor}
-onChange={(e) => setCommentAuthor(e.target.value)}
-placeholder={t.name}
-style={{ ...inputStyle, width: 150, marginBottom: 0, padding: "8px 10px", fontSize: 13 }}
-/>
-<input
-value={commentInputs[work.id] || ""}
-onChange={(e) =>
-setCommentInputs((prev) => ({ ...prev, [work.id]: e.target.value }))
-}
-onKeyDown={(e) => e.key === "Enter" && postSalonComment(work.id)}
-placeholder={t.commentPlaceholder}
-style={{ ...inputStyle, flex: 1, marginBottom: 0, padding: "8px 12px", fontSize: 14 }}
-/>
-<button
-onClick={() => postSalonComment(work.id)}
-style={{
-background: "#e8d5b7",
-color: "#1a1512",
-border: "none",
-borderRadius: 10,
-padding: "8px 14px",
-fontWeight: "bold",
-cursor: "pointer",
-fontSize: 13,
-}}
->
+  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+    <input
+      value={commentAuthor}
+      onChange={(e) => setCommentAuthor(e.target.value)}
+      placeholder={t.name}
+      style={{ ...inputStyle, width: 150, marginBottom: 0, padding: "8px 10px", fontSize: 13 }}
+    />
+    <input
+      value={commentInputs[work.id] || ""}
+      onChange={(e) =>
+        setCommentInputs((prev) => ({ ...prev, [work.id]: e.target.value }))
+      }
+      onKeyDown={(e) => e.key === "Enter" && postSalonComment(work.id)}
+      placeholder={t.commentPlaceholder}
+      style={{ ...inputStyle, flex: 1, marginBottom: 0, padding: "8px 12px", fontSize: 14 }}
+    />
+    <button
+      onClick={() => postSalonComment(work.id)}
+      style={{
+        background: "#e8d5b7",
+        color: "#1a1512",
+        border: "none",
+        borderRadius: 10,
+        padding: "8px 14px",
+        fontWeight: "bold",
+        cursor: "pointer",
+        fontSize: 13,
+      }}
+    >
+    
               {t.replyBtn}
             </button>
           </div>
