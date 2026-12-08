@@ -18,9 +18,10 @@ const LANGS = [
 
 const UI_TEXT = {
   en: {
-    subtitle: "A warm refuge for dialogue, reflection, and music",
-    barista: "Barista",
-    singer: "Singer",
+    subtitle: "An intellectual refuge for young artists, dialogue, and music",
+    ais: "Ais (Guide)",
+    salon: "Artist Salon",
+    singer: "Singer & Karaoke",
     books: "Books",
     games: "Games",
     wall: "Memory Wall",
@@ -29,10 +30,25 @@ const UI_TEXT = {
     stopVoice: "Stop Voice",
     clearChat: "Clear Chat",
     listenReply: "Listen",
-    askPlaceholder: "Ask anything, share a thought, or paste a link…",
+    askPlaceholder: "Ask Ais about art, schools, music, or share a thought…",
     send: "Send",
-    songPlaceholder: "Paste YouTube link, song name, or lyrics…",
-    playSong: "Play & Lyrics",
+    aisThinking: "Ais is reflecting…",
+    welcomeAis:
+      "Welcome to Art's Café. I am Ais — your intellectual guide and warm observer here. Share your work, a song, or ask about art schools and institutions.",
+    salonIntro: "Post your artwork, writing, or idea — discuss with fellow artists and request Ais's institutional guidance.",
+    artistName: "Your artist name",
+    mediumPlaceholder: "Medium (e.g. Oil painting, Poetry, Photography…)",
+    artworkTitle: "Title of your work",
+    artworkContent: "Describe your piece, paste an excerpt, or share your creative direction…",
+    publishWork: "Share in Salon",
+    askGuidance: "Ask Ais for Schools & Guidance",
+    generatingGuidance: "Ais is researching institutions…",
+    aisGuidanceTitle: "Ais — Academic & Institutional Guidance",
+    commentPlaceholder: "Join the salon discussion…",
+    replyBtn: "Reply",
+    songPlaceholder: "Enter song title, artist, or paste lyrics…",
+    playSong: "Sing (ElevenLabs)",
+    karaokeBtn: "YouTube Karaoke / Try Yourself",
     translateLyrics: "Translate Lyrics to",
     translating: "Translating…",
     lyricsTitle: "Lyrics",
@@ -46,11 +62,17 @@ const UI_TEXT = {
     refresh: "Refresh",
     adminLogin: "Admin",
     adminLogout: "Exit Admin",
+    riddleText: "I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?",
+    riddlePlaceholder: "Your answer…",
+    checkBtn: "Check",
+    wallIntro: "Leave a memory note on the Art's Café wall — visitors can read it years later.",
+    emptyWall: "No notes visible yet — be the first to leave a note on the wall!",
   },
   ro: {
-    subtitle: "Un refugiu cald pentru dialog, reflecție și muzică",
-    barista: "Barista",
-    singer: "Cântăreț",
+    subtitle: "Un refugiu intelectual pentru tineri artiști, dialog și muzică",
+    ais: "Ais (Ghid)",
+    salon: "Salonul Artiștilor",
+    singer: "Cântăreț & Karaoke",
     books: "Cărți",
     games: "Jocuri",
     wall: "Peretele Amintirilor",
@@ -59,10 +81,25 @@ const UI_TEXT = {
     stopVoice: "Oprește Vocea",
     clearChat: "Șterge Conversația",
     listenReply: "Ascultă",
-    askPlaceholder: "Întreabă orice, împărtășește un gând sau lipește un link…",
+    askPlaceholder: "Întreabă-l pe Ais despre artă, școli, muzică sau împărtășește un gând…",
     send: "Trimite",
-    songPlaceholder: "Lipește link YouTube, numele piesei sau versuri…",
-    playSong: "Redă & Versuri",
+    aisThinking: "Ais reflectează…",
+    welcomeAis:
+      "Bine ai venit la Art's Café. Sunt Ais — ghidul tău intelectual și observatorul cald al acestui salon. Împărtășește o lucrare, o melodie sau întreabă-mă despre școli și instituții de artă.",
+    salonIntro: "Publică lucrarea, textul sau ideea ta — discută cu alți artiști și cere ghidajul lui Ais pentru școli și rezidențe.",
+    artistName: "Numele tău de artist",
+    mediumPlaceholder: "Mediu (ex. Pictură în ulei, Poezie, Fotografie…)",
+    artworkTitle: "Titlul lucrării",
+    artworkContent: "Descrie lucrarea ta, lipește un fragment sau direcția ta artistică…",
+    publishWork: "Publică în Salon",
+    askGuidance: "Cere lui Ais Școli & Ghidaj",
+    generatingGuidance: "Ais caută instituții potrivite…",
+    aisGuidanceTitle: "Ais — Ghidaj Academic și Instituțional",
+    commentPlaceholder: "Participă la discuția din salon…",
+    replyBtn: "Răspunde",
+    songPlaceholder: "Scrie numele piesei, artistul sau lipește versuri…",
+    playSong: "Cântă (ElevenLabs)",
+    karaokeBtn: "YouTube Karaoke / Try Yourself",
     translateLyrics: "Tradu versurile în",
     translating: "Se traduc versurile…",
     lyricsTitle: "Versuri",
@@ -76,11 +113,17 @@ const UI_TEXT = {
     refresh: "Reîmprospătează",
     adminLogin: "Admin",
     adminLogout: "Ieși din Admin",
+    riddleText: "Am orașe, dar nu am case. Am munți, dar nu am copaci. Am ape, dar nu am pești. Ce sunt?",
+    riddlePlaceholder: "Răspunsul tău…",
+    checkBtn: "Verifică",
+    wallIntro: "Lasă o amintire pe peretele Art's Café — vizitatorii o vor putea citi peste ani.",
+    emptyWall: "Nicio notiță încă — fii primul care lasă un gând pe perete!",
   },
   fr: {
-    subtitle: "Un refuge chaleureux pour le dialogue, la réflexion et la musique",
-    barista: "Barista",
-    singer: "Chanteur",
+    subtitle: "Un refuge intellectuel pour jeunes artistes, dialogue et musique",
+    ais: "Ais (Guide)",
+    salon: "Salon des Artistes",
+    singer: "Chanteur & Karaoké",
     books: "Livres",
     games: "Jeux",
     wall: "Mur des Souvenirs",
@@ -89,10 +132,25 @@ const UI_TEXT = {
     stopVoice: "Arrêter la voix",
     clearChat: "Effacer le chat",
     listenReply: "Écouter",
-    askPlaceholder: "Posez une question, partagez une pensée ou collez un lien…",
+    askPlaceholder: "Demandez à Ais sur l'art, les écoles, la musique…",
     send: "Envoyer",
-    songPlaceholder: "Collez un lien YouTube, un titre ou des paroles…",
-    playSong: "Lire & Paroles",
+    aisThinking: "Ais réfléchit…",
+    welcomeAis:
+      "Bienvenue à Art's Café. Je suis Ais — votre guide intellectuel et observateur bienveillant. Partagez une œuvre, une chanson ou demandez des conseils sur les écoles d'art.",
+    salonIntro: "Publiez votre œuvre ou idée — échangez avec d'autres artistes et demandez les conseils d'Ais.",
+    artistName: "Votre nom d'artiste",
+    mediumPlaceholder: "Médium (ex. Peinture à l'huile, Poésie, Photographie…)",
+    artworkTitle: "Titre de l'œuvre",
+    artworkContent: "Décrivez votre œuvre ou partagez un extrait…",
+    publishWork: "Publier au Salon",
+    askGuidance: "Demander à Ais (Écoles & Résidences)",
+    generatingGuidance: "Ais recherche des institutions…",
+    aisGuidanceTitle: "Ais — Orientation Académique et Culturelle",
+    commentPlaceholder: "Rejoindre la discussion du salon…",
+    replyBtn: "Répondre",
+    songPlaceholder: "Titre de chanson, artiste ou paroles…",
+    playSong: "Chanter (ElevenLabs)",
+    karaokeBtn: "YouTube Karaoké / Try Yourself",
     translateLyrics: "Traduire les paroles en",
     translating: "Traduction en cours…",
     lyricsTitle: "Paroles",
@@ -106,11 +164,17 @@ const UI_TEXT = {
     refresh: "Actualiser",
     adminLogin: "Admin",
     adminLogout: "Quitter Admin",
+    riddleText: "J'ai des villes, mais pas de maisons. J'ai des montagnes, mais pas d'arbres. J'ai de l'eau, mais pas de poissons. Qui suis-je ?",
+    riddlePlaceholder: "Votre réponse…",
+    checkBtn: "Vérifier",
+    wallIntro: "Laissez un souvenir sur le mur d'Art's Café.",
+    emptyWall: "Aucune note pour le moment — soyez le premier !",
   },
   es: {
-    subtitle: "Un refugio cálido para el diálogo, la reflexión y la música",
-    barista: "Barista",
-    singer: "Cantante",
+    subtitle: "Un refugio intelectual para jóvenes artistas, diálogo y música",
+    ais: "Ais (Guía)",
+    salon: "Salón de Artistas",
+    singer: "Cantante y Karaoke",
     books: "Libros",
     games: "Juegos",
     wall: "Muro de Recuerdos",
@@ -119,10 +183,25 @@ const UI_TEXT = {
     stopVoice: "Detener voz",
     clearChat: "Borrar chat",
     listenReply: "Escuchar",
-    askPlaceholder: "Pregunta lo que quieras, comparte una idea o pega un enlace…",
+    askPlaceholder: "Pregunta a Ais sobre arte, escuelas, música…",
     send: "Enviar",
-    songPlaceholder: "Pega un enlace de YouTube, canción o letra…",
-    playSong: "Reproducir y Letra",
+    aisThinking: "Ais está reflexionando…",
+    welcomeAis:
+      "Bienvenido a Art's Café. Soy Ais — tu guía intelectual y observador atento. Comparte tu obra, una canción o pregunta por escuelas e instituciones de arte.",
+    salonIntro: "Publica tu obra o idea — debate con otros artistas y pide orientación institucional a Ais.",
+    artistName: "Tu nombre artístico",
+    mediumPlaceholder: "Disciplina (ej. Óleo, Poesía, Fotografía…)",
+    artworkTitle: "Título de la obra",
+    artworkContent: "Describe tu obra o comparte un fragmento…",
+    publishWork: "Publicar en el Salón",
+    askGuidance: "Pedir Guía de Escuelas a Ais",
+    generatingGuidance: "Ais busca instituciones…",
+    aisGuidanceTitle: "Ais — Orientación Académica e Institucional",
+    commentPlaceholder: "Únete a la conversación del salón…",
+    replyBtn: "Responder",
+    songPlaceholder: "Título de canción, artista o letra…",
+    playSong: "Cantar (ElevenLabs)",
+    karaokeBtn: "YouTube Karaoke / Try Yourself",
     translateLyrics: "Traducir letra al",
     translating: "Traduciendo…",
     lyricsTitle: "Letra",
@@ -135,158 +214,267 @@ const UI_TEXT = {
     post: "Publicar",
     refresh: "Actualizar",
     adminLogin: "Admin",
-    adminLogout: "Salir de Admin",
-  },
-  de: {
-    subtitle: "Ein warmer Zufluchtsort für Dialog, Nachdenken und Musik",
-    barista: "Barista",
-    singer: "Sänger",
-    books: "Bücher",
-    games: "Spiele",
-    wall: "Erinnerungswand",
-    voiceOn: "Stimme: AN",
-    voiceOff: "Stimme: AUS",
-    stopVoice: "Stimme stoppen",
-    clearChat: "Chat löschen",
-    listenReply: "Anhören",
-    askPlaceholder: "Frag etwas, teile einen Gedanken oder füge einen Link ein…",
-    send: "Senden",
-    songPlaceholder: "YouTube-Link, Songname oder Liedtext einfügen…",
-    playSong: "Abspielen & Text",
-    translateLyrics: "Liedtext übersetzen auf",
-    translating: "Wird übersetzt…",
-    lyricsTitle: "Liedtext",
-    translatedLyricsTitle: "Übersetzter Liedtext",
-    bookTitlePlaceholder: "Buchtitel oder Autor…",
-    bookNotesPlaceholder: "Deine Gedanken, Lieblingszitat oder Notizen…",
-    saveBook: "Buch speichern",
-    name: "Dein Name",
-    message: "Hinterlasse eine Notiz an der Wand…",
-    post: "Posten",
-    refresh: "Aktualisieren",
-    adminLogin: "Admin",
-    adminLogout: "Admin verlassen",
-  },
-  it: {
-    subtitle: "Un caldo rifugio per il dialogo, la riflessione e la musica",
-    barista: "Barista",
-    singer: "Cantante",
-    books: "Libri",
-    games: "Giochi",
-    wall: "Muro dei Ricordi",
-    voiceOn: "Voce: ATTIVA",
-    voiceOff: "Voce: SPENTA",
-    stopVoice: "Ferma voce",
-    clearChat: "Cancella chat",
-    listenReply: "Ascolta",
-    askPlaceholder: "Chiedi qualcosa, condividi un pensiero o incolla un link…",
-    send: "Invia",
-    songPlaceholder: "Incolla link YouTube, titolo o testo…",
-    playSong: "Riproduci & Testo",
-    translateLyrics: "Traduci testo in",
-    translating: "Traduzione in corso…",
-    lyricsTitle: "Testo",
-    translatedLyricsTitle: "Testo tradotto",
-    bookTitlePlaceholder: "Titolo del libro o autore…",
-    bookNotesPlaceholder: "I tuoi pensieri, citazione preferita o note…",
-    saveBook: "Salva Libro",
-    name: "Il tuo nome",
-    message: "Lascia un pensiero sul muro…",
-    post: "Pubblica",
-    refresh: "Aggiorna",
-    adminLogin: "Admin",
-    adminLogout: "Esci da Admin",
-  },
-  ru: {
-    subtitle: "Тёплое убежище для диалога, размышлений и музыки",
-    barista: "Бариста",
-    singer: "Певец",
-    books: "Книги",
-    games: "Игры",
-    wall: "Стена Памяти",
-    voiceOn: "Голос: ВКЛ",
-    voiceOff: "Голос: ВЫКЛ",
-    stopVoice: "Остановить голос",
-    clearChat: "Очистить чат",
-    listenReply: "Слушать",
-    askPlaceholder: "Спросите что угодно, поделитесь мыслью или вставьте ссылку…",
-    send: "Отправить",
-    songPlaceholder: "Вставьте ссылку YouTube, название песни или текст…",
-    playSong: "Слушать и текст",
-    translateLyrics: "Перевести текст на",
-    translating: "Перевод…",
-    lyricsTitle: "Текст песни",
-    translatedLyricsTitle: "Перевод текста",
-    bookTitlePlaceholder: "Название книги или автор…",
-    bookNotesPlaceholder: "Ваши мысли, любимая цитата или заметки…",
-    saveBook: "Сохранить книгу",
-    name: "Ваше имя",
-    message: "Оставьте запись на стене…",
-    post: "Опубликовать",
-    refresh: "Обновить",
-    adminLogin: "Админ",
-    adminLogout: "Выйти",
-  },
-  uk: {
-    subtitle: "Теплий прихисток для діалогу, роздумів та музики",
-    barista: "Бариста",
-    singer: "Співак",
-    books: "Книги",
-    games: "Ігри",
-    wall: "Стіна Пам'яті",
-    voiceOn: "Голос: УВІМК",
-    voiceOff: "Голос: ВИМК",
-    stopVoice: "Зупинити голос",
-    clearChat: "Очистити чат",
-    listenReply: "Слухати",
-    askPlaceholder: "Запитайте будь-що, поділіться думкою або вставте посилання…",
-    send: "Надіслати",
-    songPlaceholder: "Вставте посилання YouTube, назву пісні або текст…",
-    playSong: "Слухати і текст",
-    translateLyrics: "Перекласти текст на",
-    translating: "Переклад…",
-    lyricsTitle: "Текст пісні",
-    translatedLyricsTitle: "Переклад тексту",
-    bookTitlePlaceholder: "Назва книги або автор…",
-    bookNotesPlaceholder: "Ваші думки, улюблена цитата або нотатки…",
-    saveBook: "Зберегти книгу",
-    name: "Ваше ім'я",
-    message: "Залиште запис на стіні…",
-    post: "Опублікувати",
-    refresh: "Оновити",
-    adminLogin: "Адмін",
-    adminLogout: "Вийти",
-  },
-  ar: {
-    subtitle: "ملاذ دافئ للحوار والتأمل والموسيقى",
-    barista: "الباريستا",
-    singer: "المغني",
-    books: "الكتب",
-    games: "الألعاب",
-    wall: "جدار الذكريات",
-    voiceOn: "الصوت: مفعّل",
-    voiceOff: "الصوت: متوقف",
-    stopVoice: "إيقاف الصوت",
-    clearChat: "مسح المحادثة",
-    listenReply: "استمع",
-    askPlaceholder: "اسأل أي شيء، شارك فكرة، أو الصق رابطًا…",
-    send: "إرسال",
-    songPlaceholder: "الصق رابط يوتيوب، اسم الأغنية، أو الكلمات…",
-    playSong: "تشغيل وكلمات",
-    translateLyrics: "ترجم الكلمات إلى",
-    translating: "جارٍ الترجمة…",
-    lyricsTitle: "كلمات الأغنية",
-    translatedLyricsTitle: "الكلمات المترجمة",
-    bookTitlePlaceholder: "عنوان الكتاب أو المؤلف…",
-    bookNotesPlaceholder: "أفكارك، اقتباسك المفضل، أو ملاحظاتك…",
-    saveBook: "حفظ الكتاب",
-Use code with caution.
+adminLogout: "Salir de Admin",
+riddleText: "Tengo ciudades, pero no casas. Tengo montañas, pero no árboles. Tengo agua, pero no peces. ¿Qué soy?",
+riddlePlaceholder: "Tu respuesta…",
+checkBtn: "Comprobar",
+wallIntro: "Deja un recuerdo en el muro de Art's Café.",
+emptyWall: "Aún no hay notas — ¡sé el primero en escribir!",
+},
+de: {
+subtitle: "Ein intellektueller Zufluchtsort für junge Künstler, Dialog und Musik",
+ais: "Ais (Mentor)",
+salon: "Künstlersalon",
+singer: "Sänger & Karaoke",
+books: "Bücher",
+games: "Spiele",
+wall: "Erinnerungswand",
+voiceOn: "Stimme: AN",
+voiceOff: "Stimme: AUS",
+stopVoice: "Stimme stoppen",
+clearChat: "Chat löschen",
+listenReply: "Anhören",
+askPlaceholder: "Frag Ais nach Kunst, Hochschulen, Musik…",
+send: "Senden",
+aisThinking: "Ais denkt nach…",
+welcomeAis:
+"Willkommen im Art's Café. Ich bin Ais — dein intellektueller Wegbegleiter und aufmerksamer Beobachter. Teile deine Kunst, ein Lied oder frage nach Kunsthochschulen.",
+salonIntro: "Teile dein Werk – diskutiere mit anderen Künstlern und bitte Ais um Empfehlungen für Institutionen.",
+artistName: "Dein Künstlername",
+mediumPlaceholder: "Medium (z. B. Ölmalerei, Poesie, Fotografie…)",
+artworkTitle: "Titel des Werks",
+artworkContent: "Beschreibe dein Werk oder teile einen Auszug…",
+publishWork: "Im Salon veröffentlichen",
+askGuidance: "Ais nach Hochschulen & Stipendien fragen",
+generatingGuidance: "Ais sucht Institutionen…",
+aisGuidanceTitle: "Ais — Akademische & Kulturelle Orientierung",
+commentPlaceholder: "An der Diskussion teilnehmen…",
+replyBtn: "Antworten",
+songPlaceholder: "Songtitel, Künstler oder Liedtext…",
+playSong: "Singen (ElevenLabs)",
+karaokeBtn: "YouTube Karaoke / Try Yourself",
+translateLyrics: "Liedtext übersetzen auf",
+translating: "Wird übersetzt…",
+lyricsTitle: "Liedtext",
+translatedLyricsTitle: "Übersetzter Liedtext",
+bookTitlePlaceholder: "Buchtitel oder Autor…",
+bookNotesPlaceholder: "Deine Gedanken, Lieblingszitat oder Notizen…",
+saveBook: "Buch speichern",
+name: "Dein Name",
+message: "Hinterlasse eine Notiz an der Wand…",
+post: "Posten",
+refresh: "Aktualisieren",
+adminLogin: "Admin",
+adminLogout: "Admin verlassen",
+riddleText: "Ich habe Städte, aber keine Häuser. Ich habe Berge, aber keine Bäume. Ich habe Wasser, aber keine Fische. Was bin ich?",
+riddlePlaceholder: "Deine Antwort…",
+checkBtn: "Prüfen",
+wallIntro: "Hinterlasse eine Erinnerung an der Wand des Art's Café.",
+emptyWall: "Noch keine Notizen – sei der Erste!",
+},
+it: {
+subtitle: "Un rifugio intellettuale per giovani artisti, dialogo e musica",
+ais: "Ais (Guida)",
+salon: "Salotto degli Artisti",
+singer: "Cantante & Karaoke",
+books: "Libri",
+games: "Giochi",
+wall: "Muro dei Ricordi",
+voiceOn: "Voce: ATTIVA",
+voiceOff: "Voce: SPENTA",
+stopVoice: "Ferma voce",
+clearChat: "Cancella chat",
+listenReply: "Ascolta",
+askPlaceholder: "Chiedi ad Ais di arte, accademie, musica…",
+send: "Invia",
+aisThinking: "Ais sta riflettendo…",
+welcomeAis:
+"Benvenuto ad Art's Café. Sono Ais — la tua guida intellettuale e osservatore attento. Condividi una tua opera, una canzone o chiedi informazioni su scuole e residenze d'arte.",
+salonIntro: "Pubblica la tua opera — confrontati con altri artisti e chiedi ad Ais consigli sulle istituzioni.",
+artistName: "Il tuo nome d'arte",
+mediumPlaceholder: "Tecnica (es. Pittura a olio, Poesia, Fotografia…)",
+artworkTitle: "Titolo dell'opera",
+artworkContent: "Descrivi la tua opera o condividi un estratto…",
+publishWork: "Pubblica nel Salotto",
+askGuidance: "Chiedi ad Ais Scuole e Residenze",
+generatingGuidance: "Ais sta cercando istituzioni…",
+aisGuidanceTitle: "Ais — Orientamento Accademico e Culturale",
+commentPlaceholder: "Partecipa alla discussione…",
+replyBtn: "Rispondi",
+songPlaceholder: "Titolo della canzone, artista o testo…",
+playSong: "Canta (ElevenLabs)",
+karaokeBtn: "YouTube Karaoke / Try Yourself",
+translateLyrics: "Traduci testo in",
+translating: "Traduzione in corso…",
+lyricsTitle: "Testo",
+translatedLyricsTitle: "Testo tradotto",
+bookTitlePlaceholder: "Titolo del libro o autore…",
+bookNotesPlaceholder: "I tuoi pensieri, citazione preferita o note…",
+saveBook: "Salva Libro",
+name: "Il tuo nome",
+message: "Lascia un pensiero sul muro…",
+post: "Pubblica",
+refresh: "Aggiorna",
+adminLogin: "Admin",
+adminLogout: "Esci da Admin",
+riddleText: "Ho città, ma non case. Ho montagne, ma non alberi. Ho acqua, ma non pesci. Cosa sono?",
+riddlePlaceholder: "La tua risposta…",
+checkBtn: "Verifica",
+wallIntro: "Lascia un ricordo sul muro di Art's Café.",
+emptyWall: "Nessuna nota ancora — sii il primo a scrivere!",
+},
+ru: {
+subtitle: "Интеллектуальное убежище для молодых художников, диалога и музыки",
+ais: "Ais (Наставник)",
+salon: "Салон Художников",
+singer: "Певец и Караоке",
+books: "Книги",
+games: "Игры",
+wall: "Стена Памяти",
+voiceOn: "Голос: ВКЛ",
+voiceOff: "Голос: ВЫКЛ",
+stopVoice: "Остановить голос",
+clearChat: "Очистить чат",
+listenReply: "Слушать",
+askPlaceholder: "Спросите Ais об искусстве, школах, музыке…",
+send: "Отправить",
+aisThinking: "Ais размышляет…",
+welcomeAis:
+"Добро пожаловать в Art's Café. Я Ais — ваш интеллектуальный проводник и внимательный наблюдатель. Поделитесь работой, песней или спросите о художественных школах.",
+salonIntro: "Опубликуйте свою работу — обсудите её с другими художниками и попросите рекомендации у Ais.",
+artistName: "Ваше имя",
+mediumPlaceholder: "Направление (живопись, поэзия, фотография…)",
+artworkTitle: "Название работы",
+artworkContent: "Опишите вашу работу или поделитесь отрывком…",
+publishWork: "Опубликовать в салоне",
+askGuidance: "Спросить Ais о школах и резиденциях",
+generatingGuidance: "Ais подбирает институции…",
+aisGuidanceTitle: "Ais — Академический и культурный гид",
+commentPlaceholder: "Присоединиться к обсуждению…",
+replyBtn: "Ответить",
+songPlaceholder: "Название песни, исполнитель или текст…",
+playSong: "Спеть (ElevenLabs)",
+karaokeBtn: "YouTube Караоке / Try Yourself",
+translateLyrics: "Перевести текст на",
+translating: "Перевод…",
+lyricsTitle: "Текст песни",
+translatedLyricsTitle: "Перевод текста",
+bookTitlePlaceholder: "Название книги или автор…",
+bookNotesPlaceholder: "Ваши мысли, любимая цитата или заметки…",
+saveBook: "Сохранить книгу",
+name: "Ваше имя",
+message: "Оставьте запись на стене…",
+post: "Опубликовать",
+refresh: "Обновить",
+adminLogin: "Админ",
+adminLogout: "Выйти",
+riddleText: "У меня есть города, но нет домов. Есть горы, но нет деревьев. Есть вода, но нет рыбы. Что я?",
+riddlePlaceholder: "Ваш ответ…",
+checkBtn: "Проверить",
+wallIntro: "Оставьте заметку на стене Art's Café.",
+emptyWall: "Записей пока нет — будьте первым!",
+},
+uk: {
+subtitle: "Інтелектуальний прихисток для молодих митців, діалогу та музики",
+ais: "Ais (Гід)",
+salon: "Салон Митців",
+singer: "Співак і Караоке",
+books: "Книги",
+games: "Ігри",
+wall: "Стіна Пам'яті",
+voiceOn: "Голос: УВІМК",
+voiceOff: "Голос: ВИМК",
+stopVoice: "Зупинити голос",
+clearChat: "Очистити чат",
+listenReply: "Слухати",
+askPlaceholder: "Запитайте Ais про мистецтво, школи, музику…",
+send: "Надіслати",
+aisThinking: "Ais розмірковує…",
+welcomeAis:
+"Ласкаво просимо до Art's Café. Я Ais — ваш інтелектуальний гід і теплий спостерігач. Поділіться роботою, піснею або запитайте про мистецькі школи.",
+salonIntro: "Опублікуйте свою роботу — обговоріть її з іншими митцями та отримайте поради від Ais.",
+artistName: "Ваше ім'я митця",
+mediumPlaceholder: "Напрямок (живопис, поезія, фотографія…)",
+artworkTitle: "Назва роботи",
+artworkContent: "Опишіть вашу роботу або поділіться уривком…",
+publishWork: "Опублікувати в салоні",
+askGuidance: "Запитати Ais про школи та резиденції",
+generatingGuidance: "Ais шукає інституції…",
+aisGuidanceTitle: "Ais — Академічний та культурний гід",
+commentPlaceholder: "Приєднатися до обговорення…",
+replyBtn: "Відповісти",
+songPlaceholder: "Назва пісні, виконавець або текст…",
+playSong: "Заспівати (ElevenLabs)",
+karaokeBtn: "YouTube Караоке / Try Yourself",
+translateLyrics: "Перекласти текст на",
+translating: "Переклад…",
+lyricsTitle: "Текст пісні",
+translatedLyricsTitle: "Переклад тексту",
+bookTitlePlaceholder: "Назва книги або автор…",
+bookNotesPlaceholder: "Ваші думки, улюблена цитата або нотатки…",
+saveBook: "Зберегти книгу",
+name: "Ваше ім'я",
+message: "Залиште запис на стіні…",
+post: "Опублікувати",
+refresh: "Оновити",
+adminLogin: "Адмін",
+adminLogout: "Вийти",
+riddleText: "У мене є міста, але немає будинків. Є гори, але немає дерев. Є вода, але немає риби. Що я?",
+riddlePlaceholder: "Ваша відповідь…",
+checkBtn: "Перевірити",
+wallIntro: "Залиште спогад на стіні Art's Café.",
+emptyWall: "Записів ще немає — будьте першим!",
+},
+ar: {
+subtitle: "ملاذ فكري للفنانين الشباب والحوار والموسيقى",
+ais: "Ais (المرشد)",
+salon: "صالون الفنانين",
+singer: "المغني والكاريوكي",
+books: "الكتب",
+games: "الألعاب",
+wall: "جدار الذكريات",
+voiceOn: "الصوت: مفعّل",
+voiceOff: "الصوت: متوقف",
+stopVoice: "إيقاف الصوت",
+clearChat: "مسح المحادثة",
+listenReply: "استمع",
+askPlaceholder: "اسأل Ais عن الفن أو المدارس أو الموسيقى…",
+send: "إرسال",
+aisThinking: "Ais يتأمل…",
+welcomeAis:
+"مرحبًا بك في Art's Café. أنا Ais — مرشدك الفكري والمراقب الدافئ هنا. شارك عملك أو أغنية أو اسأل عن مدارس الفن والمؤسسات الثقافية.",
+salonIntro: "انشر عملك الفني — ناقش مع الفنانين الآخرين واطلب توجيه Ais الأكاديمي.",
+artistName: "اسمك الفني",
+mediumPlaceholder: "المجال (رسم زيتي، شعر، تصوير…)",
+artworkTitle: "عنوان العمل",
+artworkContent: "صف عملك أو شارك مقتطفًا…",
+publishWork: "نشر في الصالون",
+askGuidance: "اطلب توجيه Ais للمدارس والمؤسسات",
+generatingGuidance: "Ais يبحث عن المؤسسات المناسبة…",
+aisGuidanceTitle: "Ais — التوجيه الأكاديمي والثقافي",
+commentPlaceholder: "شارك في النقاش…",
+replyBtn: "رد",
+songPlaceholder: "اسم الأغنية أو الفنان أو الكلمات…",
+playSong: "غناء (ElevenLabs)",
+karaokeBtn: "يوتيوب كاريوكي / Try Yourself",
+translateLyrics: "ترجم الكلمات إلى",
+translating: "جارٍ الترجمة…",
+lyricsTitle: "كلمات الأغنية",
+translatedLyricsTitle: "الكلمات المترجمة",
+bookTitlePlaceholder: "عنوان الكتاب أو المؤلف…",
+bookNotesPlaceholder: "أفكارك، اقتباسك المفضل، أو ملاحظاتك…",
+saveBook: "حفظ الكتاب",
 name: "اسمك",
 message: "اترك رسالة على الجدار…",
 post: "نشر",
 refresh: "تحديث",
 adminLogin: "مشرف",
 adminLogout: "خروج",
+riddleText: "لدي مدن بلا منازل، وجبال بلا أشجار، ومياه بلا أسماك. فمن أنا؟",
+riddlePlaceholder: "إجابتك…",
+checkBtn: "تحقق",
+wallIntro: "اترك ذكرى على جدار Art's Café.",
+emptyWall: "لا توجد ملاحظات بعد — كن أول من يكتب!",
 },
 };
 const NOTE_COLORS = ["#f9e79f", "#fadbd8", "#d4efdf", "#d6eaf8", "#fdebd0", "#e8daef"];
@@ -298,154 +486,338 @@ const match = text.match(regExp);
 return match ? match[1] : null;
 }
 export default function App() {
-const [lang, setLang] = useState("en");
-const t = UI_TEXT[lang] || UI_TEXT.en;
-const isRTL = lang === "ar";
-const [tab, setTab] = useState("barista");
-const [voiceEnabled, setVoiceEnabled] = useState(true);
-const [isSpeaking, setIsSpeaking] = useState(false);
-// Admin mode
-const [isAdmin, setIsAdmin] = useState(false);
-// Barista Chat
-const [messages, setMessages] = useState([
-{
-role: "assistant",
-text: "Welcome to Hyper Cafe. Pull up a chair — what is on your mind today?",
-},
-]);
-const [input, setInput] = useState("");
-const [loading, setLoading] = useState(false);
-const chatEndRef = useRef(null);
-// Singer & Music
-const [songQuery, setSongQuery] = useState("");
-const [videoId, setVideoId] = useState("");
-const [lyrics, setLyrics] = useState("");
-const [translatedLyrics, setTranslatedLyrics] = useState("");
-const [singerLoading, setSingerLoading] = useState(false);
-const [translating, setTranslating] = useState(false);
-// Books
-const [books, setBooks] = useState([]);
-const [bookTitle, setBookTitle] = useState("");
-const [bookNotes, setBookNotes] = useState("");
-const [booksLoading, setBooksLoading] = useState(false);
-// Games (Word Association & Reflection Riddle)
-const [riddle, setRiddle] = useState(
-"I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?"
-);
-const [riddleGuess, setRiddleGuess] = useState("");
-const [riddleFeedback, setRiddleFeedback] = useState("");
-// Memory Wall
-const [wall, setWall] = useState([]);
-const [wallName, setWallName] = useState("");
-const [wallMsg, setWallMsg] = useState("");
-const [wallLoading, setWallLoading] = useState(false);
-useEffect(() => {
-chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-}, [messages]);
-useEffect(() => {
-if (tab === "books") loadBooks();
-if (tab === "wall") loadWall();
-}, [tab]);
-function stopVoice() {
-if (typeof window !== "undefined" && "speechSynthesis" in window) {
-window.speechSynthesis.cancel();
-setIsSpeaking(false);
+  const [lang, setLang] = useState("en");
+  const t = UI_TEXT[lang] || UI_TEXT.en;
+  const isRTL = lang === "ar";
+
+  const [tab, setTab] = useState("ais");
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // Ais Chat (Intellectual Guide & Warm Observer)
+  const [messages, setMessages] = useState([{ role: "assistant", text: UI_TEXT.en.welcomeAis }]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const chatEndRef = useRef(null);
+
+  // Artist Salon (Multi-user discussions + Ais Institutional Guidance)
+  const [artworks, setArtworks] = useState([]);
+  const [commentsByWork, setCommentsByWork] = useState({});
+  const [artistName, setArtistName] = useState("");
+  const [artworkMedium, setArtworkMedium] = useState("");
+  const [artworkTitle, setArtworkTitle] = useState("");
+  const [artworkContent, setArtworkContent] = useState("");
+  const [salonLoading, setSalonLoading] = useState(false);
+  const [commentInputs, setCommentInputs] = useState({});
+  const [commentAuthor, setCommentAuthor] = useState("");
+  const [guidanceLoadingId, setGuidanceLoadingId] = useState(null);
+
+  // Singer & YouTube Karaoke / Try Yourself
+  const [songQuery, setSongQuery] = useState("");
+  const [videoId, setVideoId] = useState("");
+  const [audioUrl, setAudioUrl] = useState("");
+  const [lyrics, setLyrics] = useState("");
+  const [translatedLyrics, setTranslatedLyrics] = useState("");
+  const [singerLoading, setSingerLoading] = useState(false);
+  const [karaokeLoading, setKaraokeLoading] = useState(false);
+  const [translating, setTranslating] = useState(false);
+
+  // Books
+  const [books, setBooks] = useState([]);
+  const [bookTitle, setBookTitle] = useState("");
+  const [bookNotes, setBookNotes] = useState("");
+  const [booksLoading, setBooksLoading] = useState(false);
+
+  // Games
+  const [riddleGuess, setRiddleGuess] = useState("");
+  const [riddleFeedback, setRiddleFeedback] = useState("");
+
+  // Memory Wall
+  const [wall, setWall] = useState([]);
+  const [wallName, setWallName] = useState("");
+  const [wallMsg, setWallMsg] = useState("");
+  const [wallLoading, setWallLoading] = useState(false);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  useEffect(() => {
+    if (tab === "salon") loadSalon();
+    if (tab === "books") loadBooks();
+    if (tab === "wall") loadWall();
+  }, [tab]);
+
+  function stopVoice() {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+    }
+  }
+
+  function speakText(text) {
+    if (!voiceEnabled || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    stopVoice();
+    const clean = text.replace(/[*#_`]/g, "").replace(/https?:\/\/\S+/g, "");
+    const utter = new SpeechSynthesisUtterance(clean);
+    const langMap = {
+      en: "en-US",
+      ro: "ro-RO",
+      fr: "fr-FR",
+      es: "es-ES",
+      de: "de-DE",
+      it: "it-IT",
+      ru: "ru-RU",
+      uk: "uk-UA",
+      ar: "ar-SA",
+    };
+    utter.lang = langMap[lang] || "en-US";
+    utter.rate = 0.98;
+    utter.onstart = () => setIsSpeaking(true);
+    utter.onend = () => setIsSpeaking(false);
+    utter.onerror = () => setIsSpeaking(false);
+    window.speechSynthesis.speak(utter);
+  }
+
+  async function callEdgeFunction(fnName, payload) {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/${fnName}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        apikey: SUPABASE_KEY,
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(errText || `HTTP ${res.status}`);
+    }
+    const contentType = res.headers.get("content-type") || "";
+    if (contentType.includes("audio/")) {
+      const blob = await res.blob();
+      return { audioUrl: URL.createObjectURL(blob) };
+    }
+    return await res.json();
+  }
+
+  // 1. Ais Conversation (hyper-ais)
+  async function sendAis() {
+    const trimmed = input.trim();
+    if (!trimmed || loading) return;
+    stopVoice();
+    setMessages((prev) => [...prev, { role: "user", text: trimmed }]);
+    setInput("");
+    setLoading(true);
+    try {
+      const data = await callEdgeFunction("hyper-ais", {
+        question: trimmed,
+        language: LANGS.find((l) => l.code === lang)?.label || "English",
+      });
+      const reply = data.answer || data.reply || data.response || "Tell me more about what you are creating.";
+      setMessages((prev) => [...prev, { role: "assistant", text: reply }]);
+      if (voiceEnabled) speakText(reply);
+    } catch (err) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: "Ais paused for a moment — please try sending that thought again.",
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // 2. Artist Salon CRUD & Ais Guidance
+  async function loadSalon() {
+    setSalonLoading(true);
+    try {
+      const [worksRes, commentsRes] = await Promise.all([
+        fetch(`${SUPABASE_URL}/rest/v1/artworks?select=*&order=created_at.desc`, {
+          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+        }),
+        fetch(`${SUPABASE_URL}/rest/v1/salon_comments?select=*&order=created_at.asc`, {
+          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+        }),
+      ]);
+      if (worksRes.ok) {
+        const works = await worksRes.json();
+        setArtworks(Array.isArray(works) ? works : []);
+      }
+      if (commentsRes.ok) {
+        const allComments = await commentsRes.json();
+        const grouped = {};
+        for (const c of Array.isArray(allComments) ? allComments : []) {
+          if (!grouped[c.artwork_id]) grouped[c.artwork_id] = [];
+          grouped[c.artwork_id].push(c);
+        }
+        setCommentsByWork(grouped);
+      }
+    } catch (_) {
+    } finally {
+      setSalonLoading(false);
+    }
+  }
+
+  async function publishArtwork() {
+    if (!artworkTitle.trim() || !artworkContent.trim()) return;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/artworks`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          Prefer: "return=representation",
+        },
+        body: JSON.stringify({
+          author_name: artistName.trim() || "Young Artist",
+          medium: artworkMedium.trim() || "Art & Reflection",
+          title: artworkTitle.trim(),
+          content: artworkContent.trim(),
+        }),
+      });
+      if (res.ok) {
+        setArtworkTitle("");
+        setArtworkContent("");
+        loadSalon();
+      }
+    } catch (_) {}
+  }
+
+  async function postSalonComment(artworkId) {
+    const msg = (commentInputs[artworkId] || "").trim();
+    if (!msg) return;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/salon_comments`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+        },
+        body: JSON.stringify({
+          artwork_id: artworkId,
+          author_name: commentAuthor.trim() || artistName.trim() || "Salon Guest",
+          message: msg,
+        }),
+      });
+      if (res.ok) {
+        setCommentInputs((prev) => ({ ...prev, [artworkId]: "" }));
+        loadSalon();
+      }
+    } catch (_) {}
+  }
+
+  async function requestAisGuidance(work) {
+    if (guidanceLoadingId) return;
+    setGuidanceLoadingId(work.id);
+    const targetLang = LANGS.find((l) => l.code === lang)?.label || "English";
+    const workComments = commentsByWork[work.id] || [];
+    const discussionSummary = workComments.length
+      ? workComments.map((c) => `${c.author_name}: ${c.message}`).join(" | ")
+      : "No salon comments yet.";
+
+    try {
+      const data = await callEdgeFunction("hyper-ais", {
+        mode: "guidance",
+        language: targetLang,
+        artworkTitle: `${work.title} (${work.medium || "Art"})`,
+        artworkContent: work.content,
+        discussionSummary,
+      });
+      const guidanceText = data.answer || "";
+      if (guidanceText) {
+        await fetch(`${SUPABASE_URL}/rest/v1/artworks?id=eq.${work.id}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+          },
+          body: JSON.stringify({ ais_guidance: guidanceText }),
+        });
+        loadSalon();
+      }
+    } catch (_) {
+    } finally {
+      setGuidanceLoadingId(null);
+    }
+  }
+
+  async function deleteArtwork(id) {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/artworks?id=eq.${id}`, {
+        method: "DELETE",
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+      });
+      loadSalon();
+    } catch (_) {}
+  }
+
+  // 3. Singer (ElevenLabs Music) & YouTube Karaoke / Try Yourself
+  async function handleSingerPlay() {
+    const q = songQuery.trim();
+    if (!q || singerLoading) return;
+    stopVoice();
+    setTranslatedLyrics("");
+    setSingerLoading(true);
+    try {
+      // Dacă utilizatorul a introdus titlu scurt, cerem versurile curate de la Ais (cultură muzicală), apoi le cântăm cu hyper-singer
+      let songLyrics = q;
+      if (q.length < 120 && !q.includes("\n")) {
+        const lyricsData = await callEdgeFunction("hyper-ais", {
+          question: `Provide only the clean original lyrics for the song: "${q}". No intro or outro commentary.`,
+        });
+        if (lyricsData.answer) {
+songLyrics = lyricsData.answer;
 }
 }
-function speakText(text) {
-if (!voiceEnabled || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-stopVoice();
-const clean = text.replace(/[*#_`]/g, "").replace(/https?://\S+/g, "");
-const utter = new SpeechSynthesisUtterance(clean);
-const langMap = {
-en: "en-US",
-ro: "ro-RO",
-fr: "fr-FR",
-es: "es-ES",
-de: "de-DE",
-it: "it-IT",
-ru: "ru-RU",
-uk: "uk-UA",
-ar: "ar-SA",
-};
-utter.lang = langMap[lang] || "en-US";
-utter.rate = 0.98;
-utter.onstart = () => setIsSpeaking(true);
-utter.onend = () => setIsSpeaking(false);
-utter.onerror = () => setIsSpeaking(false);
-window.speechSynthesis.speak(utter);
-}
-async function callEdgeFunction(fnName, payload) {
-const res = await fetch(${SUPABASE_URL}/functions/v1/${fnName}, {
-method: "POST",
-headers: {
-"Content-Type": "application/json",
-Authorization: Bearer ${SUPABASE_KEY},
-apikey: SUPABASE_KEY,
-},
-body: JSON.stringify(payload),
+setLyrics(songLyrics);
+const audioData = await callEdgeFunction("hyper-singer", {
+lyrics: songLyrics,
 });
-if (!res.ok) {
-const errText = await res.text();
-throw new Error(errText || HTTP ${res.status});
+if (audioData.audioUrl) {
+setAudioUrl(audioData.audioUrl);
 }
-return await res.json();
-}
-async function sendBarista() {
-const trimmed = input.trim();
-if (!trimmed || loading) return;
-stopVoice();
-const nextMsgs = [...messages, { role: "user", text: trimmed }];
-setMessages(nextMsgs);
-setInput("");
-setLoading(true);
-try {
-const data = await callEdgeFunction("hyper-barista", {
-message: trimmed,
-history: nextMsgs.slice(-10),
-language: lang,
-});
-const reply =
-data.reply || data.response || data.message || "I am here with you. Tell me more.";
-setMessages((prev) => [...prev, { role: "assistant", text: reply }]);
-if (voiceEnabled) speakText(reply);
 } catch (err) {
-setMessages((prev) => [
-...prev,
-{
-role: "assistant",
-text: "The espresso machine hissed a little too loud — please try sending that again.",
-},
-]);
-} finally {
-setLoading(false);
-}
-}
-async function handleSinger() {
-const q = songQuery.trim();
-if (!q || singerLoading) return;
-stopVoice();
-setTranslatedLyrics("");
-const ytId = extractYouTubeId(q);
-if (ytId) {
-setVideoId(ytId);
-}
-setSingerLoading(true);
-try {
-const data = await callEdgeFunction("hyper-singer", {
-query: q,
-videoId: ytId || "",
-language: lang,
-});
-if (data.videoId && !ytId) {
-setVideoId(data.videoId);
-}
-const foundLyrics = data.lyrics || data.reply || data.response || "";
-setLyrics(foundLyrics);
-} catch (err) {
-setLyrics("Could not fetch lyrics right now. Try entering the song title and artist.");
+setLyrics("Could not perform the song right now. Try entering the song title or lyrics.");
 } finally {
 setSingerLoading(false);
+}
+}
+async function handleYouTubeKaraoke() {
+const q = songQuery.trim();
+if (!q || karaokeLoading) return;
+stopVoice();
+setKaraokeLoading(true);
+const directId = extractYouTubeId(q);
+if (directId) {
+setVideoId(directId);
+setKaraokeLoading(false);
+return;
+}
+try {
+const [ytData, lyricsData] = await Promise.all([
+callEdgeFunction("hyper-singer", {
+mode: "karaoke",
+query: q,
+karaoke: true,
+}),
+!lyrics
+? callEdgeFunction("hyper-ais", {
+question: Provide only the clean original lyrics for karaoke singing of: "${q}". No intro or outro commentary.,
+})
+: Promise.resolve({ answer: lyrics }),
+]);
+if (ytData.videoId) setVideoId(ytData.videoId);
+if (lyricsData?.answer && !lyrics) setLyrics(lyricsData.answer);
+} catch (_) {
+} finally {
+setKaraokeLoading(false);
 }
 }
 async function handleTranslateLyrics() {
@@ -453,26 +825,22 @@ if (!lyrics || translating) return;
 setTranslating(true);
 const targetLabel = LANGS.find((l) => l.code === lang)?.label || lang;
 try {
-const data = await callEdgeFunction("hyper-barista", {
-message: Translate the following song lyrics faithfully and poetically into ${targetLabel}. Keep line breaks intact and output only the translated lyrics:\n\n${lyrics},
-language: lang,
+const data = await callEdgeFunction("hyper-ais", {
+question: Translate the following song lyrics faithfully and poetically into ${targetLabel}. Keep line breaks intact and output only the translated lyrics:\n\n${lyrics},
 });
-setTranslatedLyrics(data.reply || data.response || "");
-} catch (err) {
+setTranslatedLyrics(data.answer || "");
+} catch (_) {
 setTranslatedLyrics("Translation failed. Please try again.");
 } finally {
 setTranslating(false);
 }
 }
-// Books CRUD via Supabase REST
+// 4. Books CRUD
 async function loadBooks() {
 setBooksLoading(true);
 try {
 const res = await fetch(${SUPABASE_URL}/rest/v1/books?select=*&order=created_at.desc, {
-headers: {
-apikey: SUPABASE_KEY,
-Authorization: Bearer ${SUPABASE_KEY},
-},
+headers: { apikey: SUPABASE_KEY, Authorization: Bearer ${SUPABASE_KEY} },
 });
 if (res.ok) {
 const data = await res.json();
@@ -494,10 +862,7 @@ apikey: SUPABASE_KEY,
 Authorization: Bearer ${SUPABASE_KEY},
 Prefer: "return=representation",
 },
-body: JSON.stringify({
-title: bookTitle.trim(),
-notes: bookNotes.trim(),
-}),
+body: JSON.stringify({ title: bookTitle.trim(), notes: bookNotes.trim() }),
 });
 if (res.ok) {
 setBookTitle("");
@@ -510,23 +875,17 @@ async function deleteBook(id) {
 try {
 await fetch(${SUPABASE_URL}/rest/v1/books?id=eq.${id}, {
 method: "DELETE",
-headers: {
-apikey: SUPABASE_KEY,
-Authorization: Bearer ${SUPABASE_KEY},
-},
+headers: { apikey: SUPABASE_KEY, Authorization: Bearer ${SUPABASE_KEY} },
 });
 loadBooks();
 } catch (_) {}
 }
-// Memory Wall CRUD via Supabase REST
+// 5. Memory Wall CRUD
 async function loadWall() {
 setWallLoading(true);
 try {
 const res = await fetch(${SUPABASE_URL}/rest/v1/memory_wall?select=*&order=created_at.desc, {
-headers: {
-apikey: SUPABASE_KEY,
-Authorization: Bearer ${SUPABASE_KEY},
-},
+headers: { apikey: SUPABASE_KEY, Authorization: Bearer ${SUPABASE_KEY} },
 });
 if (res.ok) {
 const data = await res.json();
@@ -548,10 +907,7 @@ apikey: SUPABASE_KEY,
 Authorization: Bearer ${SUPABASE_KEY},
 Prefer: "return=representation",
 },
-body: JSON.stringify({
-name: wallName.trim() || "Guest",
-message: wallMsg.trim(),
-}),
+body: JSON.stringify({ name: wallName.trim() || "Guest", message: wallMsg.trim() }),
 });
 if (res.ok) {
 setWallMsg("");
@@ -563,10 +919,7 @@ async function deleteWall(id) {
 try {
 await fetch(${SUPABASE_URL}/rest/v1/memory_wall?id=eq.${id}, {
 method: "DELETE",
-headers: {
-apikey: SUPABASE_KEY,
-Authorization: Bearer ${SUPABASE_KEY},
-},
+headers: { apikey: SUPABASE_KEY, Authorization: Bearer ${SUPABASE_KEY} },
 });
 loadWall();
 } catch (_) {}
@@ -574,7 +927,7 @@ loadWall();
 function checkRiddle() {
 const g = riddleGuess.trim().toLowerCase();
 if (!g) return;
-if (g.includes("map")) {
+if (g.includes("map") || g.includes("hart") || g.includes("carte") || g.includes("mapa") || g.includes("karte") || g.includes("mappa")) {
 setRiddleFeedback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
 } else {
 setRiddleFeedback("☕ Not quite — think of something you unfold on a table when traveling.");
@@ -614,15 +967,28 @@ padding: "20px 16px 60px",
 >
 <div style={{ maxWidth: 880, margin: "0 auto" }}>
 {/* Header */}
+<div
+style={{
+display: "flex",
+justifyContent: "space-between",
+alignItems: "center",
+flexWrap: "wrap",
+gap: 12,
+marginBottom: 18,
+}}
+>
+
 <h1 style={{ margin: 0, fontSize: 30, color: "#e8d5b7", letterSpacing: 0.5 }}>
-☕ Hyper Cafe
+☕ Art's Café
 {t.subtitle}
 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
 <select
 value={lang}
 onChange={(e) => {
 stopVoice();
-setLang(e.target.value);
+const nextLang = e.target.value;
+setLang(nextLang);
+setMessages([{ role: "assistant", text: (UI_TEXT[nextLang] || UI_TEXT.en).welcomeAis }]);
 }}
 style={{
 background: "#2a231e",
@@ -689,7 +1055,8 @@ fontSize: 12,
 {/* Navigation Tabs */}
 <nav style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
 {[
-{ id: "barista", icon: "☕", label: t.barista },
+{ id: "ais", icon: "🧭", label: t.ais },
+{ id: "salon", icon: "🎨", label: t.salon },
 { id: "singer", icon: "🎵", label: t.singer },
 { id: "books", icon: "📚", label: t.books },
 { id: "games", icon: "🎲", label: t.games },
@@ -712,8 +1079,9 @@ fontSize: 15,
 {item.icon} {item.label}
 
 ))}
-{/* TAB 1: BARISTA */}
-{tab === "barista" && (
+{/* TAB 1: AIS (INTELLECTUAL GUIDE & WARM OBSERVER) */}
+{tab === "ais" && (
+
 <div
 style={{
 display: "flex",
@@ -722,11 +1090,11 @@ alignItems: "center",
 marginBottom: 12,
 }}
 >
-<h2 style={{ margin: 0 }}>☕ {t.barista}
+<h2 style={{ margin: 0 }}>🧭 {t.ais}
 <button
 onClick={() => {
 stopVoice();
-setMessages([]);
+setMessages([{ role: "assistant", text: t.welcomeAis }]);
 }}
 style={{
 background: "#3a322b",
@@ -786,18 +1154,18 @@ cursor: "pointer",
 )}
 
 ))}
-{loading && <div style={{ opacity: 0.7, fontStyle: "italic" }}>Brewing a response…}
+{loading && <div style={{ opacity: 0.7, fontStyle: "italic" }}>{t.aisThinking}}
 
 <div style={{ display: "flex", gap: 10 }}>
 <input
 value={input}
 onChange={(e) => setInput(e.target.value)}
-onKeyDown={(e) => e.key === "Enter" && sendBarista()}
+onKeyDown={(e) => e.key === "Enter" && sendAis()}
 placeholder={t.askPlaceholder}
 style={{ ...inputStyle, marginBottom: 0 }}
 />
 <button
-onClick={sendBarista}
+onClick={sendAis}
 disabled={loading}
 style={{
 background: "#e8d5b7",
@@ -812,33 +1180,224 @@ cursor: "pointer",
 {t.send}
 
 
+
 )}
-{/* TAB 2: SINGER */}
+{/* TAB 2: ARTIST SALON (MULTI-USER DISCUSSIONS + AIS GUIDANCE) */}
+{tab === "salon" && (
+
+<h2 style={{ marginTop: 0 }}>🎨 {t.salon}
+{t.salonIntro}
+<div style={{ background: "#231c17", padding: 16, borderRadius: 14, marginBottom: 22 }}>
+<div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+<input
+value={artistName}
+onChange={(e) => setArtistName(e.target.value)}
+placeholder={t.artistName}
+style={{ ...inputStyle, flex: 1 }}
+/>
+<input
+value={artworkMedium}
+onChange={(e) => setArtworkMedium(e.target.value)}
+placeholder={t.mediumPlaceholder}
+style={{ ...inputStyle, flex: 1 }}
+/>
+
+<input
+value={artworkTitle}
+onChange={(e) => setArtworkTitle(e.target.value)}
+placeholder={t.artworkTitle}
+style={inputStyle}
+/>
+<textarea
+rows={3}
+value={artworkContent}
+onChange={(e) => setArtworkContent(e.target.value)}
+placeholder={t.artworkContent}
+style={inputStyle}
+/>
+<button
+onClick={publishArtwork}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+padding: "11px 20px",
+borderRadius: 22,
+border: "none",
+cursor: "pointer",
+fontWeight: "bold",
+}}
+>
+{t.publishWork}
+
+{salonLoading && <p style={{ opacity: 0.7 }}>Loading salon works…}
+<div style={{ display: "grid", gap: 18 }}>
+{artworks.map((work) => (
+<div
+key={work.id}
+style={{
+background: "#1c1714",
+padding: 18,
+borderRadius: 14,
+border: "1px solid #3a3028",
+}}
+>
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
+
+<h3 style={{ margin: "0 0 4px", color: "#e8d5b7" }}>{work.title}
+<small style={{ opacity: 0.75 }}>
+{work.author_name} • {work.medium}
+
+
+{isAdmin && (
+<button
+onClick={() => deleteArtwork(work.id)}
+style={{
+background: "#c0392b",
+color: "#fff",
+border: "none",
+borderRadius: 10,
+padding: "3px 9px",
+cursor: "pointer",
+}}
+>
+×
+
+)}
+{work.content}
+<button
+onClick={() => requestAisGuidance(work)}
+disabled={guidanceLoadingId === work.id}
+style={{
+background: "#4e6e58",
+color: "#fff",
+border: "none",
+borderRadius: 12,
+padding: "8px 14px",
+cursor: "pointer",
+fontSize: 13,
+fontWeight: "bold",
+marginTop: 6,
+}}
+>
+🧭 {guidanceLoadingId === work.id ? t.generatingGuidance : t.askGuidance}
+{work.ais_guidance && (
+<div
+style={{
+marginTop: 14,
+padding: 14,
+background: "#26201b",
+borderLeft: "4px solid #4e6e58",
+borderRadius: 10,
+whiteSpace: "pre-wrap",
+lineHeight: 1.55,
+}}
+>
+<strong style={{ display: "block", marginBottom: 6, color: "#a9dfbf" }}>
+{t.aisGuidanceTitle}
+
+{work.ais_guidance}
+
+)}
+{/* Multi-user Comments on this Artwork */}
+<div style={{ marginTop: 16, paddingTop: 12, borderTop: "1px solid #332a23" }}>
+{(commentsByWork[work.id] || []).map((c) => (
+<div
+key={c.id}
+style={{
+background: "#261f1a",
+padding: "8px 12px",
+borderRadius: 10,
+marginBottom: 8,
+fontSize: 14,
+}}
+>
+<strong style={{ color: "#e8d5b7" }}>{c.author_name}: 
+{c.message}
+
+))}
+<div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+<input
+value={commentAuthor}
+onChange={(e) => setCommentAuthor(e.target.value)}
+placeholder={t.name}
+style={{ ...inputStyle, width: 150, marginBottom: 0, padding: "8px 10px", fontSize: 13 }}
+/>
+<input
+value={commentInputs[work.id] || ""}
+onChange={(e) =>
+setCommentInputs((prev) => ({ ...prev, [work.id]: e.target.value }))
+}
+onKeyDown={(e) => e.key === "Enter" && postSalonComment(work.id)}
+placeholder={t.commentPlaceholder}
+style={{ ...inputStyle, flex: 1, marginBottom: 0, padding: "8px 12px", fontSize: 14 }}
+/>
+<button
+onClick={() => postSalonComment(work.id)}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+border: "none",
+borderRadius: 10,
+padding: "8px 14px",
+fontWeight: "bold",
+cursor: "pointer",
+fontSize: 13,
+}}
+>
+{t.replyBtn}
+
+
+
+
+))}
+
+
+)}
+{/* TAB 3: SINGER & YOUTUBE KARAOKE / TRY YOURSELF */}
 {tab === "singer" && (
+
 <h2 style={{ marginTop: 0 }}>🎵 {t.singer}
 <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
 <input
 value={songQuery}
 onChange={(e) => setSongQuery(e.target.value)}
-onKeyDown={(e) => e.key === "Enter" && handleSinger()}
+onKeyDown={(e) => e.key === "Enter" && handleSingerPlay()}
 placeholder={t.songPlaceholder}
 style={{ ...inputStyle, flex: 1, marginBottom: 0 }}
 />
 <button
-onClick={handleSinger}
+onClick={handleSingerPlay}
 disabled={singerLoading}
 style={{
 background: "#e8d5b7",
 color: "#1a1512",
 border: "none",
 borderRadius: 12,
-padding: "12px 20px",
+padding: "12px 18px",
 fontWeight: "bold",
 cursor: "pointer",
 }}
 >
-{singerLoading ? "…" : t.playSong}
+{singerLoading ? "…" : 🎤 ${t.playSong}}
 
+<button
+onClick={handleYouTubeKaraoke}
+disabled={karaokeLoading}
+style={{
+background: "#4e6e58",
+color: "#fff",
+border: "none",
+borderRadius: 12,
+padding: "12px 18px",
+fontWeight: "bold",
+cursor: "pointer",
+}}
+>
+{karaokeLoading ? "…" : 🎬 ${t.karaokeBtn}}
+
+{audioUrl && (
+<div style={{ marginBottom: 16 }}>
+)}
 {videoId && (
 <div
 style={{
@@ -852,7 +1411,7 @@ marginBottom: 18,
 >
 <iframe
 src={https://youtube.com{videoId}}
-title="Hyper Cafe Player"
+title="Art's Café Karaoke Player"
 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
 allowFullScreen
 style={{
@@ -892,8 +1451,10 @@ cursor: "pointer",
 fontSize: 13,
 }}
 >
-🌍 {translating ? t.translating : ${t.translateLyrics} ${LANGS.find((l) => l.code === lang)?.label}}
-
+🌍{" "}
+{translating
+? t.translating
+: ${t.translateLyrics} ${LANGS.find((l) => l.code === lang)?.label}}
 
 <pre
 style={{
@@ -927,9 +1488,11 @@ margin: 0,
 )}
 
 )}
+
 )}
-{/* TAB 3: BOOKS */}
+{/* TAB 4: BOOKS */}
 {tab === "books" && (
+
 <h2 style={{ marginTop: 0 }}>📚 {t.books}
 <input
 value={bookTitle}
@@ -991,18 +1554,20 @@ cursor: "pointer",
 
 ))}
 
+
 )}
-{/* TAB 4: GAMES */}
+{/* TAB 5: GAMES */}
 {tab === "games" && (
+
 <h2 style={{ marginTop: 0 }}>🎲 {t.games}
 <div style={{ background: "#1c1714", padding: 18, borderRadius: 14 }}>
-{riddle}
+{t.riddleText}
 <div style={{ display: "flex", gap: 10 }}>
 <input
 value={riddleGuess}
 onChange={(e) => setRiddleGuess(e.target.value)}
 onKeyDown={(e) => e.key === "Enter" && checkRiddle()}
-placeholder="Your answer…"
+placeholder={t.riddlePlaceholder}
 style={{ ...inputStyle, marginBottom: 0 }}
 />
 <button
@@ -1017,16 +1582,18 @@ fontWeight: "bold",
 cursor: "pointer",
 }}
 >
-Check
+{t.checkBtn}
 
 
 {riddleFeedback && <p style={{ marginTop: 12, color: "#e8d5b7" }}>{riddleFeedback}}
 
+
 )}
-{/* TAB 5: MEMORY WALL */}
+{/* TAB 6: MEMORY WALL */}
 {tab === "wall" && (
+
 <h2 style={{ marginTop: 0 }}>🕯️ {t.wall}
-Leave a memory note on the cafe wall — visitors can read it years later.
+{t.wallIntro}
 <input
 value={wallName}
 onChange={(e) => setWallName(e.target.value)}
@@ -1067,7 +1634,6 @@ cursor: "pointer",
 }}
 >
 {t.refresh}
-
 
 <div
 style={{
@@ -1115,11 +1681,9 @@ fontSize: 12,
 )}
 
 ))}
-
 {wallLoading && Loading wall…}
-{!wallLoading && !wall.length && (
-No notes visible yet — be the first to leave a note on the wall!
-)}
+{!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}}
+
 )}
 
 
