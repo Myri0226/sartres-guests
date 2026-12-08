@@ -1706,8 +1706,8 @@ fontWeight: "bold",
     )}
   </div>
 )}
-</div>
-)}
+
+
 
 {/* TAB 4: BOOKS */}
 {tab === "books" && (
@@ -1912,105 +1912,5 @@ fontWeight: "bold",
     {!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}</p>}
   </div>
 )}
-
-
-{/* TAB 6: MEMORY WALL */}
-{tab === "wall" && (
-
-<h2 style={{ marginTop: 0 }}>🕯️ {t.wall}
-{t.wallIntro}
-<input
-value={wallName}
-onChange={(e) => setWallName(e.target.value)}
-placeholder={t.name}
-style={inputStyle}
-/>
-<input
-value={wallMsg}
-onChange={(e) => setWallMsg(e.target.value)}
-onKeyDown={(e) => e.key === "Enter" && postWall()}
-placeholder={t.message}
-style={inputStyle}
-/>
-<div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-<button
-onClick={postWall}
-style={{
-background: "#e8d5b7",
-color: "#1a1512",
-padding: "11px 20px",
-borderRadius: 22,
-border: "none",
-cursor: "pointer",
-fontWeight: "bold",
-}}
->
-{t.post}
-
-<button
-onClick={loadWall}
-style={{
-background: "#3a322b",
-color: "#f5ead9",
-padding: "11px 20px",
-borderRadius: 22,
-border: "none",
-cursor: "pointer",
-}}
->
-{t.refresh}
-
-<div
-style={{
-display: "grid",
-gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-gap: 16,
-marginTop: 22,
-}}
->
-{wall.map((w, i) => (
-<div
-key={w.id || i}
-style={{
-background: NOTE_COLORS[i % NOTE_COLORS.length],
-color: "#1a1512",
-padding: 16,
-borderRadius: 6,
-boxShadow: "0 4px 10px rgba(0,0,0,0.35)",
-transform: i % 2 === 0 ? "rotate(-1deg)" : "rotate(1deg)",
-}}
->
-<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-{w.name}
-{isAdmin && w.id && (
-<button
-onClick={() => deleteWall(w.id)}
-style={{
-background: "#c0392b",
-color: "#fff",
-border: "none",
-borderRadius: 12,
-padding: "2px 8px",
-cursor: "pointer",
-fontSize: 12,
-}}
->
-×
-
-)}
-{w.message}
-{w.created_at && (
-<small style={{ opacity: 0.65, fontSize: 12 }}>
-{new Date(w.created_at).toLocaleDateString()}
-
-)}
-
-))}
-{wallLoading && Loading wall…}
-{!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}}
-
-)}
-
-
-);
-}
+   </div>
+  ); 
