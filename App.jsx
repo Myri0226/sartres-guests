@@ -479,11 +479,12 @@ emptyWall: "لا توجد ملاحظات بعد — كن أول من يكتب!",
 };
 const NOTE_COLORS = ["#f9e79f", "#fadbd8", "#d4efdf", "#d6eaf8", "#fdebd0", "#e8daef"];
 function extractYouTubeId(text) {
-if (!text) return null;
-const regExp =
-/(?:youtube.com(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu.be/)([^"&?/\s]{11})/;
-const match = text.match(regExp);
-return match ? match[1] : null;
+function extractYouTubeId(text) {
+  if (!text) return null;
+  const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+  const match = text.match(regExp);
+  return match ? match[1] : null;
+
 }
 export default function App() {
   const [lang, setLang] = useState("en");
