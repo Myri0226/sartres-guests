@@ -1438,7 +1438,7 @@ fontWeight: "bold",
 >
 {t.publishWork}
 
-{salonLoading && <p style={{ opacity: 0.7 }}>Loading salon works…}</p>
+{salonLoading && <p style={{ opacity: 0.7 }}>Loading salon works…</p>}
 <div style={{ display: "grid", gap: 18 }}>
 {artworks.map((work) => (
 <div
