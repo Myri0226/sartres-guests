@@ -944,104 +944,223 @@ setTranslatedLyrics("Translation failed. Please try again.");
 setTranslating(false);
 }
 }
-// 4. Books CRUD
-async function loadBooks() {
-setBooksLoading(true);
-try {
-const res = await fetch(${SUPABASE_URL}/rest/v1/books?select=*&order=created_at.desc, {
-headers: { apikey: SUPABASE_KEY, Authorization: Bearer ${SUPABASE_KEY} },
-});
-if (res.ok) {
-const data = await res.json();
-setBooks(Array.isArray(data) ? data : []);
+  // 4. Books CRUD (salvare locală în browser, fără Supabase)
+function loadBooks() {
+  setBooksLoading(true);
+  try {
+    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
+    setBooks(Array.isArray(saved) ? saved : []);
+  } catch (_) {
+    setBooks([]);
+  } finally {
+    setBooksLoading(false);
+  }
 }
-} catch (_) {
-} finally {
-setBooksLoading(false);
+
+function saveBook() {
+  if (!bookTitle.trim()) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
+    const newBook = {
+      id: Date.now(),
+      title: bookTitle.trim(),
+      notes: bookNotes.trim(),
+      created_at: new Date().toISOString(),
+    };
+    const updated = [newBook, ...(Array.isArray(saved) ? saved : [])];
+    localStorage.setItem("arts_cafe_books", JSON.stringify(updated));
+    setBooks(updated);
+    setBookTitle("");
+    setBookNotes("");
+  } catch (_) {}
 }
+
+function deleteBook(id) {
+  try {
+    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
+    const updated = (Array.isArray(saved) ? saved : []).filter((b) => b.id !== id);
+    localStorage.setItem("arts_cafe_books", JSON.stringify(updated));
+    setBooks(updated);
+  } catch (_) {}
 }
-async function saveBook() {
-if (!bookTitle.trim()) return;
-try {
-const res = await fetch(${SUPABASE_URL}/rest/v1/books, {
-method: "POST",
-headers: {
-"Content-Type": "application/json",
-apikey: SUPABASE_KEY,
-Authorization: Bearer ${SUPABASE_KEY},
-Prefer: "return=representation",
-},
-body: JSON.stringify({ title: bookTitle.trim(), notes: bookNotes.trim() }),
-});
-if (res.ok) {
-setBookTitle("");
-setBookNotes("");
-loadBooks();
-}
-} catch (_) {}
-}
-async function deleteBook(id) {
-try {
-await fetch(${SUPABASE_URL}/rest/v1/books?id=eq.${id}, {
-method: "DELETE",
-headers: { apikey: SUPABASE_KEY, Authorization: Bearer ${SUPABASE_KEY} },
-});
-loadBooks();
-} catch (_) {}
-}
+
 // 5. Memory Wall CRUD
 async function loadWall() {
-setWallLoading(true);
-try {
-const res = await fetch(${SUPABASE_URL}/rest/v1/memory_wall?select=*&order=created_at.desc, {
-headers: { apikey: SUPABASE_KEY, Authorization: Bearer ${SUPABASE_KEY} },
-});
-if (res.ok) {
-const data = await res.json();
-setWall(Array.isArray(data) ? data : []);
+  setWallLoading(true);
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/memory_wall?select=*&order=created_at.desc`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      setWall(Array.isArray(data) ? data : []);
+    }
+  } catch (_) {
+  } finally {
+    setWallLoading(false);
+  }
 }
-} catch (_) {
-} finally {
-setWallLoading(false);
-}
-}
+
 async function postWall() {
-if (!wallMsg.trim()) return;
-try {
-const res = await fetch(${SUPABASE_URL}/rest/v1/memory_wall, {
-method: "POST",
-headers: {
-"Content-Type": "application/json",
-apikey: SUPABASE_KEY,
-Authorization: Bearer ${SUPABASE_KEY},
-Prefer: "return=representation",
-},
-body: JSON.stringify({ name: wallName.trim() || "Guest", message: wallMsg.trim() }),
-});
-if (res.ok) {
-setWallMsg("");
-loadWall();
+  if (!wallMsg.trim()) return;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/memory_wall`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        Prefer: "return=representation",
+      },
+      body: JSON.stringify({ name: wallName.trim() || "Guest", message: wallMsg.trim() }),
+    });
+    if (res.ok) {
+      setWallMsg("");
+      loadWall();
+    }
+  } catch (_) {}
 }
-} catch (_) {}
-}
+
 async function deleteWall(id) {
-try {
-await fetch(${SUPABASE_URL}/rest/v1/memory_wall?id=eq.${id}, {
-method: "DELETE",
-headers: { apikey: SUPABASE_KEY, Authorization: Bearer ${SUPABASE_KEY} },
-});
-loadWall();
-} catch (_) {}
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/memory_wall?id=eq.${id}`, {
+      method: "DELETE",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    });
+    loadWall();
+  } catch (_) {}
 }
+
 function checkRiddle() {
-const g = riddleGuess.trim().toLowerCase();
-if (!g) return;
-if (g.includes("map") || g.includes("hart") || g.includes("carte") || g.includes("mapa") || g.includes("karte") || g.includes("mappa")) {
-setRiddleFeedback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
-} else {
-setRiddleFeedback("☕ Not quite — think of something you unfold on a table when traveling.");
+  const g = riddleGuess.trim().toLowerCase();
+  if (!g) return;
+  if (
+    g.includes("map") ||
+    g.includes("hart") ||
+    g.includes("carte") ||
+    g.includes("mapa") ||
+    g.includes("karte") ||
+    g.includes("mappa") ||
+    g.includes("χάρτ") ||
+    g.includes("지도") ||
+    g.includes("地图") ||
+    g.includes("地圖") ||
+    g.includes("карт")
+  ) {
+    setRiddleFeedback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
+  } else {
+    setRiddleFeedback("☕ Not quite — think of something you unfold on a table when traveling.");
+  }
 }
+// 4. Books CRUD (salvare locală în browser, fără Supabase)
+function loadBooks() {
+  setBooksLoading(true);
+  try {
+    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
+    setBooks(Array.isArray(saved) ? saved : []);
+  } catch (_) {
+    setBooks([]);
+  } finally {
+    setBooksLoading(false);
+  }
 }
+
+function saveBook() {
+  if (!bookTitle.trim()) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
+    const newBook = {
+      id: Date.now(),
+      title: bookTitle.trim(),
+      notes: bookNotes.trim(),
+      created_at: new Date().toISOString(),
+    };
+    const updated = [newBook, ...(Array.isArray(saved) ? saved : [])];
+    localStorage.setItem("arts_cafe_books", JSON.stringify(updated));
+    setBooks(updated);
+    setBookTitle("");
+    setBookNotes("");
+  } catch (_) {}
+}
+
+function deleteBook(id) {
+  try {
+    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
+    const updated = (Array.isArray(saved) ? saved : []).filter((b) => b.id !== id);
+    localStorage.setItem("arts_cafe_books", JSON.stringify(updated));
+    setBooks(updated);
+  } catch (_) {}
+}
+
+// 5. Memory Wall CRUD
+async function loadWall() {
+  setWallLoading(true);
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/memory_wall?select=*&order=created_at.desc`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      setWall(Array.isArray(data) ? data : []);
+    }
+  } catch (_) {
+  } finally {
+    setWallLoading(false);
+  }
+}
+
+async function postWall() {
+  if (!wallMsg.trim()) return;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/memory_wall`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        Prefer: "return=representation",
+      },
+      body: JSON.stringify({ name: wallName.trim() || "Guest", message: wallMsg.trim() }),
+    });
+    if (res.ok) {
+      setWallMsg("");
+      loadWall();
+    }
+  } catch (_) {}
+}
+
+async function deleteWall(id) {
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/memory_wall?id=eq.${id}`, {
+      method: "DELETE",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    });
+    loadWall();
+  } catch (_) {}
+}
+
+function checkRiddle() {
+  const g = riddleGuess.trim().toLowerCase();
+  if (!g) return;
+  if (
+    g.includes("map") ||
+    g.includes("hart") ||
+    g.includes("carte") ||
+    g.includes("mapa") ||
+    g.includes("karte") ||
+    g.includes("mappa") ||
+    g.includes("χάρτ") ||
+    g.includes("지도") ||
+    g.includes("地图") ||
+    g.includes("地圖") ||
+    g.includes("карт")
+  ) {
+    setRiddleFeedback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
+  } else {
+    setRiddleFeedback("☕ Not quite — think of something you unfold on a table when traveling.");
+  }
+}
+
 function toggleAdmin() {
 if (isAdmin) {
 setIsAdmin(false);
