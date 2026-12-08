@@ -1912,6 +1912,9 @@ fontWeight: "bold",
     {wallLoading && <p style={{ opacity: 0.7 }}>Loading wall…</p>}
     {!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}</p>}
   </div>
-)}
-   </div>
-  ); 
+    )}
+      </div>
+    </div>
+  );
+}
+
