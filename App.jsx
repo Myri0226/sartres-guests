@@ -1299,7 +1299,7 @@ alignItems: "center",
 marginBottom: 12,
 }}
 >
-<h2 style={{ margin: 0 }}>🧭 {t.ais}
+<h2 style={{ margin: 0 }}>🧭 {t.ais}</h2>
 <button
 onClick={() => {
 stopVoice();
@@ -1394,7 +1394,7 @@ cursor: "pointer",
 {/* TAB 2: ARTIST SALON (MULTI-USER DISCUSSIONS + AIS GUIDANCE) */}
 {tab === "salon" && (
 
-<h2 style={{ marginTop: 0 }}>🎨 {t.salon}
+<h2 style={{ marginTop: 0 }}>🎨 {t.salon}</h2>
 {t.salonIntro}
 <div style={{ background: "#231c17", padding: 16, borderRadius: 14, marginBottom: 22 }}>
 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -1438,7 +1438,7 @@ fontWeight: "bold",
 >
 {t.publishWork}
 
-{salonLoading && <p style={{ opacity: 0.7 }}>Loading salon works…}
+{salonLoading && <p style={{ opacity: 0.7 }}>Loading salon works…}</p>
 <div style={{ display: "grid", gap: 18 }}>
 {artworks.map((work) => (
 <div
@@ -1452,7 +1452,7 @@ border: "1px solid #3a3028",
 >
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
 
-<h3 style={{ margin: "0 0 4px", color: "#e8d5b7" }}>{work.title}
+<h3 style={{ margin: "0 0 4px", color: "#e8d5b7" }}>{work.title}</h3>
 <small style={{ opacity: 0.75 }}>
 {work.author_name} • {work.medium}
 
@@ -1565,7 +1565,7 @@ fontSize: 13,
 {/* TAB 3: SINGER & YOUTUBE KARAOKE / TRY YOURSELF */}
 {tab === "singer" && (
 
-<h2 style={{ marginTop: 0 }}>🎵 {t.singer}
+<h2 style={{ marginTop: 0 }}>🎵 {t.singer}</h2>
 <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
 <input
 value={songQuery}
