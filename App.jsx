@@ -1387,6 +1387,7 @@ marginBottom: 12,
     {t.send}
   </button>
 </div>
+</div>div>
 )}
       
 {/* TAB 2: ARTIST SALON (MULTI-USER DISCUSSIONS + AIS GUIDANCE) */}
@@ -1559,12 +1560,15 @@ cursor: "pointer",
     >
     
               {t.replyBtn}
-            </button>
+                </button>
           </div>
         </div>
-            ))}
+      </div>
+    ))}
     </div>
-  ))}
+  </div>
+  </div>
+)}
 
 {/* TAB 3: SINGER & YOUTUBE KARAOKE / TRY YOURSELF */}
 
@@ -1917,14 +1921,9 @@ fontWeight: "bold",
       ))}
     </div>
           {wallLoading && <p style={{ opacity: 0.7 }}>Loading wall…</p>}
-      {!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}</p>}
+           {!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}</p>}
     </div>
   )}
-      </div>
-    </div>
-  </div>
-  )}
-</div>
   );
-}  
-  
+}
+
