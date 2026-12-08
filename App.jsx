@@ -581,7 +581,7 @@ wallIntro: "Залиште спогад на стіні Art's Café.",
     wallIntro: "在 Art's Café 的墙上留下一份记忆 —— 多年后的访客依然能读到它。",
     emptyWall: "暂时还没有留言 —— 成为第一个在墙上留下印记的人吧！",
   },
-  
+};  
 const NOTE_COLORS = ["#f9e79f", "#fadbd8", "#d4efdf", "#d6eaf8", "#fdebd0", "#e8daef"];
 function extractYouTubeId(text) {
   if (!text) return null;
