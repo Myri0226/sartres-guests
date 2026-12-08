@@ -1155,7 +1155,7 @@ function checkRiddle() {
     g.includes("地圖") ||
     g.includes("карт")
   ) {
-    setRiddleFeedback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
+    setRiddleFee dback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
   } else {
     setRiddleFeedback("☕ Not quite — think of something you unfold on a table when traveling.");
   }
@@ -1229,43 +1229,24 @@ fontSize: 14,
 }}
 >
 {LANGS.map((l) => (
-
-{l.flag} {l.label}
-
+  <button
+    key={l.code}
+    onClick={() => setLang(l.code)}
+    style={{
+      padding: "5px 10px",
+      borderRadius: "999px",
+      border: lang === l.code ? "1px solid #d4af37" : "1px solid rgba(255,255,255,0.2)",
+      background: lang === l.code ? "rgba(212, 175, 55, 0.25)" : "transparent",
+      color: "inherit",
+      cursor: "pointer",
+      fontSize: "0.85rem",
+    }}
+  >
+    {l.flag} {l.label}
+  </button>
 ))}
-<button
-onClick={() => {
-if (voiceEnabled) stopVoice();
-setVoiceEnabled(!voiceEnabled);
-}}
-style={{
-background: voiceEnabled ? "#4e6e58" : "#3a322b",
-color: "#fff",
-border: "none",
-borderRadius: 12,
-padding: "8px 12px",
-cursor: "pointer",
-fontSize: 13,
-}}
->
-{voiceEnabled ? 🔊 ${t.voiceOn} : 🔇 ${t.voiceOff}}
-{isSpeaking && (
-<button
-onClick={stopVoice}
-style={{
-background: "#b03a2e",
-color: "#fff",
-border: "none",
-borderRadius: 12,
-padding: "8px 12px",
-cursor: "pointer",
-fontSize: 13,
-}}
->
-⏹ {t.stopVoice}
-
-)}
-<button
+  
+  <button
 onClick={toggleAdmin}
 style={{
 background: isAdmin ? "#d4ac0d" : "#2e2620",
