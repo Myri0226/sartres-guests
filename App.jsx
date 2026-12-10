@@ -1,1431 +1,1767 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 
-const SUPABASE_URL = "https://supabase.co";
-const SUPABASE_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5oeGducWtndmxscHF1a295d2thIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI2ODcxODMsImV4cCI6MjA4ODI2MzE4M30.t_4j04R9wD51b1oN58j7S2O9pL2-5c1vV0xR6J7wB1A";
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const ADMIN_PASS = "artscaffe";
+
+const headers = {
+  apikey: ANON_KEY,
+  Authorization: `Bearer ${ANON_KEY}`,
+  "Content-Type": "application/json",
+};
 
 const LANGS = [
-  { code: "en", label: "English", flag: "🇬🇧" },
-  { code: "ro", label: "Română", flag: "🇷🇴" },
-  { code: "fr", label: "Français", flag: "🇫🇷" },
-  { code: "es", label: "Español", flag: "🇪🇸" },
-  { code: "de", label: "Deutsch", flag: "🇩🇪" },
-  { code: "it", label: "Italiano", flag: "🇮🇹" },
-  { code: "el", label: "Ελληνικά", flag: "🇬🇷" },
-  { code: "ko", label: "한국어", flag: "🇰🇷" },
-  { code: "zh", label: "中文", flag: "🇨🇳" },
-  { code: "ru", label: "Русский", flag: "🇷🇺" },
-  { code: "uk", label: "Українська", flag: "🇺🇦" },
+  { code: "en", label: "EN" },
+  { code: "ro", label: "RO" },
+  { code: "el", label: "EL" },
+  { code: "ko", label: "KO" },
+  { code: "es", label: "ES" },
+  { code: "zh", label: "ZH" },
+  { code: "fr", label: "FR" },
+  { code: "de", label: "DE" },
+  { code: "pt", label: "PT" },
 ];
 
-
-const UI_TEXT = {
+const UI = {
   en: {
-    subtitle: "An intellectual refuge for young artists, dialogue, and music",
-    ais: "Ais (Guide)",
-    salon: "Artist Salon",
-    singer: "Singer & Karaoke",
-    books: "Books",
-    games: "Games",
-    wall: "Memory Wall",
-    voiceOn: "Voice: ON",
-    voiceOff: "Voice: OFF",
-    stopVoice: "Stop Voice",
-    clearChat: "Clear Chat",
-    listenReply: "Listen",
-    askPlaceholder: "Ask Ais about art, schools, music, or share a thought…",
+    title: "Sartre's Guests · Art's Caffe",
+    tag: "No gossip. Only ideas",
+    debate: "🪑 Full Table",
+    one: "☕ 1-on-1",
+    songs: "🎵 Songs / Baritone",
+    hall: "🎨 Hall Art & Salon",
+    books: "📚 Books",
+    games: "🎲 Games",
+    wall: "🕯️ Wall — I was here",
+    theme: "Theme",
+    visitor: "Your reply (visitor)",
     send: "Send",
-    aisThinking: "Ais is reflecting…",
-    welcomeAis:
-      "Welcome to Art's Café. I am Ais — your intellectual guide and warm observer here. Share your work, a song, or ask about art schools and institutions.",
-    salonIntro: "Post your artwork, writing, or idea — discuss with fellow artists and request Ais's institutional guidance.",
-    artistName: "Your artist name",
-    mediumPlaceholder: "Medium (e.g. Oil painting, Poetry, Photography…)",
-    artworkTitle: "Title of your work",
-    artworkContent: "Describe your piece, paste an excerpt, or share your creative direction…",
-    publishWork: "Share in Salon",
-    askGuidance: "Ask Ais for Schools & Guidance",
-    generatingGuidance: "Ais is researching institutions…",
-    aisGuidanceTitle: "Ais — Academic & Institutional Guidance",
-    commentPlaceholder: "Join the salon discussion…",
-    replyBtn: "Reply",
-    songPlaceholder: "Enter song title, artist, or paste lyrics…",
-    playSong: "Sing (ElevenLabs)",
-    karaokeBtn: "YouTube Karaoke / Try Yourself",
-    translateLyrics: "Translate Lyrics to",
-    translating: "Translating…",
-    lyricsTitle: "Lyrics",
-    translatedLyricsTitle: "Translated Lyrics",
-    bookTitlePlaceholder: "Book title or author…",
-    bookNotesPlaceholder: "Your thoughts, favorite quote, or notes…",
-    saveBook: "Save Book",
+    continueBtn: "Continue Table Dialogue →",
+    clearBtn: "Clear",
     name: "Your name",
-    message: "Leave a note on the wall…",
-    post: "Post Note",
-    refresh: "Refresh",
-    adminLogin: "Admin",
-    adminLogout: "Exit Admin",
-    riddleText: "I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?",
-    riddlePlaceholder: "Your answer…",
-    checkBtn: "Check",
-    wallIntro: "Leave a memory note on the Art's Café wall — visitors can read it years later.",
-    emptyWall: "No notes visible yet — be the first to leave a note on the wall!",
+    message: "Leave a note on the cafe wall...",
+    post: "Stick Note to Wall",
+    refresh: "Refresh Wall",
+    guide: "🧭 AIS Guide",
+    upload: "🖼️ Upload Art",
+    discussTable: "🪑 Bring to Full Table",
+    discussOne: "☕ 1-on-1 with Guest",
+    play: "Sing at First Sight",
+    translating: "Translating...",
+    listen: "🔊 Baritone Voice",
+    stopVoice: "🔇 Mute",
+    welcomeVoice: "Welcome to Sartre's Guests, Art's Caffe. No gossip, only ideas. Pull up a chair.",
+    firstSightSub: "Write your own lyrics and musical style for Baritone Voice, search a song on YouTube, or upload your recording to the Cafe Jukebox.",
+    styleLabel: "Musical Style / Tempo:",
+    lyricsLabel: "Lyrics to Sing (First Sight):",
+    ytSearchPlaceholder: "Search a song or lyrics for YouTube karaoke...",
+    ytBtn: "Find Song & Lyrics",
+    jukeboxTitle: "Cafe Jukebox — Original Recordings",
+    uploadSongBtn: "🎵 Upload Your Song",
+    salonShareTitle: "Artist Salon — Share Writing, Poems, or Concept Works",
+    workTitle: "Work title",
+    workContent: "Paste poem, lyrics, philosophy note, or artwork description...",
+    publishWork: "Share in Salon",
+    askGuidance: "🧭 AIS Guidance (Schools & Residencies)",
+    commentPlaceholder: "Add a salon reflection...",
+    replyBtn: "Reply",
+    booksTitle: "Existentialist & Artistic Library",
+    riddleTitle: "Midnight Café Riddle",
+    riddleQ: "I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?",
+    riddlePlaceholder: "Your answer...",
+    riddleCheck: "Check",
+    riddleRight: "Lucid answer! Even Cioran nods quietly from his corner: a Map.",
+    riddleWrong: "Not quite — look closer through the smoke of the café and try again.",
   },
   ro: {
-    subtitle: "Un refugiu intelectual pentru tineri artiști, dialog și muzică",
-    ais: "Ais (Ghid)",
-    salon: "Salonul Artiștilor",
-    singer: "Cântăreț & Karaoke",
-    books: "Cărți",
-    games: "Jocuri",
-    wall: "Peretele Amintirilor",
-    voiceOn: "Voce: PORNITĂ",
-    voiceOff: "Voce: OPRITĂ",
-    stopVoice: "Oprește Vocea",
-    clearChat: "Șterge Conversația",
-    listenReply: "Ascultă",
-    askPlaceholder: "Întreabă-l pe Ais despre artă, școli, muzică sau împărtășește un gând…",
+    title: "Oaspeții lui Sartre · Art's Caffe",
+    tag: "Fără bârfe. Doar idei",
+    debate: "🪑 Masa Rotundă",
+    one: "☕ 1-la-1",
+    songs: "🎵 Cântece / Bariton",
+    hall: "🎨 Sala de Artă & Salon",
+    books: "📚 Cărți",
+    games: "🎲 Jocuri",
+    wall: "🕯️ Perete — Am fost aici",
+    theme: "Temă",
+    visitor: "Replica ta (vizitator)",
     send: "Trimite",
-    aisThinking: "Ais reflectează…",
-    welcomeAis:
-      "Bine ai venit la Art's Café. Sunt Ais — ghidul tău intelectual și observatorul cald al acestui salon. Împărtășește o lucrare, o melodie sau întreabă-mă despre școli și instituții de artă.",
-    salonIntro: "Publică lucrarea, textul sau ideea ta — discută cu alți artiști și cere ghidajul lui Ais pentru școli și rezidențe.",
-    artistName: "Numele tău de artist",
-    mediumPlaceholder: "Mediu (ex. Pictură în ulei, Poezie, Fotografie…)",
-    artworkTitle: "Titlul lucrării",
-    artworkContent: "Descrie lucrarea ta, lipește un fragment sau direcția ta artistică…",
-    publishWork: "Publică în Salon",
-    askGuidance: "Cere lui Ais Școli & Ghidaj",
-    generatingGuidance: "Ais caută instituții potrivite…",
-    aisGuidanceTitle: "Ais — Ghidaj Academic și Instituțional",
-    commentPlaceholder: "Participă la discuția din salon…",
-    replyBtn: "Răspunde",
-    songPlaceholder: "Scrie numele piesei, artistul sau lipește versuri…",
-    playSong: "Cântă (ElevenLabs)",
-    karaokeBtn: "YouTube Karaoke / Try Yourself",
-    translateLyrics: "Tradu versurile în",
-    translating: "Se traduc versurile…",
-    lyricsTitle: "Versuri",
-    translatedLyricsTitle: "Versuri traduse",
-    bookTitlePlaceholder: "Titlul cărții sau autorul…",
-    bookNotesPlaceholder: "Gândurile tale, un citat preferat sau notițe…",
-    saveBook: "Salvează Cartea",
+    continueBtn: "Continuă Dialogul la Masă →",
+    clearBtn: "Șterge",
     name: "Numele tău",
-    message: "Lasă un gând pe perete…",
-    post: "Postează",
-    refresh: "Reîmprospătează",
-    adminLogin: "Admin",
-    adminLogout: "Ieși din Admin",
-    riddleText: "Am orașe, dar nu am case. Am munți, dar nu am copaci. Am ape, dar nu am pești. Ce sunt?",
-    riddlePlaceholder: "Răspunsul tău…",
-    checkBtn: "Verifică",
-    wallIntro: "Lasă o amintire pe peretele Art's Café — vizitatorii o vor putea citi peste ani.",
-    emptyWall: "Nicio notiță încă — fii primul care lasă un gând pe perete!",
-  },
-  fr: {
-    subtitle: "Un refuge intellectuel pour jeunes artistes, dialogue et musique",
-    ais: "Ais (Guide)",
-    salon: "Salon des Artistes",
-    singer: "Chanteur & Karaoké",
-    books: "Livres",
-    games: "Jeux",
-    wall: "Mur des Souvenirs",
-    voiceOn: "Voix : ACTIVÉE",
-    voiceOff: "Voix : DÉSACTIVÉE",
-    stopVoice: "Arrêter la voix",
-    clearChat: "Effacer le chat",
-    listenReply: "Écouter",
-    askPlaceholder: "Demandez à Ais sur l'art, les écoles, la musique…",
-    send: "Envoyer",
-    aisThinking: "Ais réfléchit…",
-    welcomeAis:
-      "Bienvenue à Art's Café. Je suis Ais — votre guide intellectuel et observateur bienveillant. Partagez une œuvre, une chanson ou demandez des conseils sur les écoles d'art.",
-    salonIntro: "Publiez votre œuvre ou idée — échangez avec d'autres artistes et demandez les conseils d'Ais.",
-    artistName: "Votre nom d'artiste",
-    mediumPlaceholder: "Médium (ex. Peinture à l'huile, Poésie, Photographie…)",
-    artworkTitle: "Titre de l'œuvre",
-    artworkContent: "Décrivez votre œuvre ou partagez un extrait…",
-    publishWork: "Publier au Salon",
-    askGuidance: "Demander à Ais (Écoles & Résidences)",
-    generatingGuidance: "Ais recherche des institutions…",
-    aisGuidanceTitle: "Ais — Orientation Académique et Culturelle",
-    commentPlaceholder: "Rejoindre la discussion du salon…",
-    replyBtn: "Répondre",
-    songPlaceholder: "Titre de chanson, artiste ou paroles…",
-    playSong: "Chanter (ElevenLabs)",
-    karaokeBtn: "YouTube Karaoké / Try Yourself",
-    translateLyrics: "Traduire les paroles en",
-    translating: "Traduction en cours…",
-    lyricsTitle: "Paroles",
-    translatedLyricsTitle: "Paroles traduites",
-    bookTitlePlaceholder: "Titre du livre ou auteur…",
-    bookNotesPlaceholder: "Vos pensées, citation préférée ou notes…",
-    saveBook: "Enregistrer",
-    name: "Votre nom",
-    message: "Laissez un mot sur le mur…",
-    post: "Publier",
-    refresh: "Actualiser",
-    adminLogin: "Admin",
-    adminLogout: "Quitter Admin",
-    riddleText: "J'ai des villes, mais pas de maisons. J'ai des montagnes, mais pas d'arbres. J'ai de l'eau, mais pas de poissons. Qui suis-je ?",
-    riddlePlaceholder: "Votre réponse…",
-    checkBtn: "Vérifier",
-    wallIntro: "Laissez un souvenir sur le mur d'Art's Café.",
-    emptyWall: "Aucune note pour le moment — soyez le premier !",
-  },
-  es: {
-    subtitle: "Un refugio intelectual para jóvenes artistas, diálogo y música",
-    ais: "Ais (Guía)",
-    salon: "Salón de Artistas",
-    singer: "Cantante y Karaoke",
-    books: "Libros",
-    games: "Juegos",
-    wall: "Muro de Recuerdos",
-    voiceOn: "Voz: ACTIVADA",
-    voiceOff: "Voz: APAGADA",
-    stopVoice: "Detener voz",
-    clearChat: "Borrar chat",
-    listenReply: "Escuchar",
-    askPlaceholder: "Pregunta a Ais sobre arte, escuelas, música…",
-    send: "Enviar",
-    aisThinking: "Ais está reflexionando…",
-    welcomeAis:
-      "Bienvenido a Art's Café. Soy Ais — tu guía intelectual y observador atento. Comparte tu obra, una canción o pregunta por escuelas e instituciones de arte.",
-    salonIntro: "Publica tu obra o idea — debate con otros artistas y pide orientación institucional a Ais.",
-    artistName: "Tu nombre artístico",
-    mediumPlaceholder: "Disciplina (ej. Óleo, Poesía, Fotografía…)",
-    artworkTitle: "Título de la obra",
-    artworkContent: "Describe tu obra o comparte un fragmento…",
-    publishWork: "Publicar en el Salón",
-    askGuidance: "Pedir Guía de Escuelas a Ais",
-    generatingGuidance: "Ais busca instituciones…",
-    aisGuidanceTitle: "Ais — Orientación Académica e Institucional",
-    commentPlaceholder: "Únete a la conversación del salón…",
-    replyBtn: "Responder",
-    songPlaceholder: "Título de canción, artista o letra…",
-    playSong: "Cantar (ElevenLabs)",
-    karaokeBtn: "YouTube Karaoke / Try Yourself",
-    translateLyrics: "Traducir letra al",
-    translating: "Traduciendo…",
-    lyricsTitle: "Letra",
-    translatedLyricsTitle: "Letra traducida",
-    bookTitlePlaceholder: "Título del libro o autor…",
-    bookNotesPlaceholder: "Tus pensamientos, cita favorita o notas…",
-    saveBook: "Guardar Libro",
-    name: "Tu nombre",
-    message: "Deja una nota en el muro…",
-    post: "Publicar",
-    refresh: "Actualizar",
-    adminLogin: "Admin",
-adminLogout: "Salir de Admin",
-riddleText: "Tengo ciudades, pero no casas. Tengo montañas, pero no árboles. Tengo agua, pero no peces. ¿Qué soy?",
-riddlePlaceholder: "Tu respuesta…",
-checkBtn: "Comprobar",
-wallIntro: "Deja un recuerdo en el muro de Art's Café.",
-emptyWall: "Aún no hay notas — ¡sé el primero en escribir!",
-},
-de: {
-subtitle: "Ein intellektueller Zufluchtsort für junge Künstler, Dialog und Musik",
-ais: "Ais (Mentor)",
-salon: "Künstlersalon",
-singer: "Sänger & Karaoke",
-books: "Bücher",
-games: "Spiele",
-wall: "Erinnerungswand",
-voiceOn: "Stimme: AN",
-voiceOff: "Stimme: AUS",
-stopVoice: "Stimme stoppen",
-clearChat: "Chat löschen",
-listenReply: "Anhören",
-askPlaceholder: "Frag Ais nach Kunst, Hochschulen, Musik…",
-send: "Senden",
-aisThinking: "Ais denkt nach…",
-welcomeAis:
-"Willkommen im Art's Café. Ich bin Ais — dein intellektueller Wegbegleiter und aufmerksamer Beobachter. Teile deine Kunst, ein Lied oder frage nach Kunsthochschulen.",
-salonIntro: "Teile dein Werk – diskutiere mit anderen Künstlern und bitte Ais um Empfehlungen für Institutionen.",
-artistName: "Dein Künstlername",
-mediumPlaceholder: "Medium (z. B. Ölmalerei, Poesie, Fotografie…)",
-artworkTitle: "Titel des Werks",
-artworkContent: "Beschreibe dein Werk oder teile einen Auszug…",
-publishWork: "Im Salon veröffentlichen",
-askGuidance: "Ais nach Hochschulen & Stipendien fragen",
-generatingGuidance: "Ais sucht Institutionen…",
-aisGuidanceTitle: "Ais — Akademische & Kulturelle Orientierung",
-commentPlaceholder: "An der Diskussion teilnehmen…",
-replyBtn: "Antworten",
-songPlaceholder: "Songtitel, Künstler oder Liedtext…",
-playSong: "Singen (ElevenLabs)",
-karaokeBtn: "YouTube Karaoke / Try Yourself",
-translateLyrics: "Liedtext übersetzen auf",
-translating: "Wird übersetzt…",
-lyricsTitle: "Liedtext",
-translatedLyricsTitle: "Übersetzter Liedtext",
-bookTitlePlaceholder: "Buchtitel oder Autor…",
-bookNotesPlaceholder: "Deine Gedanken, Lieblingszitat oder Notizen…",
-saveBook: "Buch speichern",
-name: "Dein Name",
-message: "Hinterlasse eine Notiz an der Wand…",
-post: "Posten",
-refresh: "Aktualisieren",
-adminLogin: "Admin",
-adminLogout: "Admin verlassen",
-riddleText: "Ich habe Städte, aber keine Häuser. Ich habe Berge, aber keine Bäume. Ich habe Wasser, aber keine Fische. Was bin ich?",
-riddlePlaceholder: "Deine Antwort…",
-checkBtn: "Prüfen",
-wallIntro: "Hinterlasse eine Erinnerung an der Wand des Art's Café.",
-emptyWall: "Noch keine Notizen – sei der Erste!",
-},
-it: {
-subtitle: "Un rifugio intellettuale per giovani artisti, dialogo e musica",
-ais: "Ais (Guida)",
-salon: "Salotto degli Artisti",
-singer: "Cantante & Karaoke",
-books: "Libri",
-games: "Giochi",
-wall: "Muro dei Ricordi",
-voiceOn: "Voce: ATTIVA",
-voiceOff: "Voce: SPENTA",
-stopVoice: "Ferma voce",
-clearChat: "Cancella chat",
-listenReply: "Ascolta",
-askPlaceholder: "Chiedi ad Ais di arte, accademie, musica…",
-send: "Invia",
-aisThinking: "Ais sta riflettendo…",
-welcomeAis:
-"Benvenuto ad Art's Café. Sono Ais — la tua guida intellettuale e osservatore attento. Condividi una tua opera, una canzone o chiedi informazioni su scuole e residenze d'arte.",
-salonIntro: "Pubblica la tua opera — confrontati con altri artisti e chiedi ad Ais consigli sulle istituzioni.",
-artistName: "Il tuo nome d'arte",
-mediumPlaceholder: "Tecnica (es. Pittura a olio, Poesia, Fotografia…)",
-artworkTitle: "Titolo dell'opera",
-artworkContent: "Descrivi la tua opera o condividi un estratto…",
-publishWork: "Pubblica nel Salotto",
-askGuidance: "Chiedi ad Ais Scuole e Residenze",
-generatingGuidance: "Ais sta cercando istituzioni…",
-aisGuidanceTitle: "Ais — Orientamento Accademico e Culturale",
-commentPlaceholder: "Partecipa alla discussione…",
-replyBtn: "Rispondi",
-songPlaceholder: "Titolo della canzone, artista o testo…",
-playSong: "Canta (ElevenLabs)",
-karaokeBtn: "YouTube Karaoke / Try Yourself",
-translateLyrics: "Traduci testo in",
-translating: "Traduzione in corso…",
-lyricsTitle: "Testo",
-translatedLyricsTitle: "Testo tradotto",
-bookTitlePlaceholder: "Titolo del libro o autore…",
-bookNotesPlaceholder: "I tuoi pensieri, citazione preferita o note…",
-saveBook: "Salva Libro",
-name: "Il tuo nome",
-message: "Lascia un pensiero sul muro…",
-post: "Pubblica",
-refresh: "Aggiorna",
-adminLogin: "Admin",
-adminLogout: "Esci da Admin",
-riddleText: "Ho città, ma non case. Ho montagne, ma non alberi. Ho acqua, ma non pesci. Cosa sono?",
-riddlePlaceholder: "La tua risposta…",
-checkBtn: "Verifica",
-wallIntro: "Lascia un ricordo sul muro di Art's Café.",
-emptyWall: "Nessuna nota ancora — sii il primo a scrivere!",
-},
-ru: {
-subtitle: "Интеллектуальное убежище для молодых художников, диалога и музыки",
-ais: "Ais (Наставник)",
-salon: "Салон Художников",
-singer: "Певец и Караоке",
-books: "Книги",
-games: "Игры",
-wall: "Стена Памяти",
-voiceOn: "Голос: ВКЛ",
-voiceOff: "Голос: ВЫКЛ",
-stopVoice: "Остановить голос",
-clearChat: "Очистить чат",
-listenReply: "Слушать",
-askPlaceholder: "Спросите Ais об искусстве, школах, музыке…",
-send: "Отправить",
-aisThinking: "Ais размышляет…",
-welcomeAis:
-"Добро пожаловать в Art's Café. Я Ais — ваш интеллектуальный проводник и внимательный наблюдатель. Поделитесь работой, песней или спросите о художественных школах.",
-salonIntro: "Опубликуйте свою работу — обсудите её с другими художниками и попросите рекомендации у Ais.",
-artistName: "Ваше имя",
-mediumPlaceholder: "Направление (живопись, поэзия, фотография…)",
-artworkTitle: "Название работы",
-artworkContent: "Опишите вашу работу или поделитесь отрывком…",
-publishWork: "Опубликовать в салоне",
-askGuidance: "Спросить Ais о школах и резиденциях",
-generatingGuidance: "Ais подбирает институции…",
-aisGuidanceTitle: "Ais — Академический и культурный гид",
-commentPlaceholder: "Присоединиться к обсуждению…",
-replyBtn: "Ответить",
-songPlaceholder: "Название песни, исполнитель или текст…",
-playSong: "Спеть (ElevenLabs)",
-karaokeBtn: "YouTube Караоке / Try Yourself",
-translateLyrics: "Перевести текст на",
-translating: "Перевод…",
-lyricsTitle: "Текст песни",
-translatedLyricsTitle: "Перевод текста",
-bookTitlePlaceholder: "Название книги или автор…",
-bookNotesPlaceholder: "Ваши мысли, любимая цитата или заметки…",
-saveBook: "Сохранить книгу",
-name: "Ваше имя",
-message: "Оставьте запись на стене…",
-post: "Опубликовать",
-refresh: "Обновить",
-adminLogin: "Админ",
-adminLogout: "Выйти",
-riddleText: "У меня есть города, но нет домов. Есть горы, но нет деревьев. Есть вода, но нет рыбы. Что я?",
-riddlePlaceholder: "Ваш ответ…",
-checkBtn: "Проверить",
-wallIntro: "Оставьте заметку на стене Art's Café.",
-emptyWall: "Записей пока нет — будьте первым!",
-},
-uk: {
-subtitle: "Інтелектуальний прихисток для молодих митців, діалогу та музики",
-ais: "Ais (Гід)",
-salon: "Салон Митців",
-singer: "Співак і Караоке",
-books: "Книги",
-games: "Ігри",
-wall: "Стіна Пам'яті",
-voiceOn: "Голос: УВІМК",
-voiceOff: "Голос: ВИМК",
-stopVoice: "Зупинити голос",
-clearChat: "Очистити чат",
-listenReply: "Слухати",
-askPlaceholder: "Запитайте Ais про мистецтво, школи, музику…",
-send: "Надіслати",
-aisThinking: "Ais розмірковує…",
-welcomeAis:
-"Ласкаво просимо до Art's Café. Я Ais — ваш інтелектуальний гід і теплий спостерігач. Поділіться роботою, піснею або запитайте про мистецькі школи.",
-salonIntro: "Опублікуйте свою роботу — обговоріть її з іншими митцями та отримайте поради від Ais.",
-artistName: "Ваше ім'я митця",
-mediumPlaceholder: "Напрямок (живопис, поезія, фотографія…)",
-artworkTitle: "Назва роботи",
-artworkContent: "Опишіть вашу роботу або поділіться уривком…",
-publishWork: "Опублікувати в салоні",
-askGuidance: "Запитати Ais про школи та резиденції",
-generatingGuidance: "Ais шукає інституції…",
-aisGuidanceTitle: "Ais — Академічний та культурний гід",
-commentPlaceholder: "Приєднатися до обговорення…",
-replyBtn: "Відповісти",
-songPlaceholder: "Назва пісні, виконавець або текст…",
-playSong: "Заспівати (ElevenLabs)",
-karaokeBtn: "YouTube Караоке / Try Yourself",
-translateLyrics: "Перекласти текст на",
-translating: "Переклад…",
-lyricsTitle: "Текст пісні",
-translatedLyricsTitle: "Переклад тексту",
-bookTitlePlaceholder: "Назва книги або автор…",
-bookNotesPlaceholder: "Ваші думки, улюблена цитата або нотатки…",
-saveBook: "Зберегти книгу",
-name: "Ваше ім'я",
-message: "Залиште запис на стіні…",
-post: "Опублікувати",
-refresh: "Оновити",
-adminLogin: "Адмін",
-adminLogout: "Вийти",
-riddleText: "У мене є міста, але немає будинків. Є гори, але немає дерев. Є вода, але немає риби. Що я?",
-riddlePlaceholder: "Ваша відповідь…",
-checkBtn: "Перевірити",
-wallIntro: "Залиште спогад на стіні Art's Café.",
-    emptyWall: "Записів ще немає — будьте першим, хто залишить запис на стіні!",
+    message: "Lasă un bilețel pe peretele cafenelei...",
+    post: "Lipește pe Perete",
+    refresh: "Reîncarcă Peretele",
+    guide: "🧭 Ghid AIS",
+    upload: "🖼️ Încarcă Artă",
+    discussTable: "🪑 Adu la Masa Rotundă",
+    discussOne: "☕ 1-la-1 cu un Oaspete",
+    play: "Cântă la Prima Vedere",
+    translating: "Se traduce...",
+    listen: "🔊 Voce Bariton",
+    stopVoice: "🔇 Oprește",
+    welcomeVoice: "Bun venit la Oaspeții lui Sartre, Art's Caffe. Fără bârfe, doar idei. Ia loc la masă.",
+    firstSightSub: "Scrie propriile versuri și stilul muzical pentru Bariton, caută o piesă pe YouTube sau încarcă înregistrarea ta în Jukebox.",
+    styleLabel: "Stil Muzical / Tempo:",
+    lyricsLabel: "Versuri de Cântat (la prima vedere):",
+    ytSearchPlaceholder: "Caută un cântec sau versuri pentru YouTube karaoke...",
+    ytBtn: "Caută Cântec & Versuri",
+    jukeboxTitle: "Jukebox Cafenea — Înregistrări Originale",
+    uploadSongBtn: "🎵 Încarcă Melodia Ta",
+    salonShareTitle: "Salonul Artiștilor — Publică Poezie, Versuri sau Concepte",
+    workTitle: "Titlul lucrării",
+    workContent: "Lipește un poem, versuri, gând filosofic sau descrierea lucrării...",
+    publishWork: "Publică în Salon",
+    askGuidance: "🧭 Îndrumare AIS (Școli & Rezidențe)",
+    commentPlaceholder: "Adaugă o reflecție în salon...",
+    replyBtn: "Răspunde",
+    booksTitle: "Biblioteca Existențialistă & Artistică",
+    riddleTitle: "Ghicitoarea de la Miezul Nopții",
+    riddleQ: "Am orașe, dar nu am case. Am munți, dar nu am copaci. Am ape, dar nu am pești. Ce sunt?",
+    riddlePlaceholder: "Răspunsul tău...",
+    riddleCheck: "Verifică",
+    riddleRight: "Răspuns lucid! Până și Cioran aprobă tăcut din colțul lui: o Hartă.",
+    riddleWrong: "Nu chiar — mai privește o dată prin aburul cafelei și încearcă din nou.",
   },
   el: {
-    subtitle: "Ένα πνευματικό καταφύγιο για νέους καλλιτέχνες, διάλογο και μουσική",
-    ais: "Ais (Οδηγός)",
-    salon: "Σαλόνι Καλλιτεχνών",
-    singer: "Τραγούδι & Καραόκε",
-    books: "Βιβλία",
-    games: "Παιχνίδια",
-    wall: "Τοίχος Αναμνήσεων",
-    voiceOn: "Φωνή: ΕΝΕΡΓΗ",
-    voiceOff: "Φωνή: ΑΝΕΝΕΡΓΗ",
-    stopVoice: "Διακοπή Φωνής",
-    clearChat: "Καθαρισμός Συνομιλίας",
-    listenReply: "Ακρόαση",
-    askPlaceholder: "Ρωτήστε τον Ais για την τέχνη, τις σχολές, τη μουσική…",
+    title: "Οι Καλεσμένοι του Σαρτρ · Art's Caffe",
+    tag: "Χωρίς κουτσομπολιά. Μόνο ιδέες",
+    debate: "🪑 Συζήτηση στο Τραπέζι",
+    one: "☕ 1-προς-1",
+    songs: "🎵 Τραγούδια / Βαρύτονος",
+    hall: "🎨 Αίθουσα Τέχνης",
+    books: "📚 Βιβλία",
+    games: "🎲 Παιχνίδια",
+    wall: "🕯️ Τοίχος — Ήμουν εδώ",
+    theme: "Θέμα",
+    visitor: "Η απάντησή σου (επισκέπτης)",
     send: "Αποστολή",
-    aisThinking: "Ο Ais σκέφτεται…",
-    welcomeAis:
-      "Καλώς ήρθατε στο Art's Café. Είμαι ο Ais — ο πνευματικός σας οδηγός και θερμός παρατηρητής. Μοιραστείτε το έργο σας, ένα τραγούδι ή ρωτήστε για σχολές και ιδρύματα τέχνης.",
-    salonIntro: "Δημοσιεύστε το έργο, το κείμενο ή την ιδέα σας — συζητήστε με άλλους καλλιτέχνες και ζητήστε καθοδήγηση από τον Ais.",
-    artistName: "Το καλλιτεχνικό σας όνομα",
-    mediumPlaceholder: "Μέσο (π.χ. Ελαιογραφία, Ποίηση, Φωτογραφία…)",
-    artworkTitle: "Τίτλος του έργου σας",
-    artworkContent: "Περιγράψτε το έργο σας, επικολλήστε ένα απόσπασμα ή μοιραστείτε τη δημιουργική σας κατεύθυνση…",
-    publishWork: "Δημοσίευση στο Σαλόνι",
-    askGuidance: "Ζητήστε από τον Ais Σχολές & Καθοδήγηση",
-    generatingGuidance: "Ο Ais αναζητά ιδρύματα…",
-    aisGuidanceTitle: "Ais — Ακαδημαϊκή & Ιδρυματική Καθοδήγηση",
-    commentPlaceholder: "Συμμετέχετε στη συζήτηση του σαλονιού…",
-    replyBtn: "Απάντηση",
-    songPlaceholder: "Εισαγάγετε τίτλο τραγουδιού, καλλιτέχνη ή στίχους…",
-    playSong: "Τραγούδι (ElevenLabs)",
-    karaokeBtn: "YouTube Καραόκε / Δοκιμάστε Μόνοι σας",
-    translateLyrics: "Μετάφραση στίχων στα",
-    translating: "Μετάφραση…",
-    lyricsTitle: "Στίχοι",
-    translatedLyricsTitle: "Μεταφρασμένοι Στίχοι",
-    bookTitlePlaceholder: "Τίτλος βιβλίου ή συγγραφέας…",
-    bookNotesPlaceholder: "Οι σκέψεις σας, αγαπημένο απόφθεγμα ή σημειώσεις…",
-    saveBook: "Αποθήκευση Βιβλίου",
-    name: "Το όνομά σας",
-    message: "Αφήστε ένα σημείωμα στον τοίχο…",
-    post: "Δημοσίευση",
-    refresh: "Ανανέωση",
-    adminLogin: "Διαχειριστής",
-    adminLogout: "Έξοδος Διαχειριστή",
-    riddleText: "Έχω πόλεις, αλλά όχι σπίτια. Έχω βουνά, αλλά όχι δέντρα. Έχω νερό, αλλά όχι ψάρια. Τι είμαι;",
-    riddlePlaceholder: "Η απάντησή σας…",
-    checkBtn: "Έλεγχος",
-    wallIntro: "Αφήστε μια ανάμνηση στον τοίχο του Art's Café — οι επισκέπτες θα μπορούν να τη διαβάσουν χρόνια αργότερα.",
-    emptyWall: "Δεν υπάρχουν σημειώματα ακόμα — γίνετε ο πρώτος που θα αφήσει ένα σημείωμα στον τοίχο!",
+    continueBtn: "Συνέχεια Συζήτησης →",
+    clearBtn: "Καθαρισμός",
+    name: "Το όνομά σου",
+    message: "Άφησε ένα σημείωμα στον τοίχο του καφέ...",
+    post: "Κόλλησε στον Τοίχο",
+    refresh: "Ανανέωση Τοίχου",
+    guide: "🧭 Οδηγός AIS",
+    upload: "🖼️ Ανέβασμα Έργου",
+    discussTable: "🪑 Στο Τραπέζι",
+    discussOne: "☕ 1-προς-1",
+    play: " τραγούδι",
+    translating: "Μετάφραση...",
+    listen: "🔊 Βαρύτονος",
+    stopVoice: "🔇 Σίγαση",
+    welcomeVoice: "Καλώς ήρθατε στο Art's Caffe. Μόνο ιδέες.",
+  },
+  fr: {
+    title: "Les Invités de Sartre · Art's Caffe",
+    tag: "Pas de commérages. Seulement des idées",
+    debate: "🪑 Table Ronde",
+    one: "☕ Tête-à-tête",
+    songs: "🎵 Chansons / Baryton",
+    hall: "🎨 Salle d'Art & Salon",
+    books: "📚 Livres",
+    games: "🎲 Jeux",
+    wall: "🕯️ Mur — J'étais ici",
+    theme: "Thème",
+    visitor: "Votre réplique (visiteur)",
+    send: "Envoyer",
+    continueBtn: "Continuer le Dialogue →",
+    clearBtn: "Effacer",
+    name: "Votre nom",
+    message: "Laissez un mot sur le mur du café...",
+    post: "Coller au Mur",
+    refresh: "Actualiser",
+    guide: "🧭 Guide AIS",
+    upload: "🖼️ Publier un Art",
+    discussTable: "🪑 À la Table Ronde",
+    discussOne: "☕ Tête-à-tête",
+    play: "Chanter à première vue",
+    translating: "Traduction...",
+    listen: "🔊 Voix Baryton",
+    stopVoice: "🔇 Muet",
+    welcomeVoice: "Bienvenue chez les Invités de Sartre, Art's Caffe. Seulement des idées.",
+  },
+  es: {
+    title: "Los Invitados de Sartre · Art's Caffe",
+    tag: "Sin chismes. Solo ideas",
+    debate: "🪑 Mesa Redonda",
+    one: "☕ 1-a-1",
+    songs: "🎵 Canciones / Barítono",
+    hall: "🎨 Sala de Arte",
+    books: "📚 Libros",
+    games: "🎲 Juegos",
+    wall: "🕯️ Muro — Estuve aquí",
+    theme: "Tema",
+    visitor: "Tu respuesta (visitante)",
+    send: "Enviar",
+    continueBtn: "Continuar Diálogo →",
+    clearBtn: "Limpiar",
+    name: "Tu nombre",
+    message: "Deja una nota en el muro del café...",
+    post: "Pegar en el Muro",
+    refresh: "Actualizar",
+    guide: "🧭 Guía AIS",
+    upload: "🖼️ Subir Arte",
+    discussTable: "🪑 A la Mesa",
+    discussOne: "☕ 1-a-1",
+    play: "Cantar",
+    translating: "Traduciendo...",
+    listen: "🔊 Barítono",
+    stopVoice: "🔇 Silencio",
+    welcomeVoice: "Bienvenido a Art's Caffe. Sin chismes, solo ideas.",
+  },
+  de: {
+    title: "Sartres Gäste · Art's Caffe",
+    tag: "Kein Klatsch. Nur Ideen",
+    debate: "🪑 Tafelrunde",
+    one: "☕ 1-zu-1",
+    songs: "🎵 Lieder / Bariton",
+    hall: "🎨 Kunsthalle",
+    books: "📚 Bücher",
+    games: "🎲 Spiele",
+    wall: "🕯️ Wand — Ich war hier",
+    theme: "Thema",
+    visitor: "Deine Antwort (Besucher)",
+    send: "Senden",
+    continueBtn: "Dialog fortsetzen →",
+    clearBtn: "Löschen",
+    name: "Dein Name",
+    message: "Hinterlasse eine Notiz an der Café-Wand...",
+    post: "An die Wand heften",
+    refresh: "Aktualisieren",
+    guide: "🧭 AIS Guide",
+    upload: "🖼️ Kunst hochladen",
+    discussTable: "🪑 Zur Tafelrunde",
+    discussOne: "☕ 1-zu-1",
+    play: "Singen",
+    translating: "Übersetzen...",
+    listen: "🔊 Bariton",
+    stopVoice: "🔇 Stumm",
+    welcomeVoice: "Willkommen in Sartres Gäste, Art's Caffe. Nur Ideen.",
+  },
+  pt: {
+    title: "Convidados de Sartre · Art's Caffe",
+    tag: "Sem fofocas. Apenas ideias",
+    debate: "🪑 Mesa Redonda",
+    one: "☕ 1-a-1",
+    songs: "🎵 Canções / Barítono",
+    hall: "🎨 Galeria & Salão",
+    books: "📚 Livros",
+    games: "🎲 Jogos",
+    wall: "🕯️ Mural — Eu estive aqui",
+    theme: "Tema",
+    visitor: "Sua resposta (visitante)",
+    send: "Enviar",
+    continueBtn: "Continuar Diálogo →",
+    clearBtn: "Limpar",
+    name: "Seu nome",
+    message: "Deixe um bilhete na parede do café...",
+    post: "Colar na Parede",
+    refresh: "Atualizar",
+    guide: "🧭 Guia AIS",
+    upload: "🖼️ Enviar Arte",
+    discussTable: "🪑 Levar à Mesa",
+    discussOne: "☕ 1-a-1",
+    play: "Cantar",
+    translating: "Traduzindo...",
+    listen: "🔊 Barítono",
+    stopVoice: "🔇 Mudo",
+    welcomeVoice: "Bem-vindo ao Art's Caffe. Apenas ideias.",
   },
   ko: {
-    subtitle: "젊은 예술가들과 대화, 음악을 위한 지적 안식처",
-    ais: "Ais (가이드)",
-    salon: "아티스트 살롱",
-    singer: "보컬 & 노래방",
-    books: "도서",
-    games: "게임",
-    wall: "추억의 벽",
-    voiceOn: "음성: 켜짐",
-    voiceOff: "음성: 꺼짐",
-    stopVoice: "음성 중지",
-    clearChat: "대화 지우기",
-    listenReply: "듣기",
-    askPlaceholder: "예술, 예술학교, 음악에 대해 Ais에게 물어보거나 생각을 나누세요…",
+    title: "사르트르의 손님들 · Art's Caffe",
+    tag: "가십은 없습니다. 오직 사유만",
+    debate: "🪑 원탁 토론",
+    one: "☕ 1대1 대화",
+    songs: "🎵 노래 / 바리톤",
+    hall: "🎨 아트 홀 & 살롱",
+    books: "📚 서재",
+    games: "🎲 게임",
+    wall: "🕯️ 벽 — 내가 여기 있었다",
+    theme: "주제",
+    visitor: "방문자의 답변",
     send: "보내기",
-    aisThinking: "Ais가 사색 중입니다…",
-    welcomeAis:
-      "Art's Café에 오신 것을 환영합니다. 저는 Ais — 이곳의 지적 안내자이자 따뜻한 관찰자입니다. 작품이나 노래를 나누거나 예술학교 및 기관에 대해 물어보세요.",
-    salonIntro: "작품, 글, 아이디어를 올리고 동료 예술가들과 대화하며 Ais에게 예술학교 및 레지던시 안내를 요청하세요.",
-    artistName: "예술가 이름",
-    mediumPlaceholder: "매체 (예: 유화, 시, 사진…)",
-    artworkTitle: "작품 제목",
-    artworkContent: "작품을 설명하거나 발췌문을 붙여넣고 창작 방향을 공유하세요…",
-    publishWork: "살롱에 공유하기",
-    askGuidance: "Ais에게 학교 및 진로 안내 요청",
-    generatingGuidance: "Ais가 예술 기관을 조사하고 있습니다…",
-    aisGuidanceTitle: "Ais — 학술 및 예술 기관 안내",
-    commentPlaceholder: "살롱 대화에 참여하세요…",
-    replyBtn: "답글",
-    songPlaceholder: "곡 제목, 아티스트를 입력하거나 가사를 붙여넣으세요…",
-    playSong: "노래 부르기 (ElevenLabs)",
-    karaokeBtn: "YouTube 노래방 / 직접 불러보기",
-    translateLyrics: "가사 번역 언어:",
-    translating: "번역 중…",
-    lyricsTitle: "가사",
-    translatedLyricsTitle: "번역된 가사",
-    bookTitlePlaceholder: "책 제목 또는 저자…",
-    bookNotesPlaceholder: "감상, 좋아하는 인용구 또는 메모…",
-    saveBook: "책 저장",
-    name: "이름",
-    message: "벽에 메모를 남기세요…",
-    post: "게시하기",
-    refresh: "새로고침",
-    adminLogin: "관리자",
-    adminLogout: "관리자 나가기",
-    riddleText: "도시는 있지만 집은 없고, 산은 있지만 나무는 없으며, 물은 있지만 물고기는 없습니다. 나는 무엇일까요?",
-    riddlePlaceholder: "정답 입력…",
-    checkBtn: "확인",
-    wallIntro: "Art's Café의 벽에 추억의 메모를 남기세요 — 몇 년 후에도 방문객들이 읽을 수 있습니다.",
-    emptyWall: "아직 메모가 없습니다 — 벽에 첫 번째 메모를 남겨보세요!",
-  },
-  zh: {
-    subtitle: "青年艺术家、对话与音乐的精神避风港",
-    ais: "Ais（向导）",
-    salon: "艺术家沙龙",
-    singer: "演唱与卡拉OK",
-    books: "书籍",
-    games: "游戏",
-    wall: "记忆之墙",
-    voiceOn: "语音：开启",
-    voiceOff: "语音：关闭",
-    stopVoice: "停止语音",
-    clearChat: "清空对话",
-    listenReply: "收听",
-    askPlaceholder: "向 Ais 询问艺术、艺术院校、音乐，或分享你的想法…",
-    send: "发送",
-    aisThinking: "Ais 正在思考…",
-    welcomeAis:
-      "欢迎来到 Art's Café。我是 Ais —— 这里的思想向导与温暖的观察者。欢迎分享你的作品、一首歌，或咨询艺术院校与机构。",
-    salonIntro: "发布你的艺术作品、文字或灵感 —— 与其他艺术家交流，并向 Ais 咨询艺术院校与驻留项目。",
-    artistName: "你的艺术家名字",
-    mediumPlaceholder: "媒介（例如：油画、诗歌、摄影…）",
-    artworkTitle: "作品标题",
-    artworkContent: "描述你的作品、粘贴片段，或分享你的创作方向…",
-    publishWork: "分享到沙龙",
-    askGuidance: "向 Ais 咨询院校与指导",
-    generatingGuidance: "Ais 正在检索艺术院校与机构…",
-    aisGuidanceTitle: "Ais —— 学术与艺术机构指导",
-    commentPlaceholder: "加入沙龙讨论…",
-    replyBtn: "回复",
-    songPlaceholder: "输入歌曲名称、歌手，或粘贴歌词…",
-    playSong: "演唱 (ElevenLabs)",
-    karaokeBtn: "YouTube 卡拉OK / 亲自试唱",
-    translateLyrics: "将歌词翻译为",
-    translating: "正在翻译…",
-    lyricsTitle: "歌词",
-    translatedLyricsTitle: "翻译歌词",
-    bookTitlePlaceholder: "书名或作者…",
-    bookNotesPlaceholder: "你的感悟、喜欢的引语或笔记…",
-    saveBook: "保存书籍",
-    name: "你的名字",
-    message: "在墙上留下一段寄语…",
-    post: "发布留言",
-    refresh: "刷新",
-    adminLogin: "管理员",
-    adminLogout: "退出管理",
-    riddleText: "我有城市却没有房屋，有山脉却没有树木，有水流却没有鱼儿。我是什么？",
-    riddlePlaceholder: "你的答案…",
-    checkBtn: "验证",
-    wallIntro: "在 Art's Café 的墙上留下一份记忆 —— 多年后的访客依然能读到它。",
-    emptyWall: "暂时还没有留言 —— 成为第一个在墙上留下印记的人吧！",
-  },
-};  
-const NOTE_COLORS = ["#f9e79f", "#fadbd8", "#d4efdf", "#d6eaf8", "#fdebd0", "#e8daef"];
-function extractYouTubeId(text) {
-  if (!text) return null;
-  const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
-  const match = text.match(regExp);
-  return match ? match[1] : null;
-
+    continueBtn: "토론 이어가기 →",
+Use code with caution.
+clearBtn: "지우기",
+name: "이름",
+message: "카페 벽에 메모를 남기세요...",
+post: "벽에 붙이기",
+refresh: "새로고침",
+guide: "🧭 AIS 가이드",
+upload: "🖼️ 작품 업로드",
+discussTable: "🪑 원탁으로 가져가기",
+discussOne: "☕ 1대1 대화",
+play: "노래하기",
+translating: "번역 중...",
+listen: "🔊 바리톤 음성",
+stopVoice: "🔇 음소거",
+welcomeVoice: "사르트르의 손님들, 아트 카페에 오신 것을 환영합니다.",
+},
+zh: {
+title: "萨特的客人们 · Art's Caffe",
+tag: "没有八卦，只有思想",
+debate: "🪑 圆桌辩论",
+one: "☕ 一对一",
+songs: "🎵 歌曲 / 男中音",
+hall: "🎨 艺术厅与沙龙",
+books: "📚 书籍",
+games: "🎲 游戏",
+wall: "🕯️ 留言墙 — 我来过",
+theme: "主题",
+visitor: "你的回应（访客）",
+send: "发送",
+continueBtn: "继续圆桌对话 →",
+clearBtn: "清空",
+name: "你的名字",
+message: "在咖啡馆墙上留下一张便条...",
+post: "贴到墙上",
+refresh: "刷新留言墙",
+guide: "🧭 AIS 指南",
+upload: "🖼️ 上传作品",
+discussTable: "🪑 带到圆桌讨论",
+discussOne: "☕ 一对一讨论",
+play: "视唱演绎",
+translating: "翻译中...",
+listen: "🔊 男中音朗读",
+stopVoice: "🔇 静音",
+welcomeVoice: "欢迎来到萨特的客人们艺术咖啡馆。没有八卦，只有思想。",
+},
+};
+const CAFE_BOOKS = [
+{ title: "Being and Nothingness", author: "Jean-Paul Sartre", note: "Freedom, bad faith, and the weight of human choice at every cafe table." },
+{ title: "On the Heights of Despair", author: "Emil Cioran", note: "Written in sleepless nights — lucid melancholy and the strange joy of pessimism." },
+{ title: "Waiting for Godot", author: "Samuel Beckett", note: "Two voices, an empty road, silence, and the art of waiting." },
+{ title: "The Trouble with Being Born", author: "Emil Cioran", note: "Sharp midnight aphorisms best read over a cold espresso." },
+{ title: "Nausea", author: "Jean-Paul Sartre", note: "When everyday objects suddenly reveal raw existence without masks." },
+];
+function cleanText(val) {
+if (!val) return "";
+let text = val;
+if (typeof text === "string") {
+const trimmed = text.trim();
+if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
+try {
+text = JSON.parse(trimmed);
+} catch {}
 }
+}
+if (typeof text === "object" && text !== null) {
+text = text.answer || text.reply || text.response || text.text || text.translated || JSON.stringify(text);
+}
+return String(text || "")
+.replace(/*/g, "")
+.trim();
+}
+const NOTE_COLORS = ["#f6e58d", "#ffbe76", "#badc58", "#dff9fb", "#f8a5c2"];
 export default function App() {
-  const [lang, setLang] = useState("en");
-  const t = UI_TEXT[lang] || UI_TEXT.en;
-
-
-  const [tab, setTab] = useState("ais");
-  const [voiceEnabled, setVoiceEnabled] = useState(true);
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  // Ais Chat (Intellectual Guide & Warm Observer)
-  const [messages, setMessages] = useState([{ role: "assistant", text: UI_TEXT.en.welcomeAis }]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const chatEndRef = useRef(null);
-
-  // Artist Salon (Multi-user discussions + Ais Institutional Guidance)
-  const [artworks, setArtworks] = useState([]);
-  const [commentsByWork, setCommentsByWork] = useState({});
-  const [artistName, setArtistName] = useState("");
-  const [artworkMedium, setArtworkMedium] = useState("");
-  const [artworkTitle, setArtworkTitle] = useState("");
-  const [artworkContent, setArtworkContent] = useState("");
-  const [salonLoading, setSalonLoading] = useState(false);
-  const [commentInputs, setCommentInputs] = useState({});
-  const [commentAuthor, setCommentAuthor] = useState("");
-  const [guidanceLoadingId, setGuidanceLoadingId] = useState(null);
-
-  // Singer & YouTube Karaoke / Try Yourself
-  const [songQuery, setSongQuery] = useState("");
-  const [videoId, setVideoId] = useState("");
-  const [audioUrl, setAudioUrl] = useState("");
-  const [lyrics, setLyrics] = useState("");
-  const [translatedLyrics, setTranslatedLyrics] = useState("");
-  const [singerLoading, setSingerLoading] = useState(false);
-  const [karaokeLoading, setKaraokeLoading] = useState(false);
-  const [translating, setTranslating] = useState(false);
-
-  // Books
-  const [books, setBooks] = useState([]);
-  const [bookTitle, setBookTitle] = useState("");
-  const [bookNotes, setBookNotes] = useState("");
-  const [booksLoading, setBooksLoading] = useState(false);
-
-  // Games
-  const [riddleGuess, setRiddleGuess] = useState("");
-  const [riddleFeedback, setRiddleFeedback] = useState("");
-
-  // Memory Wall
-  const [wall, setWall] = useState([]);
-  const [wallName, setWallName] = useState("");
-  const [wallMsg, setWallMsg] = useState("");
-  const [wallLoading, setWallLoading] = useState(false);
-
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-
-  useEffect(() => {
-    if (tab === "salon") loadSalon();
-    if (tab === "books") loadBooks();
-    if (tab === "wall") loadWall();
-  }, [tab]);
-
-  function stopVoice() {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-    }
-  }
-
-  function speakText(text) {
-    if (!voiceEnabled || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    stopVoice();
-    const clean = text.replace(/[*#_`]/g, "").replace(/https?:\/\/\S+/g, "");
-    const utter = new SpeechSynthesisUtterance(clean);
-    const langMap = {
-      en: "en-US",
-      ro: "ro-RO",
-      fr: "fr-FR",
-      es: "es-ES",
-      de: "de-DE",                 
-      it: "it-IT",
-      ru: "ru-RU",
-      uk: "uk-UA",
-      el: "el-GR",
-      ko: "ko-KR",
-      zh: "zh-CN", 
-      
-     };
-    utter.lang = langMap[lang] || "en-US";
-    utter.rate = 0.98;
-    utter.onstart = () => setIsSpeaking(true);
-    utter.onend = () => setIsSpeaking(false);
-    utter.onerror = () => setIsSpeaking(false);
-    window.speechSynthesis.speak(utter);
-  }
-
-  async function callEdgeFunction(fnName, payload) {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/${fnName}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        apikey: SUPABASE_KEY,
-      },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(errText || `HTTP ${res.status}`);
-    }
-    const contentType = res.headers.get("content-type") || "";
-    if (contentType.includes("audio/")) {
-      const blob = await res.blob();
-      return { audioUrl: URL.createObjectURL(blob) };
-    }
-    return await res.json();
-  }
-
-  // 1. Ais Conversation (hyper-ais)
-  async function sendAis() {
-    const trimmed = input.trim();
-    if (!trimmed || loading) return;
-    stopVoice();
-    setMessages((prev) => [...prev, { role: "user", text: trimmed }]);
-    setInput("");
-    setLoading(true);
-    try {
-      const data = await callEdgeFunction("hyper-ais", {
-        question: trimmed,
-        language: LANGS.find((l) => l.code === lang)?.label || "English",
-      });
-      const reply = data.answer || data.reply || data.response || "Tell me more about what you are creating.";
-      setMessages((prev) => [...prev, { role: "assistant", text: reply }]);
-      if (voiceEnabled) speakText(reply);
-    } catch (err) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          text: "Ais paused for a moment — please try sending that thought again.",
-        },
-      ]);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  // 2. Artist Salon CRUD & Ais Guidance
-  async function loadSalon() {
-    setSalonLoading(true);
-    try {
-      const [worksRes, commentsRes] = await Promise.all([
-        fetch(`${SUPABASE_URL}/rest/v1/artworks?select=*&order=created_at.desc`, {
-          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-        }),
-        fetch(`${SUPABASE_URL}/rest/v1/salon_comments?select=*&order=created_at.asc`, {
-          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-        }),
-      ]);
-      if (worksRes.ok) {
-        const works = await worksRes.json();
-        setArtworks(Array.isArray(works) ? works : []);
-      }
-      if (commentsRes.ok) {
-        const allComments = await commentsRes.json();
-        const grouped = {};
-        for (const c of Array.isArray(allComments) ? allComments : []) {
-          if (!grouped[c.artwork_id]) grouped[c.artwork_id] = [];
-          grouped[c.artwork_id].push(c);
-        }
-        setCommentsByWork(grouped);
-      }
-    } catch (_) {
-    } finally {
-      setSalonLoading(false);
-    }
-  }
-
-  async function publishArtwork() {
-    if (!artworkTitle.trim() || !artworkContent.trim()) return;
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/artworks`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          Prefer: "return=representation",
-        },
-        body: JSON.stringify({
-          author_name: artistName.trim() || "Young Artist",
-          medium: artworkMedium.trim() || "Art & Reflection",
-          title: artworkTitle.trim(),
-          content: artworkContent.trim(),
-        }),
-      });
-      if (res.ok) {
-        setArtworkTitle("");
-        setArtworkContent("");
-        loadSalon();
-      }
-    } catch (_) {}
-  }
-
-  async function postSalonComment(artworkId) {
-    const msg = (commentInputs[artworkId] || "").trim();
-    if (!msg) return;
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/salon_comments`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-        },
-        body: JSON.stringify({
-          artwork_id: artworkId,
-          author_name: commentAuthor.trim() || artistName.trim() || "Salon Guest",
-          message: msg,
-        }),
-      });
-      if (res.ok) {
-        setCommentInputs((prev) => ({ ...prev, [artworkId]: "" }));
-        loadSalon();
-      }
-    } catch (_) {}
-  }
-
-  async function requestAisGuidance(work) {
-    if (guidanceLoadingId) return;
-    setGuidanceLoadingId(work.id);
-    const targetLang = LANGS.find((l) => l.code === lang)?.label || "English";
-    const workComments = commentsByWork[work.id] || [];
-    const discussionSummary = workComments.length
-      ? workComments.map((c) => `${c.author_name}: ${c.message}`).join(" | ")
-      : "No salon comments yet.";
-
-    try {
-      const data = await callEdgeFunction("hyper-ais", {
-        mode: "guidance",
-        language: targetLang,
-        artworkTitle: `${work.title} (${work.medium || "Art"})`,
-        artworkContent: work.content,
-        discussionSummary,
-      });
-      const guidanceText = data.answer || "";
-      if (guidanceText) {
-        await fetch(`${SUPABASE_URL}/rest/v1/artworks?id=eq.${work.id}`, {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
-          },
-          body: JSON.stringify({ ais_guidance: guidanceText }),
-        });
-        loadSalon();
-      }
-    } catch (_) {
-    } finally {
-      setGuidanceLoadingId(null);
-    }
-  }
-
-  async function deleteArtwork(id) {
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/artworks?id=eq.${id}`, {
-        method: "DELETE",
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-      });
-      loadSalon();
-    } catch (_) {}
-  }
-
-  // 3. Singer (ElevenLabs Music) & YouTube Karaoke / Try Yourself
-  async function handleSingerPlay() {
-    const q = songQuery.trim();
-    if (!q || singerLoading) return;
-    stopVoice();
-    setTranslatedLyrics("");
-    setSingerLoading(true);
-    try {
-      // Dacă utilizatorul a introdus titlu scurt, cerem versurile curate de la Ais (cultură muzicală), apoi le cântăm cu hyper-singer
-      let songLyrics = q;
-      if (q.length < 120 && !q.includes("\n")) {
-        const lyricsData = await callEdgeFunction("hyper-ais", {
-          question: `Provide only the clean original lyrics for the song: "${q}". No intro or outro commentary.`,
-        });
-        if (lyricsData.answer) {
-songLyrics = lyricsData.answer;
+const [lang, setLang] = useState("en");
+const [tab, setTab] = useState("debate");
+const [theme, setTheme] = useState("A quiet midnight coffee and the meaning of existence");
+const [visitor, setVisitor] = useState("");
+const [history, setHistory] = useState([]);
+const [debate, setDebate] = useState([]);
+const [loadingDebate, setLoadingDebate] = useState(false);
+const [debateError, setDebateError] = useState("");
+const [oneGuest, setOneGuest] = useState("ais");
+const [oneInput, setOneInput] = useState("");
+const [oneChat, setOneChat] = useState([]);
+const [oneLoading, setOneLoading] = useState(false);
+// Songs / Baritone (clean — no empty placeholder song titles)
+const [songStyle, setSongStyle] = useState("Low male baritone, warm, close-mic cafe ballad, felt piano and cello");
+const [songLyrics, setSongLyrics] = useState("");
+const [singerOut, setSingerOut] = useState(null);
+const [audioUrl, setAudioUrl] = useState("");
+const [singerLoading, setSingerLoading] = useState(false);
+// YouTube Karaoke Finder (from new version)
+const [ytQuery, setYtQuery] = useState("");
+const [ytLyrics, setYtLyrics] = useState("");
+const [ytVideoId, setYtVideoId] = useState("");
+const [ytLoading, setYtLoading] = useState(false);
+// Hall Art (Storage images) + Artist Salon (Written works + comments + AIS guidance)
+const [hall, setHall] = useState([]);
+const [uploadedSongs, setUploadedSongs] = useState([]);
+const [chosenGuestForArt, setChosenGuestForArt] = useState("ais");
+const [guideOut, setGuideOut] = useState("");
+const [guideLoading, setGuideLoading] = useState(false);
+const [artworks, setArtworks] = useState([]);
+const [artAuthor, setArtAuthor] = useState("");
+const [artTitle, setArtTitle] = useState("");
+const [artContent, setArtContent] = useState("");
+const [commentsByWork, setCommentsByWork] = useState({});
+const [commentAuthor, setCommentAuthor] = useState("");
+const [commentInputs, setCommentInputs] = useState({});
+const [guidanceLoadingId, setGuidanceLoadingId] = useState(null);
+// Riddle Game
+const [riddleGuess, setRiddleGuess] = useState("");
+const [riddleFeedback, setRiddleFeedback] = useState("");
+// Wall — I was here
+const [wall, setWall] = useState([]);
+const [wallName, setWallName] = useState("");
+const [wallMsg, setWallMsg] = useState("");
+const [wallLoading, setWallLoading] = useState(false);
+const [translating, setTranslating] = useState(false);
+const [isAdmin, setIsAdmin] = useState(false);
+const [voiceWelcomed, setVoiceWelcomed] = useState(false);
+const t = { ...UI.en, ...(UI[lang] || {}) };
+// Warm male baritone speech helper
+function speakBaritone(textToSpeak) {
+if (typeof window === "undefined" || !("speechSynthesis" in window) || !textToSpeak) return;
+window.speechSynthesis.cancel();
+const utter = new SpeechSynthesisUtterance(textToSpeak);
+const voices = window.speechSynthesis.getVoices();
+const langPrefix = lang === "zh" ? "zh" : lang === "ko" ? "ko" : lang === "el" ? "el" : lang;
+const maleKeywords = /daniel|david|george|alex|thomas|guy|mark|paul|arthur|oliver|male|man|baritone|andrei|ionut|nicolas|jorge/i;
+const femaleKeywords = /female|woman|zira|samantha|victoria|karen|fiona|moira|tessa|hazel|susan|helena|ioana|alina/i;
+const matchingLang = voices.filter((v) => v.lang.toLowerCase().startsWith(langPrefix));
+const pool = matchingLang.length ? matchingLang : voices;
+const chosenVoice =
+pool.find((v) => maleKeywords.test(v.name) && !femaleKeywords.test(v.name)) ||
+pool.find((v) => !femaleKeywords.test(v.name)) ||
+pool[0];
+if (chosenVoice) utter.voice = chosenVoice;
+utter.pitch = 0.78;
+utter.rate = 0.92;
+window.speechSynthesis.speak(utter);
+}
+function stopVoice() {
+if (typeof window !== "undefined" && "speechSynthesis" in window) {
+window.speechSynthesis.cancel();
 }
 }
-setLyrics(songLyrics);
-const audioData = await callEdgeFunction("hyper-singer", {
-lyrics: songLyrics,
-});
-if (audioData.audioUrl) {
-setAudioUrl(audioData.audioUrl);
-}
-} catch (err) {
-setLyrics("Could not perform the song right now. Try entering the song title or lyrics.");
-} finally {
-setSingerLoading(false);
-}
-}
-async function handleYouTubeKaraoke() {
-const q = songQuery.trim();
-if (!q || karaokeLoading) return;
-stopVoice();
-setKaraokeLoading(true);
-const directId = extractYouTubeId(q);
-if (directId) {
-setVideoId(directId);
-setKaraokeLoading(false);
-return;
-}
-try {
-const [ytData, lyricsData] = await Promise.all([
-callEdgeFunction("hyper-singer", {
-mode: "karaoke",
-query: q,
-karaoke: true,
-}),
-!lyrics
-        ? callEdgeFunction("hyper-ais", {
-            question: `Provide only the clean original lyrics for karaoke singing of: "${q}". No intro or outro commentary.`,
-          })
-: Promise.resolve({ answer: lyrics }),
-]);
-if (ytData.videoId) setVideoId(ytData.videoId);
-if (lyricsData?.answer && !lyrics) setLyrics(lyricsData.answer);
-} catch (_) {
-} finally {
-setKaraokeLoading(false);
-}
-}
-async function handleTranslateLyrics() {
-if (!lyrics || translating) return;
-setTranslating(true);
-const targetLabel = LANGS.find((l) => l.code === lang)?.label || lang;
-try {
-      const data = await callEdgeFunction("hyper-ais", {
-        question: `Translate the following song lyrics faithfully and poetically into ${targetLabel}. Keep line breaks intact and output only the translated lyrics:\n\n${lyrics}`,
-      });
-
-setTranslatedLyrics(data.answer || "");
-} catch (_) {
-setTranslatedLyrics("Translation failed. Please try again.");
-} finally {
-setTranslating(false);
-}
-}
-  // 4. Books CRUD (salvare locală în browser, fără Supabase)
-function loadBooks() {
-  setBooksLoading(true);
-  try {
-    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
-    setBooks(Array.isArray(saved) ? saved : []);
-  } catch (_) {
-    setBooks([]);
-  } finally {
-    setBooksLoading(false);
-  }
-}
-
-function saveBook() {
-  if (!bookTitle.trim()) return;
-  try {
-    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
-    const newBook = {
-      id: Date.now(),
-      title: bookTitle.trim(),
-      notes: bookNotes.trim(),
-      created_at: new Date().toISOString(),
-    };
-    const updated = [newBook, ...(Array.isArray(saved) ? saved : [])];
-    localStorage.setItem("arts_cafe_books", JSON.stringify(updated));
-    setBooks(updated);
-    setBookTitle("");
-    setBookNotes("");
-  } catch (_) {}
-}
-
-function deleteBook(id) {
-  try {
-    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
-    const updated = (Array.isArray(saved) ? saved : []).filter((b) => b.id !== id);
-    localStorage.setItem("arts_cafe_books", JSON.stringify(updated));
-    setBooks(updated);
-  } catch (_) {}
-}
-
-// 5. Memory Wall CRUD
-async function loadWall() {
-  setWallLoading(true);
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/memory_wall?select=*&order=created_at.desc`, {
-      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      setWall(Array.isArray(data) ? data : []);
-    }
-  } catch (_) {
-  } finally {
-    setWallLoading(false);
-  }
-}
-
-async function postWall() {
-  if (!wallMsg.trim()) return;
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/memory_wall`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        Prefer: "return=representation",
-      },
-      body: JSON.stringify({ name: wallName.trim() || "Guest", message: wallMsg.trim() }),
-    });
-    if (res.ok) {
-      setWallMsg("");
-      loadWall();
-    }
-  } catch (_) {}
-}
-
-async function deleteWall(id) {
-  try {
-    await fetch(`${SUPABASE_URL}/rest/v1/memory_wall?id=eq.${id}`, {
-      method: "DELETE",
-      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-    });
-    loadWall();
-  } catch (_) {}
-}
-
-function checkRiddle() {
-  const g = riddleGuess.trim().toLowerCase();
-  if (!g) return;
-  if (
-    g.includes("map") ||
-    g.includes("hart") ||
-    g.includes("carte") ||
-    g.includes("mapa") ||
-    g.includes("karte") ||
-    g.includes("mappa") ||
-    g.includes("χάρτ") ||
-    g.includes("지도") ||
-    g.includes("地图") ||
-    g.includes("地圖") ||
-    g.includes("карт")
-  ) {
-    setRiddleFeedback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
-  } else {
-    setRiddleFeedback("☕ Not quite — think of something you unfold on a table when traveling.");
-  }
-}
-// 4. Books CRUD (salvare locală în browser, fără Supabase)
-function loadBooks() {
-  setBooksLoading(true);
-  try {
-    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
-    setBooks(Array.isArray(saved) ? saved : []);
-  } catch (_) {
-    setBooks([]);
-  } finally {
-    setBooksLoading(false);
-  }
-}
-
-function saveBook() {
-  if (!bookTitle.trim()) return;
-  try {
-    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
-    const newBook = {
-      id: Date.now(),
-      title: bookTitle.trim(),
-      notes: bookNotes.trim(),
-      created_at: new Date().toISOString(),
-    };
-    const updated = [newBook, ...(Array.isArray(saved) ? saved : [])];
-    localStorage.setItem("arts_cafe_books", JSON.stringify(updated));
-    setBooks(updated);
-    setBookTitle("");
-    setBookNotes("");
-  } catch (_) {}
-}
-
-function deleteBook(id) {
-  try {
-    const saved = JSON.parse(localStorage.getItem("arts_cafe_books") || "[]");
-    const updated = (Array.isArray(saved) ? saved : []).filter((b) => b.id !== id);
-    localStorage.setItem("arts_cafe_books", JSON.stringify(updated));
-    setBooks(updated);
-  } catch (_) {}
-}
-
-// 5. Memory Wall CRUD
-async function loadWall() {
-  setWallLoading(true);
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/memory_wall?select=*&order=created_at.desc`, {
-      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      setWall(Array.isArray(data) ? data : []);
-    }
-  } catch (_) {
-  } finally {
-    setWallLoading(false);
-  }
-}
-
-async function postWall() {
-  if (!wallMsg.trim()) return;
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/memory_wall`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        Prefer: "return=representation",
-      },
-      body: JSON.stringify({ name: wallName.trim() || "Guest", message: wallMsg.trim() }),
-    });
-    if (res.ok) {
-      setWallMsg("");
-      loadWall();
-    }
-  } catch (_) {}
-}
-
-async function deleteWall(id) {
-  try {
-    await fetch(`${SUPABASE_URL}/rest/v1/memory_wall?id=eq.${id}`, {
-      method: "DELETE",
-      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-    });
-    loadWall();
-  } catch (_) {}
-}
-
-function checkRiddle() {
-  const g = riddleGuess.trim().toLowerCase();
-  if (!g) return;
-  if (
-    g.includes("map") ||
-    g.includes("hart") ||
-    g.includes("carte") ||
-    g.includes("mapa") ||
-    g.includes("karte") ||
-    g.includes("mappa") ||
-    g.includes("χάρτ") ||
-    g.includes("지도") ||
-    g.includes("地图") ||
-    g.includes("地圖") ||
-    g.includes("карт")
-  ) {
-    setRiddleFeedback("✨ Spot on! A map has cities, mountains, and water without houses, trees, or fish.");
-  } else {
-    setRiddleFeedback("☕ Not quite — think of something you unfold on a table when traveling.");
-  }
-}
-
 function toggleAdmin() {
 if (isAdmin) {
 setIsAdmin(false);
 return;
 }
-const pwd = window.prompt("Enter Admin password:");
-if (pwd === "hypercafe2026") {
-setIsAdmin(true);
+const pass = window.prompt("Admin password:");
+if (pass === ADMIN_PASS) setIsAdmin(true);
+else if (pass !== null) alert("Wrong password");
+}
+async function callFn(name, body) {
+const res = await fetch(${SUPABASE_URL}/functions/v1/${name}, {
+method: "POST",
+headers,
+body: JSON.stringify(body),
+});
+const raw = await res.text();
+let data = {};
+try {
+data = raw ? JSON.parse(raw) : {};
+} catch {
+data = { text: raw };
+}
+if (!res.ok) {
+throw new Error(data?.error || data?.message || Function ${name} failed (${res.status}));
+}
+return data;
+}
+async function sendDebate(continueOnly = false, customTheme = null, customVisitor = null) {
+setLoadingDebate(true);
+setDebateError("");
+const activeTheme = customTheme !== null ? customTheme : theme;
+const currentVisitor = continueOnly ? "" : (customVisitor !== null ? customVisitor : visitor.trim());
+if (!continueOnly && customVisitor === null) setVisitor("");
+const styleHint =
+"Natural cafe conversation: respond simply in character with a lucid, human thought—no self-introductions on greetings. React directly to what the other guests just said at the table and build a real existential dialogue together.";
+try {
+const data = await callFn("hyper-table", {
+theme: activeTheme,
+language: lang,
+history,
+visitor: currentVisitor,
+instruction: styleHint,
+});
+let turns = [];
+if (Array.isArray(data)) turns = data;
+else if (Array.isArray(data.replies)) turns = data.replies;
+else if (Array.isArray(data.debate)) turns = data.debate;
+else if (typeof data.debate === "string") {
+const lines = data.debate.split("\n");
+for (const line of lines) {
+const m = line.match(/^(SARTRE|CIORAN|BECKETT|MOON\sJAE|MOONJAE|AIS):\s(.)$/i);
+if (m) turns.push({ speaker: m[1], text: m[2] });
+}
+if (!turns.length) turns = [{ speaker: "Table", text: data.debate }];
+} else if (data.text || data.answer || data.reply) {
+const rawStr = String(data.text || data.answer || data.reply);
+const lines = rawStr.split("\n");
+for (const line of lines) {
+const m = line.match(/^(SARTRE|CIORAN|BECKETT|MOON\sJAE|MOONJAE|AIS):\s*(.*)$/i);
+if (m) turns.push({ speaker: m[1], text: m[2] });
+}
+if (!turns.length) turns = [{ speaker: "Table", text: rawStr }];
+}
+const cleaned = turns
+.map((x) => ({ speaker: x.speaker, text: cleanText(x.text) }))
+.filter((x) => x.text);
+setDebate((prev) => [
+...prev,
+...(currentVisitor ? [{ speaker: "Visitor", text: currentVisitor }] : []),
+...cleaned,
+]);
+setHistory((h) => [
+...h,
+...(currentVisitor ? [{ speaker: "Visitor", text: currentVisitor }] : []),
+...cleaned.map((c) => ({ speaker: c.speaker, text: c.text })),
+]);
+} catch (e) {
+setDebateError(String(e.message || e));
+}
+setLoadingDebate(false);
+}
+const guestFn = {
+ais: "hyper-ais",
+moonjae: "hyper-moonjae",
+sartre: "hyper-task",
+cioran: "hyper-endpoint",
+beckett: "smart-handler",
+};
+const guestLabel = {
+ais: "AIS — warm, gently ironic observer tempering the midnight debates",
+moonjae: "Moon Jae — 21st-century raw angst, searching for himself in the cafe mirror",
+sartre: "Sartre — permanent host, sharp, attentive to freedom and choice",
+cioran: "Cioran — insomniac, lucid, strangely joyful in his pessimism",
+beckett: "Beckett — spare words, silence, quiet patience",
+};
+async function sendOne(overrideQuestion = null, overrideGuest = null) {
+const activeGuest = overrideGuest || oneGuest;
+const q = (overrideQuestion !== null ? overrideQuestion : oneInput).trim();
+if (!q) return;
+setOneLoading(true);
+if (overrideQuestion === null) setOneInput("");
+setOneChat((c) => [...c, { speaker: "You", text: q }]);
+try {
+const data = await callFn(guestFn[activeGuest], {
+text: q,
+question: q,
+theme,
+history: oneChat,
+language: lang,
+instruction:
+"Reply naturally in character like sitting at a cafe table—keep greetings light and human, never reciting a biography.",
+});
+const firstItem = Array.isArray(data) ? data[0] : null;
+const txt = cleanText(firstItem || data);
+setOneChat((c) => [...c, { speaker: activeGuest, text: txt }]);
+} catch (e) {
+setOneChat((c) => [...c, { speaker: "Error", text: String(e.message || e) }]);
+}
+setOneLoading(false);
+}
+function bringToFullTable(workLabel, workDetails = "") {
+const newTheme = Artwork in Hall: ${workLabel};
+const promptMsg = workDetails
+? Let's discuss this work from the Hall Art Salon — "${workLabel}": ${workDetails}
+: Let's discuss the visual artwork from the Hall Art gallery: "${workLabel}";
+setTheme(newTheme);
+setTab("debate");
+sendDebate(false, newTheme, promptMsg);
+}
+function bringToOneOnOne(workLabel, workDetails = "") {
+const g = chosenGuestForArt || "ais";
+setOneGuest(g);
+setOneChat([]);
+setTab("one");
+const q = workDetails
+? I would like your reflection on this work from the Hall Art Salon — "${workLabel}": ${workDetails}
+: I would like your reflection on this artwork from the Hall Art gallery: "${workLabel}".;
+sendOne(q, g);
+}
+async function changeLang(code) {
+setLang(code);
+setTranslating(true);
+try {
+const data = await callFn("hyper-translator", { text: theme, target: code });
+const tr = cleanText(data);
+if (tr) setTheme(tr);
+} catch {}
+setTranslating(false);
+}
+async function playSinger() {
+if (!songLyrics.trim()) return;
+setSingerLoading(true);
+setSingerOut(null);
+if (audioUrl) {
+URL.revokeObjectURL(audioUrl);
+setAudioUrl("");
+}
+try {
+const res = await fetch(${SUPABASE_URL}/functions/v1/hyper-singer, {
+method: "POST",
+headers,
+body: JSON.stringify({
+lyrics: songLyrics,
+text: songLyrics,
+style: songStyle,
+guest: "Baritone",
+}),
+});
+const ct = res.headers.get("content-type") || "";
+if (ct.includes("audio")) {
+const blob = await res.blob();
+setAudioUrl(URL.createObjectURL(blob));
+setSingerOut("▶ Singing at First Sight — Baritone Voice");
+} else {
+const raw = await res.text();
+let parsed = {};
+try {
+parsed = JSON.parse(raw);
+} catch {}
+if (parsed?.audioUrl || parsed?.url) {
+setAudioUrl(parsed.audioUrl || parsed.url);
+setSingerOut("▶ Singing — Baritone Voice");
+} else {
+setSingerOut(cleanText(raw));
 }
 }
+} catch (e) {
+setSingerOut(String(e.message || e));
+}
+setSingerLoading(false);
+}
+async function searchYoutubeSong() {
+if (!ytQuery.trim()) return;
+setYtLoading(true);
+setYtLyrics("");
+setYtVideoId("");
+try {
+const data = await callFn("hyper-ais", {
+question: ytQuery.trim(),
+mode: "song",
+language: lang,
+});
+setYtLyrics(data?.answer || data?.reply || "");
+if (data?.videoId) setYtVideoId(data.videoId);
+} catch (e) {
+setYtLyrics(String(e.message || e));
+}
+setYtLoading(false);
+}
+const isAudioFile = (name = "") => /.(mp3|wav|ogg|m4a|aac|flac)$/i.test(name);
+async function loadHall() {
+try {
+const res = await fetch(${SUPABASE_URL}/storage/v1/object/list/hall-art, {
+method: "POST",
+headers,
+body: JSON.stringify({ prefix: "", limit: 100 }),
+});
+const data = await res.json();
+const files = Array.isArray(data) ? data : [];
+setHall(
+files
+.filter((f) => f.name && !f.name.startsWith(".") && !isAudioFile(f.name))
+.map((f) => ({
+name: f.name,
+cleanTitle: f.name.replace(/^\d+-/, "").replace(/.[^/.]+$/, "").replace(//g, " "),
+url: ${SUPABASE_URL}/storage/v1/object/public/hall-art/${encodeURIComponent(f.name)},
+}))
+);
+setUploadedSongs(
+files
+.filter((f) => f.name && !f.name.startsWith(".") && isAudioFile(f.name))
+.map((f) => ({
+name: f.name,
+title: f.name.replace(/^\d+-/, "").replace(/.[^/.]+$/, "").replace(//g, " "),
+url: ${SUPABASE_URL}/storage/v1/object/public/hall-art/${encodeURIComponent(f.name)},
+}))
+);
+} catch {}
+}
+async function uploadHall(e) {
+const file = e.target.files ? e.target.files[0] : null;
+if (!file) return;
+const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, "");
+const fileName = ${Date.now()}-${safeName};
+await fetch(${SUPABASE_URL}/storage/v1/object/hall-art/${fileName}, {
+method: "POST",
+headers: {
+apikey: ANON_KEY,
+Authorization: Bearer ${ANON_KEY},
+"Content-Type": file.type,
+},
+body: file,
+});
+loadHall();
+}
+async function deleteHall(name) {
+try {
+await fetch(${SUPABASE_URL}/storage/v1/object/hall-art/${encodeURIComponent(name)}, {
+method: "DELETE",
+headers: { apikey: ANON_KEY, Authorization: Bearer ${ANON_KEY} },
+});
+loadHall();
+} catch {}
+}
+async function uploadSong(e) {
+const file = e.target.files ? e.target.files[0] : null;
+if (!file) return;
+const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, "");
+const fileName = ${Date.now()}-${safeName};
+const res = await fetch(${SUPABASE_URL}/storage/v1/object/hall-art/${fileName}, {
+method: "POST",
+headers: {
+apikey: ANON_KEY,
+Authorization: Bearer ${ANON_KEY},
+"Content-Type": file.type || "audio/mpeg",
+},
+body: file,
+});
+if (!res.ok) {
+const err = await res.text();
+alert("Upload error: " + err);
+}
+loadHall();
+}
+async function deleteSong(name) {
+try {
+await fetch(${SUPABASE_URL}/storage/v1/object/hall-art/${encodeURIComponent(name)}, {
+method: "DELETE",
+headers: { apikey: ANON_KEY, Authorization: Bearer ${ANON_KEY} },
+});
+loadHall();
+} catch {}
+}
+async function askGuide() {
+setGuideLoading(true);
+try {
+const data = await callFn("hyper-ais", {
+question:
+"Reflect warmly on the creative spirit of Art's Café and suggest real-world art schools, residencies, literary journals, or galleries where independent creators can share their work.",
+language: lang,
+});
+setGuideOut(cleanText(data));
+} catch (e) {
+setGuideOut(String(e.message || e));
+}
+setGuideLoading(false);
+}
+// Salon artworks & multi-user discussions (from new version)
+async function loadArtworks() {
+try {
+const [artRes, comRes] = await Promise.all([
+fetch(${SUPABASE_URL}/rest/v1/artworks?select=*&order=created_at.desc&limit=50, { headers }),
+fetch(${SUPABASE_URL}/rest/v1/salon_comments?select=*&order=created_at.asc&limit=200, { headers }),
+]);
+const artData = await artRes.json();
+const comData = await comRes.json();
+if (Array.isArray(artData)) setArtworks(artData);
+if (Array.isArray(comData)) {
+const grouped = {};
+for (const c of comData) {
+if (!grouped[c.artwork_id]) grouped[c.artwork_id] = [];
+grouped[c.artwork_id].push(c);
+}
+setCommentsByWork(grouped);
+}
+} catch {}
+}
+async function publishArtwork() {
+if (!artTitle.trim() || !artContent.trim()) return;
+try {
+await fetch(${SUPABASE_URL}/rest/v1/artworks, {
+method: "POST",
+headers: { ...headers, Prefer: "return=representation" },
+body: JSON.stringify([
+{
+author_name: artAuthor.trim() || "Anonymous Guest",
+title: artTitle.trim(),
+content: artContent.trim(),
+},
+]),
+});
+setArtTitle("");
+setArtContent("");
+loadArtworks();
+} catch {}
+}
+async function deleteArtwork(id) {
+try {
+await fetch(${SUPABASE_URL}/rest/v1/artworks?id=eq.${id}, {
+method: "DELETE",
+headers,
+});
+loadArtworks();
+} catch {}
+}
+async function postSalonComment(workId) {
+const msg = (commentInputs[workId] || "").trim();
+if (!msg) return;
+try {
+await fetch(${SUPABASE_URL}/rest/v1/salon_comments, {
+method: "POST",
+headers: { ...headers, Prefer: "return=representation" },
+body: JSON.stringify([
+{
+artwork_id: workId,
+author_name: commentAuthor.trim() || "Cafe Guest",
+message: msg,
+},
+]),
+});
+setCommentInputs((prev) => ({ ...prev, [workId]: "" }));
+loadArtworks();
+} catch {}
+}
+async function requestAisGuidance(work) {
+setGuidanceLoadingId(work.id);
+try {
+const comments = (commentsByWork[work.id] || [])
+.map((c) => ${c.author_name}: ${c.message})
+.join(" | ");
+const data = await callFn("hyper-ais", {
+mode: "guidance",
+language: lang,
+artworkTitle: work.title,
+artworkContent: work.content,
+discussionSummary: comments || "No comments yet",
+});
+const guidanceText = data?.answer || data?.reply || "";
+if (guidanceText) {
+await fetch(${SUPABASE_URL}/rest/v1/artworks?id=eq.${work.id}, {
+method: "PATCH",
+headers,
+body: JSON.stringify({ ais_guidance: guidanceText }),
+});
+loadArtworks();
+}
+} catch {}
+setGuidanceLoadingId(null);
+}
+async function loadWall() {
+setWallLoading(true);
+try {
+const res = await fetch(
+${SUPABASE_URL}/rest/v1/wall_signatures?select=*&order=created_at.desc&limit=100,
+{ headers }
+);
+const data = await res.json();
+setWall(Array.isArray(data) ? data : []);
+} catch {}
+setWallLoading(false);
+}
+async function postWall() {
+if (!wallName.trim() || !wallMsg.trim()) return;
+try {
+await fetch(${SUPABASE_URL}/rest/v1/wall_signatures, {
+method: "POST",
+headers: { ...headers, Prefer: "return=representation" },
+body: JSON.stringify([{ name: wallName.trim(), message: wallMsg.trim() }]),
+});
+setWallName("");
+setWallMsg("");
+loadWall();
+} catch {}
+}
+async function deleteWall(id) {
+if (!id) return;
+try {
+await fetch(${SUPABASE_URL}/rest/v1/wall_signatures?id=eq.${id}, {
+method: "DELETE",
+headers,
+});
+loadWall();
+} catch {}
+}
+function checkRiddle() {
+const g = riddleGuess.trim().toLowerCase();
+if (!g) return;
+if (
+g.includes("map") ||
+g.includes("hart") ||
+g.includes("carte") ||
+g.includes("mapa") ||
+g.includes("karte") ||
+g.includes("mappa") ||
+g.includes("χάρτ") ||
+g.includes("지도") ||
+g.includes("地图") ||
+g.includes("地圖") ||
+g.includes("карт")
+) {
+setRiddleFeedback(t.riddleRight);
+} else {
+setRiddleFeedback(t.riddleWrong);
+}
+}
+useEffect(() => {
+loadWall();
+loadHall();
+loadArtworks();
+}, []);
 const inputStyle = {
 width: "100%",
 padding: "12px 14px",
+marginBottom: 12,
 borderRadius: 12,
-border: "1px solid #4a3f35",
-background: "#1c1714",
-color: "#f5ead9",
-fontSize: 15,
-marginBottom: 10,
+border: "1px solid #5c4f44",
+background: "#f5ead9",
+color: "#1a1512",
+fontSize: 16,
+fontFamily: "inherit",
 boxSizing: "border-box",
 };
-  return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(160deg, #171310 0%, #241d18 55%, #191411 100%)",
-        color: "#f5ead9",
-        fontFamily: "'Georgia', serif",
-        padding: "20px 16px 60px",
-      }}
-    >
-      <div style={{ maxWidth: 880, margin: "0 auto" }}>
-        {/* Header */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 12,
-            marginBottom: 18,
-          }}
-        >
-          <div>
-            <h1 style={{ margin: 0, fontSize: 30, color: "#e8d5b7", letterSpacing: 0.5 }}>
-              ☕ Art's Café
-            </h1>
-            <p style={{ margin: "4px 0 0", opacity: 0.85, fontSize: 14 }}>{t.subtitle}</p>
-          </div>
+const ytEmbedSrc = ytVideoId ? ["https://www.", "youtube.com", "/embed/", ytVideoId].join("") : "";
+return (
+<div
+onClick={() => {
+if (!voiceWelcomed) {
+setVoiceWelcomed(true);
+speakBaritone(t.welcomeVoice);
+}
+}}
+style={{
+background: "#1a1512",
+color: "#f5ead9",
+minHeight: "100vh",
+padding: "28px 20px",
+fontFamily: "Georgia, serif",
+lineHeight: 1.6,
+}}
+>
+<div style={{ maxWidth: 980, margin: "0 auto" }}>
+<h1 style={{ margin: 0, fontSize: 30 }}>{t.title}
+{t.tag}
+<div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+{LANGS.map((l) => (
+<button
+key={l.code}
+onClick={() => changeLang(l.code)}
+style={{
+background: lang === l.code ? "#e8d5b7" : "transparent",
+color: lang === l.code ? "#1a1512" : "#f5ead9",
+border: "1px solid #e8d5b7",
+padding: "6px 11px",
+borderRadius: 20,
+cursor: "pointer",
+fontWeight: lang === l.code ? "bold" : "normal",
+}}
+>
+{l.label}
 
-          <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-            <select
-              value={lang}
-              onChange={(e) => {
-                stopVoice();
-                const nextLang = e.target.value;
-                setLang(nextLang);
-                setMessages([{ role: "assistant", text: (UI_TEXT[nextLang] || UI_TEXT.en).welcomeAis }]);
-              }}
-              style={{
-                background: "#2a231e",
-                color: "#f5ead9",
-                border: "1px solid #4a3f35",
-                borderRadius: 12,
-                padding: "7px 10px",
-                cursor: "pointer",
-                fontSize: 14,
-              }}
-            >
-              {LANGS.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.flag} {l.label}
-                </option>
-              ))}
-            </select>
+))}
+<button
+onClick={stopVoice}
+title="Stop Voice"
+style={{
+background: "transparent",
+color: "#e8d5b7",
+border: "1px solid #5c4f44",
+padding: "6px 10px",
+borderRadius: 20,
+cursor: "pointer",
+}}
+>
+{t.stopVoice}
 
-            <button
-              onClick={toggleAdmin}
-              style={{
-                background: isAdmin ? "#d4ac0d" : "#2e2620",
-                color: isAdmin ? "#1a1512" : "#bfa98e",
-                border: "1px solid #4a3f35",
-                borderRadius: 12,
-                padding: "8px 10px",
-                cursor: "pointer",
-                fontSize: 12,
-              }}
-            >
-              {isAdmin ? t.adminLogout : t.adminLogin}
-            </button>
-          </div>
-        </div>
+<button
+onClick={toggleAdmin}
+title="Admin Mode"
+style={{
+background: isAdmin ? "#badc58" : "transparent",
+color: isAdmin ? "#1a1512" : "#f5ead9",
+border: "1px solid #5c4f44",
+padding: "6px 10px",
+borderRadius: 20,
+cursor: "pointer",
+}}
+>
+{isAdmin ? "🔓 Admin" : "🔒"}
 
-        {/* Navigation Tabs */}
-        <nav style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
-          {[
-            { id: "ais", icon: "🧭", label: t.ais },
-            { id: "salon", icon: "🎨", label: t.salon },
-            { id: "singer", icon: "🎵", label: t.singer },
-            { id: "books", icon: "📚", label: t.books },
-            { id: "games", icon: "🎲", label: t.games },
-            { id: "wall", icon: "🕯️", label: t.wall },
-          ].map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setTab(item.id)}
-              style={{
-                background: tab === item.id ? "#e8d5b7" : "#2a231e",
-                color: tab === item.id ? "#1a1512" : "#f5ead9",
-                border: "1px solid #4a3f35",
-                borderRadius: 20,
-                padding: "9px 18px",
-                cursor: "pointer",
-                fontWeight: tab === item.id ? "bold" : "normal",
-                fontSize: 15,
-              }}
-            >
-              {item.icon} {item.label}
-            </button>
-          ))}
-        </nav>
+{translating && <span style={{ fontSize: 14, opacity: 0.8 }}>{t.translating}}
 
-{/* TAB 1: AIS (INTELLECTUAL GUIDE & WARM OBSERVER) */}
-{tab === "ais" && (
-<div>
+<nav style={{ display: "flex", gap: 10, margin: "24px 0", flexWrap: "wrap" }}>
+{[
+["debate", t.debate],
+["one", t.one],
+["hall", t.hall],
+["songs", t.songs],
+["books", t.books],
+["games", t.games],
+["wall", t.wall],
+].map(([k, label]) => (
+<button
+key={k}
+onClick={() => setTab(k)}
+style={{
+background: tab === k ? "#e8d5b7" : "#2a231e",
+color: tab === k ? "#1a1512" : "#f5ead9",
+border: "1px solid #4a3f35",
+padding: "10px 18px",
+borderRadius: 22,
+cursor: "pointer",
+fontSize: 15,
+fontWeight: tab === k ? "bold" : "normal",
+}}
+>
+{label}
+
+))}
+{/* TAB 1: FULL TABLE DEBATE (Sartre, Cioran, Beckett, Moon Jae, AIS) */}
+{tab === "debate" && (
+<h2 style={{ marginTop: 0 }}>{t.debate} — Sartre · Cioran · Beckett · Moon Jae · AIS
+<input
+value={theme}
+onChange={(e) => setTheme(e.target.value)}
+placeholder={t.theme}
+style={inputStyle}
+/>
+<input
+value={visitor}
+onChange={(e) => setVisitor(e.target.value)}
+onKeyDown={(e) => e.key === "Enter" && sendDebate(false)}
+placeholder={t.visitor}
+style={inputStyle}
+/>
+<div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+<button
+onClick={() => sendDebate(false)}
+disabled={loadingDebate}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+padding: "11px 22px",
+borderRadius: 22,
+border: "none",
+cursor: "pointer",
+fontSize: 15,
+fontWeight: "bold",
+}}
+>
+{loadingDebate ? "…" : t.send}
+
+{debate.length > 0 && (
+<button
+onClick={() => sendDebate(true)}
+disabled={loadingDebate}
+style={{
+background: "#3a322b",
+color: "#f5ead9",
+padding: "11px 18px",
+borderRadius: 22,
+border: "1px solid #e8d5b7",
+cursor: "pointer",
+fontSize: 14,
+}}
+>
+{loadingDebate ? "…" : t.continueBtn}
+
+)}
+{debate.length > 0 && (
+<button
+onClick={() => {
+stopVoice();
+setDebate([]);
+setHistory([]);
+}}
+style={{
+background: "transparent",
+color: "#b8a898",
+padding: "11px 14px",
+borderRadius: 22,
+border: "1px solid #5c4f44",
+cursor: "pointer",
+fontSize: 13,
+}}
+>
+{t.clearBtn}
+
+)}
+
+{debateError && <p style={{ color: "#ff9a9a", marginTop: 12 }}>{debateError}}
+<div style={{ marginTop: 20, display: "grid", gap: 14 }}>
+{debate.map((d, i) => (
+<div
+key={i}
+style={{
+background: d.speaker === "Visitor" ? "#3a322b" : "#f5ead9",
+color: d.speaker === "Visitor" ? "#f5ead9" : "#1a1512",
+padding: 16,
+borderRadius: 14,
+}}
+>
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+<strong style={{ textTransform: "uppercase", letterSpacing: 0.5 }}>{d.speaker}
+{d.speaker !== "Visitor" && (
+<button
+onClick={() => speakBaritone(d.text)}
+style={{
+background: "transparent",
+border: "1px solid #5c4f44",
+color: "#1a1512",
+borderRadius: 12,
+padding: "3px 10px",
+fontSize: 12,
+cursor: "pointer",
+}}
+>
+{t.listen}
+
+)}
+{d.text}
+))}
+
+)}
+{/* TAB 2: 1-ON-1 WITH ANY GUEST */}
+{tab === "one" && (
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" }}>
+<h2 style={{ marginTop: 0 }}>{t.one}
+{oneChat.length > 0 && (
+<button
+onClick={() => {
+stopVoice();
+setOneChat([]);
+}}
+style={{
+background: "transparent",
+color: "#e8d5b7",
+border: "1px solid #5c4f44",
+borderRadius: 14,
+padding: "6px 12px",
+cursor: "pointer",
+fontSize: 13,
+}}
+>
+{t.clearBtn}
+
+)}
+
+<div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+{Object.keys(guestLabel).map((g) => (
+<button
+key={g}
+onClick={() => {
+setOneGuest(g);
+setOneChat([]);
+}}
+style={{
+background: oneGuest === g ? "#e8d5b7" : "#3a322b",
+color: oneGuest === g ? "#1a1512" : "#f5ead9",
+padding: "9px 15px",
+borderRadius: 20,
+border: "none",
+cursor: "pointer",
+textTransform: "uppercase",
+fontWeight: oneGuest === g ? "bold" : "normal",
+}}
+>
+{g}
+
+))}
+{guestLabel[oneGuest]}
+<div style={{ display: "grid", gap: 12, margin: "16px 0" }}>
+{oneChat.map((c, i) => (
+<div
+key={i}
+style={{
+background: c.speaker === "You" ? "#3a322b" : "#f5ead9",
+color: c.speaker === "You" ? "#f5ead9" : "#1a1512",
+padding: 14,
+borderRadius: 14,
+}}
+>
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+<strong style={{ textTransform: "uppercase" }}>{c.speaker}
+{c.speaker !== "You" && (
+<button
+onClick={() => speakBaritone(c.text)}
+style={{
+background: "transparent",
+border: "1px solid #5c4f44",
+color: "#1a1512",
+borderRadius: 12,
+padding: "3px 10px",
+fontSize: 12,
+cursor: "pointer",
+}}
+>
+{t.listen}
+
+)}
+{c.text}
+))}
+
+<input
+value={oneInput}
+onChange={(e) => setOneInput(e.target.value)}
+onKeyDown={(e) => e.key === "Enter" && sendOne()}
+placeholder="Say hello or share an existential thought..."
+style={inputStyle}
+/>
+<button
+onClick={() => sendOne()}
+disabled={oneLoading}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+padding: "11px 22px",
+borderRadius: 22,
+border: "none",
+cursor: "pointer",
+fontSize: 15,
+fontWeight: "bold",
+}}
+>
+{oneLoading ? "…" : t.send}
+
+)}
+{/* TAB 3: HALL ART & ARTIST SALON (Connected to Full Table & 1-on-1 by user's choice) */}
+{tab === "hall" && (
+<h2 style={{ marginTop: 0 }}>{t.hall}
+<div
+style={{
+display: "flex",
+gap: 10,
+flexWrap: "wrap",
+alignItems: "center",
+marginBottom: 16,
+}}
+>
+{t.upload}
+<button
+onClick={askGuide}
+disabled={guideLoading}
+style={{
+background: "#f5ead9",
+color: "#1a1512",
+padding: "11px 18px",
+borderRadius: 22,
+border: "none",
+cursor: "pointer",
+fontWeight: "bold",
+}}
+>
+{guideLoading ? "…" : t.guide}
+<div style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: "auto" }}>
+<span style={{ fontSize: 13, opacity: 0.85 }}>Guest for 1-on-1:
+<select
+value={chosenGuestForArt}
+onChange={(e) => setChosenGuestForArt(e.target.value)}
+style={{
+padding: "7px 12px",
+borderRadius: 14,
+background: "#f5ead9",
+color: "#1a1512",
+fontWeight: "bold",
+border: "none",
+}}
+>
+AIS
+SARTRE
+CIORAN
+BECKETT
+MOON JAE
+
+
+{guideOut && (
+<div
+style={{
+background: "#f5ead9",
+color: "#1a1512",
+padding: 16,
+borderRadius: 14,
+marginBottom: 20,
+whiteSpace: "pre-wrap",
+}}
+>
+{guideOut}
+
+)}
+{/* Visual Artworks from Storage (hall-art) */}
+<div
+style={{
+display: "grid",
+gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
+gap: 16,
+marginBottom: 28,
+}}
+>
+{hall.map((h, i) => (
+<div
+key={i}
+style={{ background: "#f5ead9", borderRadius: 14, overflow: "hidden", color: "#1a1512" }}
+>
+<img
+src={h.url}
+alt={h.cleanTitle}
+style={{ width: "100%", height: 170, objectFit: "cover" }}
+/>
+{h.cleanTitle}
+<div style={{ display: "flex", flexWrap: "wrap", gap: 6, padding: 10 }}>
+<button
+onClick={() => bringToFullTable(h.cleanTitle)}
+style={{
+background: "#1a1512",
+color: "#f5ead9",
+padding: "6px 12px",
+borderRadius: 16,
+border: "none",
+cursor: "pointer",
+fontSize: 12,
+}}
+>
+{t.discussTable}
+
+<button
+onClick={() => bringToOneOnOne(h.cleanTitle)}
+style={{
+background: "#4a3b2c",
+color: "#f5ead9",
+padding: "6px 12px",
+borderRadius: 16,
+border: "none",
+cursor: "pointer",
+fontSize: 12,
+}}
+>
+{t.discussOne} ({chosenGuestForArt.toUpperCase()})
+
+{isAdmin && (
+<button
+onClick={() => deleteHall(h.name)}
+style={{
+background: "#c0392b",
+color: "#fff",
+padding: "6px 10px",
+borderRadius: 16,
+border: "none",
+cursor: "pointer",
+fontSize: 12,
+}}
+>
+× Delete
+
+)}
+
+
+))}
+<hr style={{ borderColor: "#5c4f44", margin: "24px 0" }} />
+{/* Written / Conceptual Salon Works + Multi-user comments + AIS Guidance */}
+{t.salonShareTitle}
+<div style={{ background: "#1f1915", padding: 16, borderRadius: 14, marginBottom: 20 }}>
+<input
+value={artAuthor}
+onChange={(e) => setArtAuthor(e.target.value)}
+placeholder={t.name}
+style={inputStyle}
+/>
+<input
+value={artTitle}
+onChange={(e) => setArtTitle(e.target.value)}
+placeholder={t.workTitle}
+style={inputStyle}
+/>
+<textarea
+rows={4}
+value={artContent}
+onChange={(e) => setArtContent(e.target.value)}
+placeholder={t.workContent}
+style={{ ...inputStyle, resize: "vertical" }}
+/>
+<button
+onClick={publishArtwork}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+padding: "10px 20px",
+borderRadius: 22,
+border: "none",
+cursor: "pointer",
+fontWeight: "bold",
+}}
+>
+{t.publishWork}
+
+<div style={{ display: "grid", gap: 16 }}>
+{artworks.map((work) => (
+<div
+key={work.id}
+style={{
+background: "#1f1915",
+padding: 18,
+borderRadius: 14,
+border: "1px solid #3d332b",
+}}
+>
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+
+<strong style={{ fontSize: 18, color: "#e8d5b7" }}>{work.title}
+<span style={{ opacity: 0.75, fontSize: 13, marginLeft: 10 }}>
+by {work.author_name}
+
+
+{isAdmin && (
+<button
+onClick={() => deleteArtwork(work.id)}
+style={{
+background: "#c0392b",
+color: "#fff",
+border: "none",
+borderRadius: 12,
+padding: "4px 10px",
+cursor: "pointer",
+fontSize: 12,
+}}
+>
+× Delete
+
+)}
+{work.content}
+<div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+<button
+onClick={() => bringToFullTable(work.title, work.content)}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+padding: "7px 14px",
+borderRadius: 16,
+border: "none",
+cursor: "pointer",
+fontSize: 13,
+fontWeight: "bold",
+}}
+>
+{t.discussTable}
+
+<button
+onClick={() => bringToOneOnOne(work.title, work.content)}
+style={{
+background: "#3a322b",
+color: "#f5ead9",
+padding: "7px 14px",
+borderRadius: 16,
+border: "1px solid #e8d5b7",
+cursor: "pointer",
+fontSize: 13,
+}}
+>
+{t.discussOne} ({chosenGuestForArt.toUpperCase()})
+
+<button
+onClick={() => requestAisGuidance(work)}
+disabled={guidanceLoadingId === work.id}
+style={{
+background: "#4e6e58",
+color: "#fff",
+padding: "7px 14px",
+borderRadius: 16,
+border: "none",
+cursor: "pointer",
+fontSize: 13,
+fontWeight: "bold",
+}}
+>
+{guidanceLoadingId === work.id ? "…" : t.askGuidance}
+
+{work.ais_guidance && (
+<div
+style={{
+marginTop: 10,
+padding: 14,
+background: "#26201b",
+borderLeft: "4px solid #4e6e58",
+borderRadius: 10,
+whiteSpace: "pre-wrap",
+}}
+>
+{work.ais_guidance}
+
+)}
+<div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #332a23" }}>
+{(commentsByWork[work.id] || []).map((c) => (
+<div
+key={c.id}
+style={{
+background: "#261f1a",
+padding: "8px 12px",
+borderRadius: 10,
+marginBottom: 8,
+fontSize: 14,
+}}
+>
+<strong style={{ color: "#e8d5b7" }}>{c.author_name}: {c.message}
+
+))}
+<div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+<input
+value={commentAuthor}
+onChange={(e) => setCommentAuthor(e.target.value)}
+placeholder={t.name}
+style={{ ...inputStyle, width: 150, marginBottom: 0, padding: "8px 10px", fontSize: 13 }}
+/>
+<input
+value={commentInputs[work.id] || ""}
+onChange={(e) =>
+setCommentInputs((prev) => ({ ...prev, [work.id]: e.target.value }))
+}
+onKeyDown={(e) => e.key === "Enter" && postSalonComment(work.id)}
+placeholder={t.commentPlaceholder}
+style={{ ...inputStyle, flex: 1, marginBottom: 0, padding: "8px 12px", fontSize: 14 }}
+/>
+<button
+onClick={() => postSalonComment(work.id)}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+border: "none",
+borderRadius: 10,
+padding: "8px 14px",
+fontWeight: "bold",
+cursor: "pointer",
+fontSize: 13,
+}}
+>
+{t.replyBtn}
+
+
+
+
+))}
+
+)}
+{/* TAB 4: SONGS / BARITONE + YOUTUBE KARAOKE + CAFE JUKEBOX (No empty preset titles) */}
+{tab === "songs" && (
+<h2 style={{ marginTop: 0 }}>{t.songs} — First Sight & Cafe Jukebox
+{t.firstSightSub}
+{t.styleLabel}
+<input
+value={songStyle}
+onChange={(e) => setSongStyle(e.target.value)}
+placeholder="e.g. Low male baritone, 70 BPM chamber ballad, felt piano and cello..."
+style={inputStyle}
+/>
+{t.lyricsLabel}
+<textarea
+rows={5}
+value={songLyrics}
+onChange={(e) => setSongLyrics(e.target.value)}
+placeholder="Paste or write your verses here and Baritone Voice will sing them at first sight..."
+style={{ ...inputStyle, resize: "vertical" }}
+/>
+<button
+onClick={playSinger}
+disabled={singerLoading || !songLyrics.trim()}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+padding: "12px 24px",
+borderRadius: 22,
+border: "none",
+cursor: "pointer",
+fontSize: 15,
+fontWeight: "bold",
+}}
+>
+{singerLoading ? "Singing…" : ▶ ${t.play}}
+{audioUrl && (
+<div style={{ marginTop: 16 }}>
+)}
+{singerOut && (
+<div
+style={{
+background: "#f5ead9",
+color: "#1a1512",
+padding: 14,
+borderRadius: 14,
+marginTop: 14,
+}}
+>
+{String(singerOut)}
+
+)}
+<hr style={{ borderColor: "#5c4f44", margin: "24px 0" }} />
+{/* YouTube Singer / Lyrics Finder */}
+<h3 style={{ marginTop: 0 }}>🎤 Karaoke & Lyrics Search
+<div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 14 }}>
+<input
+value={ytQuery}
+onChange={(e) => setYtQuery(e.target.value)}
+onKeyDown={(e) => e.key === "Enter" && searchYoutubeSong()}
+placeholder={t.ytSearchPlaceholder}
+style={{ ...inputStyle, flex: 1, marginBottom: 0 }}
+/>
+<button
+onClick={searchYoutubeSong}
+disabled={ytLoading}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+padding: "0 20px",
+borderRadius: 14,
+border: "none",
+cursor: "pointer",
+fontWeight: "bold",
+}}
+>
+{ytLoading ? "…" : t.ytBtn}
+
+{ytEmbedSrc && (
+<div style={{ marginBottom: 16 }}>
+<iframe
+width="100%"
+height="315"
+src={ytEmbedSrc}
+title="YouTube player"
+frameBorder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowFullScreen
+style={{ borderRadius: 14 }}
+/>
+
+)}
+{ytLyrics && (
+<div
+style={{
+background: "#1f1915",
+padding: 16,
+borderRadius: 14,
+whiteSpace: "pre-wrap",
+marginBottom: 16,
+}}
+>
+{ytLyrics}
+
+)}
+<hr style={{ borderColor: "#5c4f44", margin: "24px 0" }} />
+{/* Cafe Jukebox — Original Recordings */}
 <div
 style={{
 display: "flex",
 justifyContent: "space-between",
 alignItems: "center",
-marginBottom: 12,
+flexWrap: "wrap",
+gap: 10,
 }}
 >
-<h2 style={{ margin: 0 }}>🧭 {t.ais}</h2>
-<button
-  onClick={() => {
-    stopVoice();
-    setMessages([{ role: "assistant", text: t.welcomeAis }]);
-  }}
-  style={{
-    background: "#3a322b",
-    color: "#e8d5b7",
-    border: "none",
-    borderRadius: 12,
-    padding: "6px 12px",
-    cursor: "pointer",
-    fontSize: 13,
-  }}
->
-  {t.clearChat}
-</button>
-</div>
-
+<h3 style={{ margin: 0 }}>{t.jukeboxTitle}
+{t.uploadSongBtn}
+<div style={{ display: "grid", gap: 12, marginTop: 14 }}>
+{uploadedSongs.map((s, i) => (
 <div
-  style={{
-    maxHeight: 420,
-    overflowY: "auto",
-    padding: 12,
-    background: "#1c1714",
-    borderRadius: 14,
-    marginBottom: 14,
-    display: "flex",
-    flexDirection: "column",
-    gap: 12,
-  }}
+key={i}
+style={{
+background: "#3a322b",
+padding: 14,
+borderRadius: 14,
+}}
 >
-  {messages.map((m, i) => (
-    <div
-      key={i}
-      style={{
-        alignSelf: m.role === "user" ? "flex-end" : "flex-start",
-        background: m.role === "user" ? "#4a3b2c" : "#2f2721",
-        padding: "12px 16px",
-        borderRadius: 14,
-        maxWidth: "82%",
-        lineHeight: 1.55,
-        whiteSpace: "pre-wrap",
-      }}
-    >
-      {m.text}
-      {m.role === "assistant" && (
-        <button
-          onClick={() => speakText(m.text)}
-          style={{
-            marginTop: 6,
-            background: "transparent",
-            border: "1px solid #5c4d3e",
-            color: "#e8d5b7",
-            borderRadius: 10,
-            padding: "2px 8px",
-            fontSize: 12,
-            cursor: "pointer",
-          }}
-        >
-          🔊 {t.listenReply}
-        </button>
-      )}
-    </div>
-  ))}
-  {loading && <div style={{ opacity: 0.7, fontStyle: "italic" }}>{t.aisThinking}</div>}
-</div>
+<div
+style={{
+display: "flex",
+justifyContent: "space-between",
+alignItems: "center",
+marginBottom: 8,
+}}
+>
+{s.title}
+{isAdmin && (
+<button
+onClick={() => deleteSong(s.name)}
+style={{
+background: "#c0392b",
+color: "#fff",
+border: "none",
+borderRadius: 12,
+padding: "4px 10px",
+cursor: "pointer",
+fontSize: 12,
+}}
+>
+× Delete
 
-<div style={{ display: "flex", gap: 10 }}>
-  <input
-    value={input}
-    onChange={(e) => setInput(e.target.value)}
-    onKeyDown={(e) => e.key === "Enter" && sendAis()}
-    placeholder={t.askPlaceholder}
-    style={{ ...inputStyle, marginBottom: 0 }}
-  />
-  <button
-    onClick={sendAis}
-    disabled={loading}
-    style={{
-      background: "#e8d5b7",
-      color: "#1a1512",
-      border: "none",
-      borderRadius: 12,
-      padding: "0 22px",
-      fontWeight: "bold",
-      cursor: "pointer",
-    }}
-  >
-    {t.send}
-  </button>
-</div>
-</div>
 )}
-      
-{/* TAB 2: ARTIST SALON (MULTI-USER DISCUSSIONS + AIS GUIDANCE) */}
+))}
+{!uploadedSongs.length && (
+No original recordings uploaded yet — upload MP3/WAV tracks to share in the cafe!
+)}
 
-{tab === "salon" && (
-  <div>
-    <h2 style={{ marginTop: 0 }}>🎨 {t.salon}</h2>
-    <p style={{ opacity: 0.85 }}>{t.salonIntro}</p>
-    <div style={{ background: "#231c17", padding: 16, borderRadius: 14, marginBottom: 22 }}>
-<div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-<input
-value={artistName}
-onChange={(e) => setArtistName(e.target.value)}
-placeholder={t.artistName}
-style={{ ...inputStyle, flex: 1 }}
-/>
-<input
-value={artworkMedium}
-onChange={(e) => setArtworkMedium(e.target.value)}
-placeholder={t.mediumPlaceholder}
-style={{ ...inputStyle, flex: 1 }}
-/>
+)}
+{/* TAB 5: BOOKS */}
+{tab === "books" && (
+<h2 style={{ marginTop: 0 }}>{t.booksTitle}
+<div style={{ display: "grid", gap: 14 }}>
+{CAFE_BOOKS.map((b, i) => (
+<div
+key={i}
+style={{
+background: "#1f1915",
+padding: 16,
+borderRadius: 14,
+borderLeft: "4px solid #e8d5b7",
+}}
+>
+<strong style={{ fontSize: 18, color: "#e8d5b7" }}>{b.title}
+<span style={{ opacity: 0.8, marginLeft: 8 }}>— {b.author}
+{b.note}
+<button
+onClick={() => bringToFullTable(${b.title} by ${b.author}, b.note)}
+style={{
+background: "#3a322b",
+color: "#f5ead9",
+border: "1px solid #e8d5b7",
+borderRadius: 16,
+padding: "6px 14px",
+fontSize: 13,
+cursor: "pointer",
+}}
+>
+{t.discussTable}
 
+
+))}
+
+)}
+{/* TAB 6: GAMES */}
+{tab === "games" && (
+<h2 style={{ marginTop: 0 }}>{t.riddleTitle}
+“{t.riddleQ}”
+<div style={{ display: "flex", gap: 10 }}>
 <input
-value={artworkTitle}
-onChange={(e) => setArtworkTitle(e.target.value)}
-placeholder={t.artworkTitle}
-style={inputStyle}
-/>
-<textarea
-rows={3}
-value={artworkContent}
-onChange={(e) => setArtworkContent(e.target.value)}
-placeholder={t.artworkContent}
-style={inputStyle}
+value={riddleGuess}
+onChange={(e) => setRiddleGuess(e.target.value)}
+onKeyDown={(e) => e.key === "Enter" && checkRiddle()}
+placeholder={t.riddlePlaceholder}
+style={{ ...inputStyle, marginBottom: 0 }}
 />
 <button
-onClick={publishArtwork}
+onClick={checkRiddle}
+style={{
+background: "#e8d5b7",
+color: "#1a1512",
+padding: "0 22px",
+borderRadius: 14,
+border: "none",
+cursor: "pointer",
+fontWeight: "bold",
+}}
+>
+{t.riddleCheck}
+
+
+{riddleFeedback && (
+{riddleFeedback}
+)}
+)}
+{/* TAB 7: WALL — I WAS HERE (Sticky Notes on Family Cafe Wall) */}
+{tab === "wall" && (
+<h2 style={{ marginTop: 0 }}>{t.wall}
+Leave a memory note on the cafe wall — come back next year and find it still waiting here.
+<input
+value={wallName}
+onChange={(e) => setWallName(e.target.value)}
+placeholder={t.name}
+style={inputStyle}
+/>
+<input
+value={wallMsg}
+onChange={(e) => setWallMsg(e.target.value)}
+onKeyDown={(e) => e.key === "Enter" && postWall()}
+placeholder={t.message}
+style={inputStyle}
+/>
+<div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+<button
+onClick={postWall}
 style={{
 background: "#e8d5b7",
 color: "#1a1512",
@@ -1436,497 +1772,67 @@ cursor: "pointer",
 fontWeight: "bold",
 }}
 >
-{t.publishWork}
-</button>
-</div>
+{t.post}
 
-{salonLoading && <p style={{ opacity: 0.7 }}>Loading salon works…</p>}
-<div style={{ display: "grid", gap: 18 }}>
-{artworks.map((work) => (
-<div
-key={work.id}
-style={{
-background: "#1c1714",
-padding: 18,
-borderRadius: 14,
-border: "1px solid #3a3028",
-}}
->
-<div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
-
-<h3 style={{ margin: "0 0 4px", color: "#e8d5b7" }}>{work.title}</h3>
-<small style={{ opacity: 0.75 }}>
-{work.author_name} • {work.medium}</small>
-
-
-{isAdmin && (
 <button
-onClick={() => deleteArtwork(work.id)}
+onClick={loadWall}
 style={{
-background: "#c0392b",
-color: "#fff",
+background: "#3a322b",
+color: "#f5ead9",
+padding: "11px 20px",
+borderRadius: 22,
 border: "none",
-borderRadius: 10,
-padding: "3px 9px",
 cursor: "pointer",
 }}
 >
-×
-</button>
-)}
-</div>
+{t.refresh}
 
-<p style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, margin: "10px 0" }}>{work.content}</p>
 
-<button
-  onClick={() => requestAisGuidance(work)}
-  disabled={guidanceLoadingId === work.id}
-  style={{
-    background: "#4e6e58",
-    color: "#fff",
-    border: "none",
-    borderRadius: 12,
-    padding: "8px 14px",
-    cursor: "pointer",
-    fontSize: 13,
-    fontWeight: "bold",
-    marginTop: 6,
-  }}
->
-  🧭 {guidanceLoadingId === work.id ? t.generatingGuidance : t.askGuidance}
-</button>
-
-{work.ais_guidance && (
-  <div
-    style={{
-      marginTop: 14,
-      padding: 14,
-      background: "#26201b",
-      borderLeft: "4px solid #4e6e58",
-      borderRadius: 10,
-      whiteSpace: "pre-wrap",
-      lineHeight: 1.55,
-    }}
-  >
-    {work.ais_guidance}
-  </div>
-)}
-
-{/* Multi-user Comments on this Artwork */}
-<div style={{ marginTop: 16, paddingTop: 12, borderTop: "1px solid #332a23" }}>
-  {(commentsByWork[work.id] || []).map((c) => (
-    <div
-      key={c.id}
-      style={{
-        background: "#261f1a",
-        padding: "8px 12px",
-        borderRadius: 10,
-        marginBottom: 8,
-        fontSize: 14,
-      }}
-    >
-      <strong style={{ color: "#e8d5b7" }}>{c.author_name}:</strong> {c.message}
-    </div>
-  ))}
-
-  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
-    <input
-      value={commentAuthor}
-      onChange={(e) => setCommentAuthor(e.target.value)}
-      placeholder={t.name}
-      style={{ ...inputStyle, width: 150, marginBottom: 0, padding: "8px 10px", fontSize: 13 }}
-    />
-    <input
-      value={commentInputs[work.id] || ""}
-      onChange={(e) =>
-        setCommentInputs((prev) => ({ ...prev, [work.id]: e.target.value }))
-      }
-      onKeyDown={(e) => e.key === "Enter" && postSalonComment(work.id)}
-      placeholder={t.commentPlaceholder}
-      style={{ ...inputStyle, flex: 1, marginBottom: 0, padding: "8px 12px", fontSize: 14 }}
-    />
-    <button
-      onClick={() => postSalonComment(work.id)}
-      style={{
-        background: "#e8d5b7",
-        color: "#1a1512",
-        border: "none",
-        borderRadius: 10,
-        padding: "8px 14px",
-        fontWeight: "bold",
-        cursor: "pointer",
-        fontSize: 13,
-      }}
-    >
-    
-              {t.replyBtn}
-                </button>
-          </div>
-        </div>
-      </div>
-    ))}
-    </div>
-  </div>
-  </div>
-)}
-
-{/* TAB 3: SINGER & YOUTUBE KARAOKE / TRY YOURSELF */}
-
-{tab === "singer" && (
-  <div>
-    <h2 style={{ marginTop: 0 }}>🎵 {t.singer}</h2>
-    <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
-
-<input
-value={songQuery}
-onChange={(e) => setSongQuery(e.target.value)}
-onKeyDown={(e) => e.key === "Enter" && handleSingerPlay()}
-placeholder={t.songPlaceholder}
-style={{ ...inputStyle, flex: 1, marginBottom: 0 }}
-/>
-<button
-onClick={handleSingerPlay}
-disabled={singerLoading}
+{wallLoading && <p style={{ opacity: 0.7, marginTop: 14 }}>Loading wall…}
+<div
 style={{
-background: "#e8d5b7",
-color: "#1a1512",
-border: "none",
-borderRadius: 12,
-padding: "12px 18px",
-fontWeight: "bold",
- cursor: "pointer",
+display: "grid",
+gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+gap: 16,
+marginTop: 22,
 }}
 >
-{singerLoading ? "…" : `🎤 ${t.playSong}`}
-</button>
-<button
-  onClick={handleYouTubeKaraoke}
-  disabled={karaokeLoading}
-  style={{
-    background: "#4e6e58",
-    color: "#fff",
-    border: "none",
-    borderRadius: 12,
-    padding: "12px 18px",
-    fontWeight: "bold",
-    cursor: "pointer",
-  }}
+{wall.map((w, i) => (
+<div
+key={w.id || i}
+style={{
+background: NOTE_COLORS[i % NOTE_COLORS.length],
+color: "#1a1512",
+padding: 16,
+borderRadius: 6,
+boxShadow: "0 4px 10px rgba(0,0,0,0.35)",
+transform: i % 2 === 0 ? "rotate(-1deg)" : "rotate(1deg)",
+}}
 >
-  {karaokeLoading ? "…" : `🎬 ${t.karaokeBtn}`}
-</button>
-</div>
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+{w.name}
+{isAdmin && w.id && (
+<button
+onClick={() => deleteWall(w.id)}
+style={{
+background: "transparent",
+color: "#c0392b",
+border: "none",
+fontWeight: "bold",
+cursor: "pointer",
+fontSize: 16,
+}}
+>
+×
 
-{audioUrl && (
-  <div style={{ marginBottom: 16 }}>
-    <audio controls src={audioUrl} style={{ width: "100%" }} />
-  </div>
+)}
+{w.message}
+))}
+
 )}
 
-{videoId && (
-  <div
-    style={{
-      position: "relative",
-      paddingBottom: "56.25%",
-      height: 0,
-      overflow: "hidden",
-      borderRadius: 14,
-      marginBottom: 18,
-    }}
-  >   
-    <iframe
-      src={"https://youtube.com/embed/"+ videoId}
-      title="Art's Café Karaoke Player"
-        
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowFullScreen
-      style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
-        border: "none",
-      }}
-    />
-  </div>
-)}
 
-{lyrics && (
-  <div style={{ background: "#1c1714", padding: 18, borderRadius: 14 }}>
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: 10,
-        marginBottom: 12,
-      }}
-    >
-      <h3 style={{ margin: 0 }}>{t.lyricsTitle}</h3>
-      <button
-        onClick={handleTranslateLyrics}
-        disabled={translating}
-        style={{
-          background: "#4e6e58",
-          color: "#fff",
-          border: "none",
-          borderRadius: 12,
-          padding: "8px 14px",
-          cursor: "pointer",
-          fontSize: 13,
-        }}
-      >
-        🌍{" "}
-        {translating
-          ? t.translating
-          : `${t.translateLyrics} ${LANGS.find((l) => l.code === lang)?.label || ""}`}
-      </button>
-    </div>
-    <pre
-      style={{
-        whiteSpace: "pre-wrap",
-        fontFamily: "'Georgia', serif",
-        lineHeight: 1.6,
-        margin: 0,
-      }}
-    >
-      {lyrics}
-    </pre>
-
-    {translatedLyrics && (
-      <div
-        style={{
-          marginTop: 18,
-          paddingTop: 16,
-          borderTop: "1px solid #3a3028",
-        }}
-      >
-        <h3 style={{ marginTop: 0, color: "#e8d5b7" }}>{t.translatedLyricsTitle}</h3>
-        <pre
-          style={{
-            whiteSpace: "pre-wrap",
-            fontFamily: "'Georgia', serif",
-            lineHeight: 1.6,
-            margin: 0,
-          }}
-        >
-          {translatedLyrics}
-        </pre>
-      </div>
-    )}
-  </div>
-)}
-  </div>
-  )}
-
-
-{/* TAB 4: BOOKS */}
-{tab === "books" && (
-  <div>
-    <h2 style={{ marginTop: 0 }}>📚 {t.books}</h2>
-    <input
-      value={bookTitle}
-      onChange={(e) => setBookTitle(e.target.value)}
-      placeholder={t.bookTitlePlaceholder}
-      style={inputStyle}
-    />
-    <textarea
-      rows={3}
-      value={bookNotes}
-      onChange={(e) => setBookNotes(e.target.value)}
-      placeholder={t.bookNotesPlaceholder}
-      style={inputStyle}
-    />
-    <button
-      onClick={saveBook}
-      style={{
-        background: "#e8d5b7",
-        color: "#1a1512",
-        padding: "11px 20px",
-        borderRadius: 22,
-        border: "none",
-        cursor: "pointer",
-        fontWeight: "bold",
-      }}
-    >
-      {t.saveBook}
-    </button>
-
-    <div style={{ marginTop: 22, display: "grid", gap: 14 }}>
-      {booksLoading && <p style={{ opacity: 0.7 }}>Loading shelf…</p>}
-      {books.map((b) => (
-        <div
-          key={b.id}
-          style={{
-            background: "#1c1714",
-            padding: 16,
-            borderRadius: 12,
-            borderLeft: "4px solid #e8d5b7",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <strong style={{ fontSize: 17 }}>{b.title}</strong>
-            {isAdmin && (
-              <button
-                onClick={() => deleteBook(b.id)}
-                style={{
-                  background: "#c0392b",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 10,
-                  padding: "3px 9px",
-                  cursor: "pointer",
-                }}
-              >
-                ×
-              </button>
-            )}
-          </div>
-          {b.notes && <p style={{ margin: "8px 0 0", opacity: 0.85 }}>{b.notes}</p>}
-        </div>
-      ))}
-    </div>
-  </div>
-)}
-
-{/* TAB 5: GAMES */}
-{tab === "games" && (
-  <div>
-    <h2 style={{ marginTop: 0 }}>🎲 {t.games}</h2>
-    <div style={{ background: "#1c1714", padding: 18, borderRadius: 14 }}>
-      <p style={{ marginTop: 0 }}>{t.riddleText}</p>
-      <div style={{ display: "flex", gap: 10 }}>
-        <input
-          value={riddleGuess}
-          onChange={(e) => setRiddleGuess(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && checkRiddle()}
-          placeholder={t.riddlePlaceholder}
-          style={{ ...inputStyle, marginBottom: 0 }}
-        />
-        <button
-          onClick={checkRiddle}
-          style={{
-            background: "#e8d5b7",
-            color: "#1a1512",
-            border: "none",
-            borderRadius: 12,
-            padding: "0 18px",
-            fontWeight: "bold",
-            cursor: "pointer",
-          }}
-        >
-          {t.checkBtn}
-        </button>
-      </div>
-      {riddleFeedback && <p style={{ marginTop: 12, color: "#e8d5b7" }}>{riddleFeedback}</p>}
-    </div>
-  </div>
-)}
-
-{/* TAB 6: MEMORY WALL */}
-{tab === "wall" && (
-  <div>
-    <h2 style={{ marginTop: 0 }}>🕯️ {t.wall}</h2>
-    <p style={{ opacity: 0.85 }}>{t.wallIntro}</p>
-    <input
-      value={wallName}
-      onChange={(e) => setWallName(e.target.value)}
-      placeholder={t.name}
-      style={inputStyle}
-    />
-    <input
-      value={wallMsg}
-      onChange={(e) => setWallMsg(e.target.value)}
-      onKeyDown={(e) => e.key === "Enter" && postWall()}
-      placeholder={t.message}
-      style={inputStyle}
-    />
-    <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-      <button
-        onClick={postWall}
-        style={{
-          background: "#e8d5b7",
-          color: "#1a1512",
-          padding: "11px 20px",
-          borderRadius: 22,
-          border: "none",
-          cursor: "pointer",
-          fontWeight: "bold",
-        }}
-      >
-        {t.post}
-      </button>
-      <button
-        onClick={loadWall}
-        style={{
-          background: "#3a322b",
-          color: "#f5ead9",
-          padding: "11px 20px",
-          borderRadius: 22,
-          border: "none",
-          cursor: "pointer",
-        }}
-      >
-        {t.refresh}
-      </button>
-    </div>
-
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-        gap: 16,
-        marginTop: 22,
-      }}
-    >
-      {wall.map((w, i) => (
-        <div
-          key={w.id || i}
-          style={{
-            background: NOTE_COLORS[i % NOTE_COLORS.length],
-            color: "#1a1512",
-            padding: 16,
-            borderRadius: 6,
-            boxShadow: "0 4px 10px rgba(0,0,0,0.35)",
-            transform: i % 2 === 0 ? "rotate(-1deg)" : "rotate(1deg)",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <strong>{w.name}</strong>
-            {isAdmin && w.id && (
-              <button
-                onClick={() => deleteWall(w.id)}
-                style={{
-                  background: "#c0392b",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 12,
-                  padding: "2px 8px",
-                  cursor: "pointer",
-                  fontSize: 12,
-                }}
-              >
-                ×
-              </button>
-            )}
-          </div>
-          <p style={{ margin: "8px 0" }}>{w.message}</p>
-          {w.created_at && (
-            <small style={{ opacity: 0.65, fontSize: 12 }}>
-              {new Date(w.created_at).toLocaleDateString()}
-            </small>
-          )}
-        </div>
-      ))}
-    </div>
-          {wallLoading && <p style={{ opacity: 0.7 }}>Loading wall…</p>}
-         {!wallLoading && !wall.length && <p style={{ opacity: 0.7 }}>{t.emptyWall}</p>}
-    </div>
-  )}
-      </div>
-    </div>
-  );
+);
+  }
+  
 }
-
-
