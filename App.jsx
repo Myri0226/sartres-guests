@@ -776,7 +776,65 @@ export default function App() {
                 </div>
               ))}
             </div>
+                        <hr style={{ borderColor: "#5c4f44", margin: "24px 0" }} />
+            <h3>{t.salonShareTitle}</h3>
+            <div style={{ background: "#1f1915", padding: 16, borderRadius: 14, marginBottom: 20 }}>
+              <input value={artAuthor} onChange={(e) => setArtAuthor(e.target.value)} placeholder={t.name} style={inputStyle} />
+              <input value={artTitle} onChange={(e) => setArtTitle(e.target.value)} placeholder={t.workTitle} style={inputStyle} />
+              <textarea rows={4} value={artContent} onChange={(e) => setArtContent(e.target.value)} placeholder={t.workContent} style={{ ...inputStyle, resize: "vertical" }} />
+              <button onClick={publishArtwork} style={btnGold}>{t.publishWork}</button>
+            </div>
+            <div style={{ display: "grid", gap: 16 }}>
+              {artworks.map((work) => (
+                <div key={work.id} style={{ background: "#1f1915", padding: 18, borderRadius: 14, border: "1px solid #3d332b" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <div>
+                      <strong style={{ fontSize: 18, color: "#e8d5b7" }}>{work.title}</strong>
+                      <span style={{ opacity: 0.75, fontSize: 13, marginLeft: 10 }}>by {work.author_name}</span>
+                    </div>
+                    {isAdmin && <button onClick={() => deleteArtwork(work.id)} style={{ background: "#c0392b", color: "#fff", border: "none", borderRadius: 12, padding: "4px 10px", cursor: "pointer", fontSize: 12 }}>× Delete</button>}
+                  </div>
+                  <p style={{ whiteSpace: "pre-wrap", margin: "10px 0" }}>{work.content}</p>
+                  {renderTranslate("work_" + work.id, work.content, true)}
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "12px 0" }}>
+                    <button onClick={() => bringToFullTable(work.title, work.content)} style={{ ...btnGold, padding: "7px 14px", fontSize: 13 }}>{t.discussTable}</button>
+                    <button onClick={() => bringToOneOnOne(work.title, work.content)} style={{ ...btnGold, background: "#3a322b", color: "#f5ead9", border: "1px solid #e8d5b7", padding: "7px 14px", fontSize: 13 }}>{t.discussOne} ({chosenGuestForArt.toUpperCase()})</button>
+                    <button onClick={() => requestAisGuidance(work)} disabled={guidanceLoadingId === work.id} style={{ ...btnGold, background: "#4e6e58", color: "#fff", padding: "7px 14px", fontSize: 13 }}>{guidanceLoadingId === work.id ? "…" : t.askGuidance}</button>
+                  </div>
+                  {work.ais_guidance && <div style={{ marginTop: 10, padding: 14, background: "#26201b", borderLeft: "4px solid #4e6e58", borderRadius: 10, whiteSpace: "pre-wrap" }}>{work.ais_guidance}</div>}
+                  <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #332a23" }}>
+                    {(commentsByWork[work.id] || []).map((c) => (
+                      <div key={c.id} style={{ background: "#261f1a", padding: "8px 12px", borderRadius: 10, marginBottom: 8, fontSize: 14 }}>
+                        <strong style={{ color: "#e8d5b7" }}>{c.author_name}:</strong> {c.message}
+                        {renderTranslate("com_" + c.id, c.message, true)}
+                      </div>
+                    ))}
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+                      <input value={commentAuthor} onChange={(e) => setCommentAuthor(e.target.value)} placeholder={t.name} style={{ ...inputStyle, width: 150, marginBottom: 0, padding: "8px 10px", fontSize: 13 }} />
+                      <input value={commentInputs[work.id] || ""} onChange={(e) => setCommentInputs((prev) => ({ ...prev, [work.id]: e.target.value }))} onKeyDown={(e) => e.key === "Enter" && postSalonComment(work.id)} placeholder={t.commentPlaceholder} style={{ ...inputStyle, flex: 1, marginBottom: 0, padding: "8px 12px", fontSize: 14 }} />
+                      <button onClick={() => postSalonComment(work.id)} style={{ ...btnGold, padding: "8px 14px", borderRadius: 10 }}>{t.replyBtn}</button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {tab === "songs" && (
+          <section style={secStyle}>
+            <h2 style={{ marginTop: 0 }}>{t.songs}</h2>
+            <label style={{ display: "block", marginBottom: 6, fontSize: 14 }}>{t.styleLabel}</label>
+            <input value={songStyle} onChange={(e) => setSongStyle(e.target.value)} style={inputStyle} />
+            <label style={{ display: "block", marginBottom: 6, fontSize: 14 }}>{t.lyricsLabel}</label>
+            <textarea rows={4} value={songLyrics} onChange={(e) => setSongLyrics(e.target.value)} placeholder="Write or paste verses for Baritone first-sight singing..." style={{ ...inputStyle, resize: "vertical" }} />
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+              <button onClick={playSinger} disabled={singerLoading || !songLyrics.trim()} style={btnGold}>{singerLoading ? "Singing…" : "▶ " + t.play}</button>
+              {songLyrics.trim() && renderTranslate("baritone_lyr", songLyrics, true)}
+            </div>
+            {singerOut && <div style={{ background: "#f5ead9", color: "#1a1512", padding: 14, borderRadius: 14, marginTop: 14 }}>{String(singerOut)}</div>}
             <hr style={{ borderColor: "#5c4f44", margin: "24px 0" }} />
+
             <h3 style={{ marginTop: 0 }}>🎤 YouTube Karaoke & Cafe Music</h3>
             <div style={{ display: "flex", gap: 10, marginBottom: 14 }}>
               <input value={ytQuery} onChange={(e) => setYtQuery(e.target.value)} onKeyDown={(e) => e.key === "Enter" && searchYoutubeSong()} placeholder={t.ytSearchPlaceholder} style={{ ...inputStyle, flex: 1, marginBottom: 0 }} />
